@@ -1,0 +1,18 @@
+{
+  "_comment": [
+    "Inert coordination inbox hook for GitHub Copilot. agentteams writes nothing into .github/hooks/.",
+    "To activate, copy this file to .github/hooks/agentteams-coord.json as an operator action.",
+    "Emits 0 bytes (0 tokens) when the inbox is empty; peer messages stay Tier-6 inert data."
+  ],
+  "version": 1,
+  "hooks": {
+    "sessionStart": [
+      {
+        "type": "command",
+        "bash": "python3 -m agentteams.coord hook-check --team learnpythonstatsecon --workspace .",
+        "cwd": ".",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}

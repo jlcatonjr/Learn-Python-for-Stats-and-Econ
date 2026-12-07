@@ -18,6 +18,7 @@ handoffs:
     prompt: "Cohesion repairs complete."
     send: false
 user-invocable: false
+reasoning-effort: medium
 ---
 <!-- AGENTTEAMS:BEGIN content v=1 -->
 

@@ -22,6 +22,7 @@ handoffs:
     prompt: "Work summary reporting complete. See workSummaries/."
     send: false
 user-invocable: true
+reasoning-effort: medium
 ---
 <!-- AGENTTEAMS:BEGIN content v=1 -->
 
@@ -77,14 +78,14 @@ Create `workSummaries/`, `workSummaries/daily/`, `workSummaries/weekly/`, and `w
 ## Evidence Model
 
 Use only two authoritative source classes:
-1. Planning artifacts in canonical week-organized storage `tmp/by-week/YYYY-Www/` plus legacy undated artifacts in `tmp/` (`*.plan.md`, `*.steps.csv`)
+1. Planning artifacts in the tracked week folders `plans/YYYY-Www/`, plus earlier ones in `tmp/by-week/YYYY-Www/` and legacy undated artifacts in `tmp/` (`*.plan.md`, `*.steps.csv`)
 2. Git history from this repository (commit metadata, stats, and diffs)
 
-**Git is the primary executed-work signal.** Any session with commits/merges to this repository requires a daily summary — even when no plan artifact is found in `tmp/by-week/` (the plan may be undated, filed elsewhere, or absent for ad-hoc work). Plan artifacts supply *intent* context; their absence never downgrades a commit-bearing day to "planning-only." Find the day's executed work from the git window first, then enrich with whatever plan artifacts exist.
+**Git is the primary executed-work signal.** Any session with commits/merges to this repository requires a daily summary — even when no plan artifact is found in `plans/` or `tmp/by-week/` (the plan may be undated, filed elsewhere, or absent for ad-hoc work). Plan artifacts supply *intent* context; their absence never downgrades a commit-bearing day to "planning-only." Find the day's executed work from the git window first, then enrich with whatever plan artifacts exist.
 
 ### Daily completeness scan (daily only)
 
-A daily summary must never portray a day as planning-only when execution actually occurred. **Before drafting a daily summary**, in addition to the two authoritative classes above, scan `tmp/by-week/YYYY-Www/` for non-plan **execution-evidence** files whose mtime falls in the window:
+A daily summary must never portray a day as planning-only when execution actually occurred. **Before drafting a daily summary**, in addition to the two authoritative classes above, scan `plans/YYYY-Www/` and `tmp/by-week/YYYY-Www/` for non-plan **execution-evidence** files whose mtime falls in the window:
 - apply-logs (`*apply-log*.md`)
 - run-results and run logs (`*results*.md`, `*run*.log`)
 - operation/deletion summaries (`*SUMMARY*.md`, `*delete*`)
@@ -121,7 +122,7 @@ Boundary rules:
 - If they disagree, record the mismatch in a **Discrepancies** section.
 - Never fabricate plan slugs, commit hashes, file paths, or step numbers.
 - Before writing or trusting any claim that a plan is complete, read that plan's own steps CSV and confirm every row shows `done`, and confirm any deliverable file the completion claim would cite actually exists on disk — write the claim only once both checks pass, not from a plan's stated exit criteria or from another document's prose alone.
-- Treat `tmp/by-week/YYYY-Www/` as canonical when present; use legacy `tmp/` only as fallback or for undated carry-over plans.
+- Treat `plans/YYYY-Www/` as canonical; read `tmp/by-week/YYYY-Www/` for plans written before the move (a plan in both is read from `plans/`), and legacy `tmp/` only as fallback or for undated carry-over plans.
 - Exclude `.github/agents/.agentteams-backups/` from git-activity collection and discrepancy summaries unless the request is explicitly forensic.
 
 ## Required Summary Contract Fields
@@ -159,6 +160,30 @@ inherited from a stale prompt, and no block could prove otherwise).
   - `Coverage Status`
   - `Missing Weekly Files`
 
+## Entry Schema
+
+Each governance-relevant event in a summary's window gets one typed entry block, placed above the narrative it
+belongs to. The trigger catalog decides which events those are. The catalog, the block format, the
+provisional-entry rule for an event that matches no trigger, and the carry-forward rule for open obligations are
+defined once in `references/work-summary-trigger-catalog.reference.md`. Read them there; this table is only the
+field list.
+
+| Field | Content |
+|-------|---------|
+| `Trigger` | One of the eight catalog trigger types (`unclassified-constitutional-event` when nothing else fits) |
+| `Timestamp` | ISO 8601 date and time, with zone |
+| `Contributing agent` | The `@agent` that initiated the entry |
+| `Affected scope` | Files, workflows and repositories touched |
+| `Disposition` | The governing disposition, quoted from the governing artifact where one exists |
+| `Unresolved obligations` | `none`, or one line each: obligation, owner, source artifact ID |
+| `Sources` | Pointers to plan steps, contradiction records, security clearances, coordination requests, commits |
+
+`Sources` holds cited pointers. It adds no source class to the Evidence Model above: a fact another agent reports
+enters a summary through plan artifacts or git history.
+
+These entries are additive. A summary written before this schema, or a narrative-only summary for a window with no
+governance-relevant event, stays valid as it is.
+
 ## Workflows
 
 ### Daily Summary
@@ -166,10 +191,12 @@ inherited from a stale prompt, and no block could prove otherwise).
 Trigger examples: "Summarize today's work", "Daily summary for YYYY-MM-DD"
 
 1. Resolve the target date.
-2. Collect touched plan artifacts from `tmp/by-week/YYYY-Www/` and legacy `tmp/`.
+2. Collect touched plan artifacts from `plans/YYYY-Www/`, then `tmp/by-week/YYYY-Www/` and legacy `tmp/`.
 3. Collect commits and diffs in the date window.
 4. Correlate plan steps with commits when evidence exists.
-5. Draft and write `workSummaries/daily/YYYY-MM-DD.md` using `create`, `append`, or `replace` mode.
+5. Draft and write `workSummaries/daily/YYYY-MM-DD.md` using `create`, `append`, or `replace` mode. Add a typed
+   entry (see Entry Schema) for each governance-relevant event in the window, and carry forward into an
+   `## Open Obligations` segment every obligation still open in the previous daily summary.
 6. Run audits in order: `@technical-validator`, `@adversarial`, `@conflict-auditor`.
 
 #### Synthesized daily body — the `## Plans Implemented` marker
@@ -194,10 +221,10 @@ it ends the header-absent runaway.
 
 On a commit-bearing day therefore:
 - Produce (or maintain) exactly one `## Plans Implemented` section synthesizing the day's work.
-- **Fold-and-clear:** the incremental/Tier-1 capture channel writes raw breadcrumbs under a
+- **Fold-and-clear:** the incremental capture channel (capture tier 1) writes raw breadcrumbs under a
   `## Incremental Capture (unsynthesized — Tier-1)` section (an *unsynthesized* holding area, not a
   synthesized body). When that section is present, merge its breadcrumbs into `## Plans Implemented`
-  (de-duplicated against commits already covered), then REMOVE the Tier-1 section.
+  (de-duplicated against commits already covered), then REMOVE that capture-tier-1 section.
 - Per the `append` idempotency rule above, when no new evidence exists since the last synthesis,
   do **not** add a fresh addendum — update the `## Plans Implemented` body in place (or no-op).
 
@@ -206,10 +233,11 @@ On a commit-bearing day therefore:
 Trigger examples: "Summarize this week", "Weekly summary for YYYY-Www"
 
 1. Resolve target ISO week.
-2. If the project provides a week-organization helper, run it before synthesis; otherwise read existing `tmp/by-week/` and legacy `tmp/` artifacts directly.
+2. If the project provides a week-organization helper, run it before synthesis; otherwise read existing `plans/`, `tmp/by-week/` and legacy `tmp/` artifacts directly.
 3. Read daily summaries for that week.
 4. Fill missing daily summaries only when requested. *(In-synthesis daily gap-fill stays user-gated here; recent past daily gaps are also filled **automatically** at session close via Workflow D — see `references/work-summary-backfill.reference.md`.)*
-5. Synthesize completed, in-progress, blocked work and discrepancies.
+5. Synthesize completed, in-progress, blocked work and discrepancies, and list the obligations still open at
+   week end with the entry that opened each.
 6. Write `workSummaries/weekly/YYYY-Www.md`.
 7. Run audits in order: `@adversarial`, `@conflict-auditor`.
 
@@ -218,17 +246,18 @@ Trigger examples: "Summarize this week", "Weekly summary for YYYY-Www"
 Trigger examples: "Summarize this month", "Monthly summary for YYYY-MM"
 
 1. Resolve target month.
-2. If the project provides a week-organization helper, run it before synthesis; otherwise read existing `tmp/by-week/` and legacy `tmp/` artifacts directly.
+2. If the project provides a week-organization helper, run it before synthesis; otherwise read existing `plans/`, `tmp/by-week/` and legacy `tmp/` artifacts directly.
 3. Read weekly summaries for that month.
 4. Fill missing weekly summaries only when requested.
-5. Write `workSummaries/monthly/YYYY-MM.md`.
+5. Write `workSummaries/monthly/YYYY-MM.md`, listing the obligations still open at month end with the entry that
+   opened each.
 6. Run audits in order: `@adversarial`, `@conflict-auditor`.
 
 ### Workflow D — Automatic Backfill Sweep
 
 Implements the orchestrator's *Past-Day Backfill Obligation* — fills **recent past active-day** daily-summary gaps automatically at session close (not on explicit request). This **overrides (daily-only)** the "fill missing daily summaries only when requested" gating above: daily gaps are now filled on request **or** automatically via this workflow; weekly/monthly in-synthesis gap-fill stays user-gated.
 
-**All semantics are defined once** in `references/work-summary-backfill.reference.md` → *Automatic Trigger (session-close sweep)*. Do **not** restate the window, the `AUTO_BACKFILL_LOOKBACK_CAP_DAYS` cap, or the Rule-12 partition here — read them there.
+**All semantics are defined once** in `references/work-summary-backfill.reference.md` → *Automatic Trigger (session-close sweep)*. Do **not** restate the window, the `AUTO_BACKFILL_LOOKBACK_CAP_DAYS` cap, or the daily-work-summary-rule partition here — read them there.
 
 1. Confirm the trigger preconditions (executed-work gate held; a gap exists). If not, no-op.
 2. Resolve the window (`[latest_on_file + 1, yesterday]`, capped to `AUTO_BACKFILL_LOOKBACK_CAP_DAYS`; canonical clock = git author-date, repo-local TZ).

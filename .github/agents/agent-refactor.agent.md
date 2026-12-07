@@ -14,6 +14,7 @@ handoffs:
     prompt: "Agent refactoring is complete. Review the changes."
     send: false
 user-invocable: false
+reasoning-effort: medium
 ---
 <!-- AGENTTEAMS:BEGIN content v=1 -->
 

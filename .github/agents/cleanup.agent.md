@@ -9,6 +9,7 @@ handoffs:
     prompt: "Cleanup is complete. Review the removal report."
     send: false
 user-invocable: false
+reasoning-effort: medium
 ---
 <!-- AGENTTEAMS:BEGIN content v=1 -->
 

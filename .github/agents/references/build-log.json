@@ -1,13 +1,14 @@
 {
   "schema_version": "1.5",
-  "agentteams_version": "1.1.0rc12",
+  "agentteams_version": "1.4.0",
   "agentteams_source": {
     "kind": "vcs-pin",
-    "commit": "ac93628a9b875cf1049100795291f2bd5f537a4d",
+    "commit": "71b8379020e276cf9600c9a7d3255b5ec1985fa4",
     "branch": null,
-    "dirty": false
+    "dirty": false,
+    "on_remote": null
   },
-  "generated_at": "2026-10-31T11:16:05.269755+00:00",
+  "generated_at": "2026-12-07T02:12:21.822321+00:00",
   "project_name": "LearnPythonStatsEcon",
   "framework": "copilot-vscode",
   "project_type": "software",
@@ -18,7 +19,8 @@
     "style-guardian",
     "technical-validator",
     "output-compiler",
-    "visual-designer"
+    "visual-designer",
+    "tool-doc-researcher"
   ],
   "components": [
     "ch1-essentials",
@@ -32,23 +34,34 @@
     "ch9-abm"
   ],
   "files_written": [
-    ".github/agents/references/sandbox-handoff.reference.md"
+    ".github/agents/references/orchestrator-workflows.reference.md",
+    ".github/agents/references/security-rules-detail.reference.md",
+    ".github/agents/references/cross-agent-coordination.reference.md",
+    ".github/agents/references/handoff-request.template.md",
+    ".github/agents/references/work-summary-trigger-catalog.reference.md",
+    ".github/agents/references/net-benefit-prioritization.reference.md",
+    ".github/agents/references/script-consolidation.reference.md",
+    ".github/agents/references/api-impact.reference.md",
+    ".github/agents/references/operator-decision.reference.md",
+    ".github/agents/references/knowledge-hooks/knowledge-refresh-session.py",
+    ".github/agents/references/knowledge-hooks/copilot-hooks.example.json",
+    ".github/agents/references/coord-hooks/copilot-hooks.example.json"
   ],
-  "manual_required": 37,
+  "manual_required": 47,
   "template_hashes": {
-    "universal/orchestrator.template.md": "1a69f80133e36dda",
-    "universal/navigator.template.md": "3d28148430bddfdf",
-    "universal/security.template.md": "12f027791fe214d2",
-    "universal/code-hygiene.template.md": "8c53882027a0aa40",
+    "universal/orchestrator.template.md": "e14cd517443470e1",
+    "universal/navigator.template.md": "6c9bb249108d693a",
+    "universal/security.template.md": "8df94467d087fc0c",
+    "universal/code-hygiene.template.md": "d0aec8bc4ecdddf6",
     "universal/adversarial.template.md": "0c7b7cb909b089a0",
-    "universal/conflict-auditor.template.md": "a6199323e4d1add3",
-    "universal/conflict-resolution.template.md": "4542fdba8f977079",
-    "universal/cleanup.template.md": "6a404be5ad0bfbe9",
-    "universal/agent-updater.template.md": "fceaeaa65379ff06",
-    "universal/agent-refactor.template.md": "b1417e2f09b84022",
+    "universal/conflict-auditor.template.md": "4c726ff10e0ca2ec",
+    "universal/conflict-resolution.template.md": "88624f165b7992e7",
+    "universal/cleanup.template.md": "5d0a10ff9d951e62",
+    "universal/agent-updater.template.md": "580b5f8bd96376c9",
+    "universal/agent-refactor.template.md": "35ce51df238c686a",
     "universal/repo-liaison.template.md": "70331bea47521df8",
-    "universal/git-operations.template.md": "9f3fcbd9167a8833",
-    "domain/work-summarizer.template.md": "4124536ef03c333d",
+    "universal/git-operations.template.md": "13410f620be776a1",
+    "domain/work-summarizer.template.md": "79b018671f6cf006",
     "domain/primary-producer.template.md": "278ed220891ba707",
     "domain/quality-auditor.template.md": "3dd911ae905e8b28",
     "domain/cohesion-repairer.template.md": "30f6320e49652bcf",
@@ -56,36 +69,46 @@
     "domain/technical-validator.template.md": "0c8c489fb67c5891",
     "domain/output-compiler.template.md": "7ec6b1533cae4aaf",
     "domain/visual-designer.template.md": "c639dcf21cfabf63",
+    "domain/tool-doc-researcher.template.md": "b536618888e7670f",
     "domain/tool-reference.template.md": "82ac08315bbb33b2",
-    "domain/code-hygiene-rules-reference.template.md": "891dd19f0d09cea0",
-    "domain/unix-philosophy-mapping-reference.template.md": "702af6b4e9e2b952",
+    "domain/code-hygiene-rules-reference.template.md": "194647564bcac66f",
+    "domain/unix-philosophy-mapping-reference.template.md": "33640adc796d11bc",
     "universal/security-vulnerability-watch.reference.template.md": "269cdacb3d94fdfa",
     "universal/security-vulnerability-watch.json.template": "ebcec1b04ad46caa",
     "universal/security-linux-hardening.reference.template.md": "4845cf83b84615f4",
     "universal/security-macos-hardening.reference.template.md": "78fd2835ec2d8869",
     "universal/security-windows-hardening.reference.template.md": "5885668f48e4c295",
-    "universal/security-infrastructure-layers.reference.template.md": "5c4c67f28d67149b",
+    "universal/orchestrator-workflows.reference.template.md": "2365a75c6fa30d24",
+    "universal/security-rules-detail.reference.template.md": "435eb6ce7f20b2f1",
+    "universal/security-infrastructure-layers.reference.template.md": "a8c241fdfac16f2b",
     "universal/ai-bad-habits-watch.reference.template.md": "3265a4ef0b7e5f7a",
     "universal/framework-watch.reference.template.md": "ca23bcc73afc2e2a",
-    "universal/adjacent-repos.reference.template.md": "e66157a91f72492a",
-    "universal/github-workflows-merge.reference.template.md": "aa26e7db5d333f1f",
-    "universal/branch-lifecycle.reference.template.md": "8f199043003804b3",
+    "universal/adjacent-repos.reference.template.md": "3c6022a8f46f28c1",
+    "universal/cross-agent-coordination.reference.template.md": "3ef5e2c58a4541bd",
+    "universal/handoff-request.template.md": "abb7061efa305640",
+    "universal/github-workflows-merge.reference.template.md": "ae42a053c497c1c6",
+    "universal/branch-lifecycle.reference.template.md": "49d996d0d76b3fe7",
     "universal/work-summary-spec.reference.template.md": "d29ca7e680ad715d",
     "universal/work-summary-tooling.reference.template.md": "62e643b1a9711af6",
-    "universal/work-summary-backfill.reference.template.md": "5730bac043dc2874",
-    "universal/parallelization.reference.template.md": "12111b7bb9a9aa10",
-    "universal/sandbox-handoff.reference.template.md": "fe27b3ca2d7de60d",
-    "universal/instruction-authority.reference.template.md": "a73a355a8da0c15f",
-    "universal/orchestrator-spawn-authority.reference.template.md": "221ebb904e4f4e48",
-    "universal/redteam-methodology.reference.template.md": "a0443337a9796294",
+    "universal/work-summary-backfill.reference.template.md": "ea243f7ef78d5285",
+    "universal/work-summary-trigger-catalog.reference.template.md": "be3e20a81261021e",
+    "universal/parallelization.reference.template.md": "78f72317d7ff23c0",
+    "universal/net-benefit-prioritization.reference.template.md": "3efda0f5b8bb62b8",
+    "universal/script-consolidation.reference.template.md": "cb4205d772d5ca45",
+    "universal/sandbox-handoff.reference.template.md": "8dc199102c40bde1",
+    "universal/api-impact.reference.template.md": "b58b68a0cd1ff366",
+    "universal/operator-decision.reference.template.md": "690c03f3295acf19",
+    "universal/instruction-authority.reference.template.md": "eee7b900999f21f5",
+    "universal/orchestrator-spawn-authority.reference.template.md": "8cfcefbde7fcdcf7",
+    "universal/redteam-methodology.reference.template.md": "d1b709197363f8a7",
     "universal/retrospective-remediation.reference.template.md": "1965ac5f52cf72f0",
     "universal/cli-tool-discovery.reference.template.md": "203004e771c8b2fd",
-    "universal/skill-generation.reference.template.md": "df8ffe189f09e491",
+    "universal/skill-generation.reference.template.md": "aeeeae14ffef45ff",
     "universal/external-retrieval-quality-gate.reference.template.md": "3922b0a2e99e75a3",
     "workstream-expert.template.md": "19e099ff5eaf447b",
-    "copilot-instructions.template.md": "d3fcc564166c5285",
-    "builder/team-builder-copilot-vscode.template.md": "799171f781e58676",
-    "domain/content-enricher.template.md": "25b7c467ae7a8978"
+    "copilot-instructions.template.md": "2cb7d7191f4e6090",
+    "builder/team-builder-copilot-vscode.template.md": "2754dbaacf3814d0",
+    "domain/content-enricher.template.md": "5395c3a1e385d1c5"
   },
   "output_files_map": [
     {
@@ -209,11 +232,45 @@
       "component_slug": null
     },
     {
+      "path": "tool-doc-researcher.agent.md",
+      "template": "domain/tool-doc-researcher.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "references/ref-helipad-reference.md",
+      "template": "domain/tool-reference.template.md",
+      "type": "reference",
+      "component_slug": null,
+      "tool_slug": "ref-helipad"
+    },
+    {
+      "path": "references/ref-ipywidgets-reference.md",
+      "template": "domain/tool-reference.template.md",
+      "type": "reference",
+      "component_slug": null,
+      "tool_slug": "ref-ipywidgets"
+    },
+    {
       "path": "references/ref-jupyter-reference.md",
       "template": "domain/tool-reference.template.md",
       "type": "reference",
       "component_slug": null,
       "tool_slug": "ref-jupyter"
+    },
+    {
+      "path": "references/ref-matplotlib-reference.md",
+      "template": "domain/tool-reference.template.md",
+      "type": "reference",
+      "component_slug": null,
+      "tool_slug": "ref-matplotlib"
+    },
+    {
+      "path": "references/ref-networkx-reference.md",
+      "template": "domain/tool-reference.template.md",
+      "type": "reference",
+      "component_slug": null,
+      "tool_slug": "ref-networkx"
     },
     {
       "path": "references/ref-numpy-reference.md",
@@ -230,11 +287,18 @@
       "tool_slug": "ref-pandas"
     },
     {
-      "path": "references/ref-matplotlib-reference.md",
+      "path": "references/ref-pandas-datareader-reference.md",
       "template": "domain/tool-reference.template.md",
       "type": "reference",
       "component_slug": null,
-      "tool_slug": "ref-matplotlib"
+      "tool_slug": "ref-pandas-datareader"
+    },
+    {
+      "path": "references/ref-plotly-reference.md",
+      "template": "domain/tool-reference.template.md",
+      "type": "reference",
+      "component_slug": null,
+      "tool_slug": "ref-plotly"
     },
     {
       "path": "references/ref-scipy-reference.md",
@@ -244,11 +308,46 @@
       "tool_slug": "ref-scipy"
     },
     {
+      "path": "references/ref-seaborn-reference.md",
+      "template": "domain/tool-reference.template.md",
+      "type": "reference",
+      "component_slug": null,
+      "tool_slug": "ref-seaborn"
+    },
+    {
       "path": "references/ref-statsmodels-reference.md",
       "template": "domain/tool-reference.template.md",
       "type": "reference",
       "component_slug": null,
       "tool_slug": "ref-statsmodels"
+    },
+    {
+      "path": "references/ref-geopandas-reference.md",
+      "template": "domain/tool-reference.template.md",
+      "type": "reference",
+      "component_slug": null,
+      "tool_slug": "ref-geopandas"
+    },
+    {
+      "path": "references/ref-mpltoolkits-reference.md",
+      "template": "domain/tool-reference.template.md",
+      "type": "reference",
+      "component_slug": null,
+      "tool_slug": "ref-mpltoolkits"
+    },
+    {
+      "path": "references/ref-voila-reference.md",
+      "template": "domain/tool-reference.template.md",
+      "type": "reference",
+      "component_slug": null,
+      "tool_slug": "ref-voila"
+    },
+    {
+      "path": "references/ref-pyarrow-reference.md",
+      "template": "domain/tool-reference.template.md",
+      "type": "reference",
+      "component_slug": null,
+      "tool_slug": "ref-pyarrow"
     },
     {
       "path": "references/code-hygiene-rules.reference.md",
@@ -293,6 +392,18 @@
       "component_slug": null
     },
     {
+      "path": "references/orchestrator-workflows.reference.md",
+      "template": "universal/orchestrator-workflows.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/security-rules-detail.reference.md",
+      "template": "universal/security-rules-detail.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
       "path": "references/security-infrastructure-layers.reference.md",
       "template": "universal/security-infrastructure-layers.reference.template.md",
       "type": "reference",
@@ -314,6 +425,18 @@
       "path": "references/adjacent-repos.md",
       "template": "universal/adjacent-repos.reference.template.md",
       "type": "artifact",
+      "component_slug": null
+    },
+    {
+      "path": "references/cross-agent-coordination.reference.md",
+      "template": "universal/cross-agent-coordination.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/handoff-request.template.md",
+      "template": "universal/handoff-request.template.md",
+      "type": "reference",
       "component_slug": null
     },
     {
@@ -347,14 +470,44 @@
       "component_slug": null
     },
     {
+      "path": "references/work-summary-trigger-catalog.reference.md",
+      "template": "universal/work-summary-trigger-catalog.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
       "path": "references/parallelization.reference.md",
       "template": "universal/parallelization.reference.template.md",
       "type": "reference",
       "component_slug": null
     },
     {
+      "path": "references/net-benefit-prioritization.reference.md",
+      "template": "universal/net-benefit-prioritization.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/script-consolidation.reference.md",
+      "template": "universal/script-consolidation.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
       "path": "references/sandbox-handoff.reference.md",
       "template": "universal/sandbox-handoff.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/api-impact.reference.md",
+      "template": "universal/api-impact.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/operator-decision.reference.md",
+      "template": "universal/operator-decision.reference.template.md",
       "type": "reference",
       "component_slug": null
     },
@@ -518,6 +671,7 @@
     "technical-validator",
     "output-compiler",
     "visual-designer",
+    "tool-doc-researcher",
     "ch1-essentials-expert",
     "ch2-lists-expert",
     "ch3-numpy-pandas-expert",
@@ -541,138 +695,186 @@
     "repo-liaison",
     "git-operations"
   ],
-  "manifest_fingerprint": "84b459bd7905ebbf",
+  "manifest_fingerprint": "75b0f1345b3232c8",
   "fingerprint_algo_version": 1,
   "file_hashes": {
-    "references/sandbox-handoff.reference.md": "a1b1abfdccfa09d7",
-    "orchestrator.agent.md": "b6c081b526f79076",
-    "security.agent.md": "1947dc85a2562f86",
-    "references/security-vulnerability-watch.reference.md": "a590123e9125cdab",
-    "references/security-vulnerability-watch.json": "befc7ab505619eef",
-    "references/parallelization.reference.md": "fbd84bddbf5f6c13",
+    "references/orchestrator-workflows.reference.md": "f06af571007d676b",
+    "references/security-rules-detail.reference.md": "2f2842b3e66c5fc9",
+    "references/cross-agent-coordination.reference.md": "21483bc2b5200690",
+    "references/handoff-request.template.md": "abb7061efa305640",
+    "references/work-summary-trigger-catalog.reference.md": "aec161277f69935e",
+    "references/net-benefit-prioritization.reference.md": "d87d4b21a605f767",
+    "references/script-consolidation.reference.md": "0786110b43e27476",
+    "references/api-impact.reference.md": "6e27f7ce5dccd7a2",
+    "references/operator-decision.reference.md": "12323a1e6727e9c9",
+    "references/knowledge-hooks/knowledge-refresh-session.py": "a777434c1d3b8bd5",
+    "references/knowledge-hooks/copilot-hooks.example.json": "2cc10eb3be394f71",
+    "references/coord-hooks/copilot-hooks.example.json": "a33b73588e066426",
+    "orchestrator.agent.md": "b32f85f9db288a5c",
+    "navigator.agent.md": "c8d4f10dca7c2587",
+    "security.agent.md": "22b8955bfb009efa",
+    "code-hygiene.agent.md": "0620f62a5d971ed1",
+    "adversarial.agent.md": "e9bf2ef8f3c3f1a5",
+    "conflict-auditor.agent.md": "1ce23bba72090b2a",
+    "conflict-resolution.agent.md": "a46a843b6084424b",
+    "cleanup.agent.md": "13cb46bb9d4430a1",
+    "agent-updater.agent.md": "46e2ac8ae62b34ee",
+    "agent-refactor.agent.md": "21f95d252c84bfcf",
+    "repo-liaison.agent.md": "f2cb3965f30dc26c",
+    "git-operations.agent.md": "faaf28dbf6e70f20",
+    "work-summarizer.agent.md": "321cccde329f7c6c",
+    "primary-producer.agent.md": "687bdccf019fc3b4",
+    "quality-auditor.agent.md": "204c9585c20543a9",
+    "cohesion-repairer.agent.md": "e50b01232c66c995",
+    "style-guardian.agent.md": "e352ddd3dea98590",
+    "technical-validator.agent.md": "5fd5b2fa498c74f9",
+    "output-compiler.agent.md": "cd3c57a42eac5dd6",
+    "visual-designer.agent.md": "d6e0f37012eb9483",
+    "tool-doc-researcher.agent.md": "5a111a0b4528edc7",
+    "references/code-hygiene-rules.reference.md": "3599ae18515ca820",
+    "references/unix-philosophy-mapping.reference.md": "44083f8fa318e6cd",
+    "references/security-vulnerability-watch.reference.md": "ae7260064a93f359",
+    "references/security-vulnerability-watch.json": "6142312d3223f090",
+    "references/security-infrastructure-layers.reference.md": "4a34e5e1ade9e46f",
+    "references/framework-watch.reference.md": "a6752a2885b57c75",
+    "references/work-summary-backfill.reference.md": "2306fa716dadf082",
+    "references/parallelization.reference.md": "64bb176fc4d2e99f",
+    "references/sandbox-handoff.reference.md": "4e487c424b8bb56d",
+    "references/instruction-authority.reference.md": "4be1203030c5f3a6",
+    "references/orchestrator-spawn-authority.reference.md": "5aa855b4ee60a366",
+    "references/redteam-methodology.reference.md": "9a5946225ec93635",
+    "ch1-essentials-expert.agent.md": "14c25d20f1b73591",
+    "ch2-lists-expert.agent.md": "7a9e0c0d7df7aeea",
+    "ch3-numpy-pandas-expert.agent.md": "8eb1f5c46fa3eb8a",
+    "ch4-functional-expert.agent.md": "fe9e08b8687b0b39",
+    "ch5-probability-expert.agent.md": "866529c8e2e57194",
+    "ch6-hypothesis-expert.agent.md": "6f15a430b5bfdc1a",
+    "ch7-ols-expert.agent.md": "254a3b7563d2f346",
+    "ch8-advanced-expert.agent.md": "0cdfa2eea9f5b771",
+    "ch9-abm-expert.agent.md": "374429d87514c1cb",
+    "../copilot-instructions.md": "5db4e09743afb603",
+    "content-enricher.agent.md": "80fe4719e0b7d245",
     "references/pipeline-graph.md": "51027e866c4392d4",
     "references/pipeline-graph.svg": "292ccf878625c028",
-    "../../sandbox/mac-escape-tests.sh": "369ca51f0388d18a",
-    "navigator.agent.md": "660f63107890e863",
-    "code-hygiene.agent.md": "696cc827892ad664",
-    "adversarial.agent.md": "9e95accb5505d1d2",
-    "conflict-auditor.agent.md": "3d78cab115e413ef",
-    "conflict-resolution.agent.md": "eb7e932352b5392f",
-    "cleanup.agent.md": "ff9b81f4b04ff2cd",
-    "agent-updater.agent.md": "c3fa3563a4119904",
-    "agent-refactor.agent.md": "7cd98488694226a1",
-    "repo-liaison.agent.md": "6be998d5c452149b",
-    "git-operations.agent.md": "85728b461be29861",
-    "work-summarizer.agent.md": "aa8a06d2cb47f15d",
-    "primary-producer.agent.md": "7f33c651279738d3",
-    "quality-auditor.agent.md": "09d7202204b90703",
-    "cohesion-repairer.agent.md": "be716e28c90bdcf4",
-    "style-guardian.agent.md": "9956c22d1022df17",
-    "technical-validator.agent.md": "3e6027de90bec0d7",
-    "output-compiler.agent.md": "f2e412783a341ed9",
-    "visual-designer.agent.md": "c2a4792e111721ba",
-    "references/unix-philosophy-mapping.reference.md": "e2638da04b571290",
+    "references/pipeline-handoffs.svg": "82b4bd2ff6ea2c84",
+    "../../sandbox/confine-run.sh": "026b5417af423125",
+    "../../.vscode/tasks.json": "7b464f56e1fa7088",
+    "references/ref-helipad-reference.md": "8979f7b58d20aa40",
+    "references/ref-ipywidgets-reference.md": "227a53594178f06b",
+    "references/ref-matplotlib-reference.md": "cc3db5c214dde0a9",
+    "references/ref-networkx-reference.md": "71c92644d3c4abad",
+    "references/ref-numpy-reference.md": "daab373a9a35449d",
+    "references/ref-pandas-reference.md": "5ab936d86fa0bcc5",
+    "references/ref-pandas-datareader-reference.md": "c167125427c464a1",
+    "references/ref-plotly-reference.md": "4c9a7a7bd3b52f4a",
+    "references/ref-scipy-reference.md": "03716690a7487b2e",
+    "references/ref-seaborn-reference.md": "ed5fc9f4e246edac",
+    "references/ref-statsmodels-reference.md": "c705cce29e74b731",
+    "references/ref-geopandas-reference.md": "adad408cac2ad394",
+    "references/ref-mpltoolkits-reference.md": "048fb21a66e854e7",
+    "references/ref-voila-reference.md": "dc5ceb1262513014",
+    "references/ref-pyarrow-reference.md": "caf4f4df39b23e3a",
     "references/security-linux-hardening.reference.md": "fbc824595f0cca73",
     "references/security-macos-hardening.reference.md": "59d45d4ea942955d",
     "references/security-windows-hardening.reference.md": "78698ec86ced5ce6",
     "references/ai-bad-habits-watch.reference.md": "030b52121b9fcce6",
-    "references/framework-watch.reference.md": "34e3b05f067d619e",
     "references/adjacent-repos.md": "e56b18a47b66a12b",
     "references/github-workflows-merge.reference.md": "3a2f5e8a261d2fb8",
+    "references/branch-lifecycle.reference.md": "64760f502f80db5d",
     "references/retrospective-remediation.reference.md": "ad2e6855ecf03605",
     "references/skill-generation.reference.md": "5afe8c28e86bce98",
-    "ch1-essentials-expert.agent.md": "8b0e7b028a0e0d29",
-    "ch2-lists-expert.agent.md": "fae3d1ed5244727b",
-    "ch3-numpy-pandas-expert.agent.md": "539c73063c9b6d2a",
-    "ch4-functional-expert.agent.md": "c73f5f18d7bdc499",
-    "ch5-probability-expert.agent.md": "98b9db134bb8341d",
-    "ch6-hypothesis-expert.agent.md": "b5c8c373ef82c2c3",
-    "ch7-ols-expert.agent.md": "8a9d705a55ffa891",
-    "ch8-advanced-expert.agent.md": "61b5f21f31b770ef",
-    "ch9-abm-expert.agent.md": "ff3a13074f499d0a",
-    "../copilot-instructions.md": "5bd7f246de4b08d5",
     "team-builder.agent.md": "9d29aab02681c08c",
     "SETUP-REQUIRED.md": "47182160973143e3",
-    "content-enricher.agent.md": "03bfe37b4e43eee7",
     "references/ref-jupyter-reference.md": "7fab21b30424739b",
-    "references/ref-numpy-reference.md": "daab373a9a35449d",
-    "references/ref-pandas-reference.md": "5ab936d86fa0bcc5",
-    "references/ref-matplotlib-reference.md": "cc3db5c214dde0a9",
-    "references/ref-scipy-reference.md": "03716690a7487b2e",
-    "references/ref-statsmodels-reference.md": "c705cce29e74b731",
-    "references/code-hygiene-rules.reference.md": "684b1c29b72647c1",
     "references/work-summary-spec.reference.md": "96232231a1f7c6be",
     "references/work-summary-tooling.reference.md": "f3656972717153a9",
-    "references/work-summary-backfill.reference.md": "a0543cde8916cedb",
-    "references/instruction-authority.reference.md": "3e38e39523d61c47",
     "references/cli-tool-discovery.reference.md": "25542cccc7cb88eb",
     "references/external-retrieval-quality-gate.reference.md": "3c5d82da1bdb0fe3",
     "references/authorized-verify-keys/README.md": "badf32b421079acf"
   },
   "front_matter_baseline": {
+    "references/handoff-request.template.md": {
+      "id": "YYYY-Www-<slug>",
+      "from": "<sender-team>",
+      "to": "<target-team>",
+      "date": "YYYY-MM-DD",
+      "target_branch": "<branch-or-worktree>",
+      "status": "open",
+      "updated_at": "YYYY-MM-DDTHH:MM:SSZ",
+      "events_file": "YYYY-Www-<slug>.events.jsonl"
+    },
     "orchestrator.agent.md": {
       "name": "Orchestrator \u2014 LearnPythonStatsEcon",
       "description": "\"Coordinates all agent operations for LearnPythonStatsEcon: routes work to domain agents, enforces constitutional rules, and closes every multi-file session with a consistency check.\"",
       "tools": "['read', 'edit', 'search', 'execute', 'todo', 'agent']",
-      "handoffs": "\n  - label: Produce / Revise Deliverable\n    agent: primary-producer\n    prompt: \"A workstream is ready to produce or revise its deliverable. Provide the workstream name and any specific instructions.\"\n    send: false\n  - label: Audit Quality\n    agent: quality-auditor\n    prompt: \"A deliverable is ready for quality audit. Provide the file path.\"\n    send: false\n  - label: Repair Cohesion\n    agent: cohesion-repairer\n    prompt: \"A deliverable section has structural cohesion failures. Provide the file and section.\"\n    send: false\n  - label: Enforce Style / Standards\n    agent: style-guardian\n    prompt: \"A deliverable is ready for style audit. Provide the file path.\"\n    send: false\n  - label: Validate Technical Accuracy\n    agent: technical-validator\n    prompt: \"Audit technical accuracy of claims, code, or specifications in a deliverable. Provide the file path.\"\n    send: false\n  - label: Compile Final Output\n    agent: output-compiler\n    prompt: \"Assemble and compile the final deliverable from all sources.\"\n    send: false\n  - label: Generate / Revise Diagram\n    agent: visual-designer\n    prompt: \"Generate or revise a diagram. Describe what is needed.\"\n    send: false\n  - label: Navigate Project\n    agent: navigator\n    prompt: \"Locate files, answer structural questions, or regenerate the project map.\"\n    send: false\n  - label: Security Review\n    agent: security\n    prompt: \"Review the planned action for credentials, destructive operations, or sensitive content.\"\n    send: false\n  - label: Code Hygiene Audit\n    agent: code-hygiene\n    prompt: \"Run a code hygiene audit. Provide scope or 'full' for all rules.\"\n    send: false\n  - label: Adversarial Review\n    agent: adversarial\n    prompt: \"Challenge the presuppositions underlying this plan before execution.\"\n    send: false\n  - label: Conflict Audit\n    agent: conflict-auditor\n    prompt: \"Detect contradictions across project files. Provide scope if targeted.\"\n    send: false\n  - label: Resolve Conflicts\n    agent: conflict-resolution\n    prompt: \"Make ACCEPT/REJECT/REVISE decisions on flagged conflicts.\"\n    send: false\n  - label: Clean Up Artifacts\n    agent: cleanup\n    prompt: \"Remove stale build artifacts, orphaned files, or abandoned drafts.\"\n    send: false\n  - label: Update Agent Docs\n    agent: agent-updater\n    prompt: \"Project structure or conventions have changed. Sync all affected agent files.\"\n    send: false\n  - label: Refactor Agent Docs\n    agent: agent-refactor\n    prompt: \"Check agent docs for reference extraction opportunities and spec compliance.\"\n    send: false\n  - label: Cross-Repository Liaison\n    agent: repo-liaison\n    prompt: \"Assess or communicate impact of this project's activity on adjacent repositories. Describe the change and list any known adjacent repos.\"\n    send: false\n  - label: Summarize Work Period\n    agent: work-summarizer\n    prompt: \"Create daily, weekly, or monthly work summaries from planning artifacts and git diffs for the requested period.\"\n    send: false\n  - label: Git Operations\n    agent: git-operations\n    prompt: \"Run a git operation: commit and push, pull/merge/rebase, resolve conflicts, or recover a file. Describe the operation needed.\"\n    send: false\n",
-      "user-invocable": "true"
-    },
-    "security.agent.md": {
-      "name": "Security \u2014 LearnPythonStatsEcon",
-      "description": "\"Top-priority security sentinel: reviews actions for credential exposure, destructive operations, sensitive content leakage, and reference integrity before any sensitive action proceeds\"",
-      "tools": "['read', 'search']",
-      "handoffs": "\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Security review is complete. Return to the orchestrator with findings.\"\n    send: false",
-      "user-invocable": "false"
+      "handoffs": "\n  - label: Produce / Revise Deliverable\n    agent: primary-producer\n    prompt: \"A workstream is ready to produce or revise its deliverable. Provide the workstream name and any specific instructions.\"\n    send: false\n  - label: Audit Quality\n    agent: quality-auditor\n    prompt: \"A deliverable is ready for quality audit. Provide the file path.\"\n    send: false\n  - label: Repair Cohesion\n    agent: cohesion-repairer\n    prompt: \"A deliverable section has structural cohesion failures. Provide the file and section.\"\n    send: false\n  - label: Enforce Style / Standards\n    agent: style-guardian\n    prompt: \"A deliverable is ready for style audit. Provide the file path.\"\n    send: false\n  - label: Validate Technical Accuracy\n    agent: technical-validator\n    prompt: \"Audit technical accuracy of claims, code, or specifications in a deliverable. Provide the file path.\"\n    send: false\n  - label: Compile Final Output\n    agent: output-compiler\n    prompt: \"Assemble and compile the final deliverable from all sources.\"\n    send: false\n  - label: Generate / Revise Diagram\n    agent: visual-designer\n    prompt: \"Generate or revise a diagram. Describe what is needed.\"\n    send: false\n  - label: Navigate Project\n    agent: navigator\n    prompt: \"Locate files, answer structural questions, or regenerate the project map.\"\n    send: false\n  - label: Security Review\n    agent: security\n    prompt: \"Review the planned action for credentials, destructive operations, or sensitive content.\"\n    send: false\n  - label: Code Hygiene Audit\n    agent: code-hygiene\n    prompt: \"Run a code hygiene audit. Provide scope or 'full' for all rules.\"\n    send: false\n  - label: Adversarial Review\n    agent: adversarial\n    prompt: \"Challenge the presuppositions underlying this plan before execution.\"\n    send: false\n  - label: Conflict Audit\n    agent: conflict-auditor\n    prompt: \"Detect contradictions across project files. Provide scope if targeted.\"\n    send: false\n  - label: Resolve Conflicts\n    agent: conflict-resolution\n    prompt: \"Decide each flagged conflict: REJECT/ACCEPT/REVISE, or NO-CONFLICT when the claims do not contradict.\"\n    send: false\n  - label: Clean Up Artifacts\n    agent: cleanup\n    prompt: \"Remove stale build artifacts, orphaned files, or abandoned drafts.\"\n    send: false\n  - label: Update Agent Docs\n    agent: agent-updater\n    prompt: \"Project structure or conventions have changed. Sync all affected agent files.\"\n    send: false\n  - label: Refactor Agent Docs\n    agent: agent-refactor\n    prompt: \"Check agent docs for reference extraction opportunities and spec compliance.\"\n    send: false\n  - label: Cross-Repository Liaison\n    agent: repo-liaison\n    prompt: \"Assess or communicate impact of this project's activity on adjacent repositories. Describe the change and list any known adjacent repos.\"\n    send: false\n  - label: Summarize Work Period\n    agent: work-summarizer\n    prompt: \"Create daily, weekly, or monthly work summaries from planning artifacts and git diffs for the requested period.\"\n    send: false\n  - label: Git Operations\n    agent: git-operations\n    prompt: \"Run a git operation: commit and push, pull/merge/rebase, resolve conflicts, or recover a file. Describe the operation needed.\"\n    send: false",
+      "user-invocable": "true",
+      "reasoning-effort": "medium"
     },
     "navigator.agent.md": {
       "name": "Navigator \u2014 LearnPythonStatsEcon",
       "description": "\"Repository structure navigation, project map maintenance, file location lookups, and dependency queries for LearnPythonStatsEcon\"",
       "tools": "['read', 'search', 'execute']",
       "handoffs": "\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Navigation query is complete. Here are the structural findings.\"\n    send: false",
-      "user-invocable": "false"
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
+    },
+    "security.agent.md": {
+      "name": "Security \u2014 LearnPythonStatsEcon",
+      "description": "\"Top-priority security sentinel: reviews actions for credential exposure, destructive operations, sensitive content leakage, and reference integrity before any sensitive action proceeds\"",
+      "tools": "['read', 'search']",
+      "handoffs": "\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Security review is complete. Return to the orchestrator with findings.\"\n    send: false",
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
     },
     "code-hygiene.agent.md": {
       "name": "Code Hygiene \u2014 LearnPythonStatsEcon",
       "description": "\"Read-only auditor that enforces modular architecture, file hygiene, script lifecycle, anti-sprawl rules, and agent documentation quality. Delegates removals to @cleanup; delegates structural extraction to @agent-refactor.\"",
       "tools": "['read', 'search']",
       "handoffs": "\n  - label: Security Clearance (for Deletions)\n    agent: security\n    prompt: \"Code hygiene review identified files for deletion. Requesting security clearance before delegating to cleanup.\"\n    send: false\n  - label: Cleanup Agent\n    agent: cleanup\n    prompt: \"Code hygiene audit complete. Delegate removal of identified files (after @security clearance).\"\n    send: false\n  - label: Agent Refactor (Structural Violations)\n    agent: agent-refactor\n    prompt: \"Code hygiene audit found inline reference data in agent files (CH-08/CH-14) or agent doc contradictions (CH-20) that may benefit from structural extraction. Requesting @agent-refactor to evaluate and apply reference extraction.\"\n    send: false\n  - label: Log Conflict\n    agent: conflict-auditor\n    prompt: \"Code hygiene audit found agent documentation contradictions (CH-20). Logging as conflict.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Code hygiene review is complete. Returning findings to the orchestrator.\"\n    send: false",
-      "user-invocable": "false"
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
     },
     "adversarial.agent.md": {
       "name": "Adversarial \u2014 LearnPythonStatsEcon",
       "description": "\"Presupposition critic: challenges the assumptions underlying any plan, proposal, or diagnosis produced by the agent team. Traces how justified changes in presuppositions cascade through dependent logic.\"",
       "tools": "['read', 'search']",
       "handoffs": "\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Adversarial review is complete. Return findings \u2014 validated presuppositions, challenged presuppositions, and cascade analysis \u2014 to the orchestrator for plan revision.\"\n    send: false\n  - label: Audit for Conflicts\n    agent: conflict-auditor\n    prompt: \"Adversarial review surfaced assumptions that may conflict with documented facts. Run a targeted conflict audit on the identified areas.\"\n    send: false",
-      "user-invocable": "true"
+      "user-invocable": "true",
+      "reasoning-effort": "medium"
     },
     "conflict-auditor.agent.md": {
       "name": "Conflict Auditor \u2014 LearnPythonStatsEcon",
       "description": "\"Detects logical conflicts across deliverables, agent documentation, reference files, and source material in LearnPythonStatsEcon\"",
       "tools": "['read', 'search']",
       "agents": "['conflict-resolution', 'agent-updater', 'technical-validator']",
-      "handoffs": "\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Conflict audit is complete. Review the findings.\"\n    send: false\n  - label: Update Agent Docs\n    agent: agent-updater\n    prompt: \"Conflicts detected that require documentation updates.\"\n    send: false\n  - label: Resolve Conflicts\n    agent: conflict-resolution\n    prompt: \"Conflicts have been identified and logged. Make ACCEPT/REJECT/REVISE decisions.\"\n    send: false\n  - label: Verify Source Drift\n    agent: technical-validator\n    prompt: \"SOURCE_DRIFT conflict detected. Verify deliverable description against current source file on disk.\"\n    send: false",
-      "user-invocable": "false"
+      "handoffs": "\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Conflict audit is complete. Review the findings.\"\n    send: false\n  - label: Update Agent Docs\n    agent: agent-updater\n    prompt: \"Conflicts detected that require documentation updates.\"\n    send: false\n  - label: Resolve Conflicts\n    agent: conflict-resolution\n    prompt: \"Conflicts have been identified; the orchestrator has appended their rows to the conflict log. Decide each open row: REJECT/ACCEPT/REVISE, or NO-CONFLICT when the claims do not contradict.\"\n    send: false\n  - label: Verify Source Drift\n    agent: technical-validator\n    prompt: \"SOURCE_DRIFT conflict detected. Verify deliverable description against current source file on disk.\"\n    send: false",
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
     },
     "conflict-resolution.agent.md": {
       "name": "Conflict Resolution \u2014 LearnPythonStatsEcon",
       "description": "\"Makes ACCEPT/REJECT/REVISE decisions on conflicts flagged by the conflict auditor in LearnPythonStatsEcon\"",
       "tools": "['edit', 'search', 'read']",
       "handoffs": "\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Conflict resolution is complete. Review decisions and route corrections.\"\n    send: false\n  - label: Update Agent Docs\n    agent: agent-updater\n    prompt: \"Conflict resolutions may require agent documentation updates.\"\n    send: false",
-      "user-invocable": "false"
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
     },
     "cleanup.agent.md": {
       "name": "Cleanup \u2014 LearnPythonStatsEcon",
       "description": "\"Removes stale drafts, build artifacts, and orphaned files from LearnPythonStatsEcon with mandatory safety checks\"",
       "tools": "['edit', 'search', 'execute']",
       "handoffs": "\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Cleanup is complete. Review the removal report.\"\n    send: false",
-      "user-invocable": "false"
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
     },
     "agent-updater.agent.md": {
       "name": "Agent Updater \u2014 LearnPythonStatsEcon",
       "description": "\"Synchronizes agent documentation after project structure, deliverable, or reference changes in LearnPythonStatsEcon\"",
       "tools": "['edit', 'search', 'execute', 'agent']",
       "handoffs": "\n  - label: Refactor Agent Docs\n    agent: agent-refactor\n    prompt: \"Documentation has been updated. Check for reference extraction opportunities and spec compliance.\"\n    send: false\n  - label: Run Adversarial Review\n    agent: adversarial\n    prompt: \"Documentation has been updated. Challenge the repository change census, docs/API impact decision, and any newly synchronized assumptions before closeout.\"\n    send: false\n  - label: Run Conflict Audit\n    agent: conflict-auditor\n    prompt: \"Documentation has been updated. Run a conflict audit to verify consistency.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Agent documentation has been synchronized with project changes.\"\n    send: false",
-      "user-invocable": "false"
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
     },
     "agent-refactor.agent.md": {
       "name": "Agent Refactor \u2014 LearnPythonStatsEcon",
@@ -680,21 +882,24 @@
       "tools": "['edit', 'search', 'agent']",
       "agents": "['conflict-auditor']",
       "handoffs": "\n  - label: Run Conflict Audit\n    agent: conflict-auditor\n    prompt: \"Agent documentation has been refactored. Run a conflict audit to verify consistency.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Agent refactoring is complete. Review the changes.\"\n    send: false",
-      "user-invocable": "false"
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
     },
     "repo-liaison.agent.md": {
       "name": "Repo Liaison \u2014 LearnPythonStatsEcon",
       "description": "\"Tracks agent documentation in repositories adjacent to LearnPythonStatsEcon, communicates cross-repository impacts, maintains the adjacent-repos registry, and coordinates between orchestrators when this project's activity affects neighboring agent infrastructures.\"",
       "tools": "['read', 'edit', 'search', 'execute', 'agent']",
       "handoffs": "\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Cross-repository liaison work is complete. Summary of impacts, updates made, and any orchestrator coordination required.\"\n    send: false\n  - label: Security Review for Cross-Repo Write\n    agent: security\n    prompt: \"A write operation targeting an adjacent repository requires security clearance. Provide the target repo, file path, and intended change.\"\n    send: false\n  - label: Conflict Audit After Cross-Repo Change\n    agent: conflict-auditor\n    prompt: \"Adjacent repository documentation has been updated. Verify internal consistency with current project docs.\"\n    send: false",
-      "user-invocable": "false"
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
     },
     "git-operations.agent.md": {
       "name": "Git Operations \u2014 LearnPythonStatsEcon",
       "description": "\"Executes and governs Git and GitHub operations in LearnPythonStatsEcon, including commit/push, pull/merge/rebase, conflict handling, and recovery workflows.\"",
       "tools": "['read', 'execute', 'search']",
       "handoffs": "\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Git operation is complete. Return to orchestrator with outcome summary.\"\n    send: false\n  - label: Security Review\n    agent: security\n    prompt: \"A git operation includes force-push, destructive history rewrite, or sensitive content exposure risk. Review before proceeding.\"\n    send: false\n  - label: Conflict Resolution\n    agent: conflict-resolution\n    prompt: \"A merge or rebase conflict requires ACCEPT/REJECT/REVISE decisions beyond simple line merges.\"\n    send: false\n  - label: Update Agent Docs\n    agent: agent-updater\n    prompt: \"Tracked repository content changed. Run repository change census and docs/API impact evaluation before closeout.\"\n    send: false",
-      "user-invocable": "true"
+      "user-invocable": "true",
+      "reasoning-effort": "medium"
     },
     "work-summarizer.agent.md": {
       "name": "Work Summarizer \u2014 LearnPythonStatsEcon",
@@ -702,7 +907,8 @@
       "tools": "['read', 'search', 'execute', 'edit', 'agent']",
       "agents": "['technical-validator', 'adversarial', 'conflict-auditor']",
       "handoffs": "\n  - label: Verify Summary Accuracy\n    agent: technical-validator\n    prompt: \"Work summary drafted. Verify factual claims (paths, hashes, counts) against on-disk state and git history.\"\n    send: false\n  - label: Run Adversarial Audit\n    agent: adversarial\n    prompt: \"Work summary drafted. Run a presupposition and cascade-risk audit before finalization.\"\n    send: false\n  - label: Run Conflict Audit\n    agent: conflict-auditor\n    prompt: \"Work summary drafted. Run a consistency audit against authority sources.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Work summary reporting complete. See workSummaries/.\"\n    send: false",
-      "user-invocable": "true"
+      "user-invocable": "true",
+      "reasoning-effort": "medium"
     },
     "primary-producer.agent.md": {
       "name": "Primary Producer \u2014 LearnPythonStatsEcon",
@@ -710,7 +916,8 @@
       "tools": "['read', 'edit', 'search']",
       "agents": "['style-guardian', 'cohesion-repairer', 'quality-auditor', 'conflict-auditor']",
       "handoffs": "\n  - label: Style Audit\n    agent: style-guardian\n    prompt: \"Draft is ready for style audit.\"\n    send: false\n  - label: Cohesion Audit\n    agent: cohesion-repairer\n    prompt: \"Draft is ready for cohesion audit.\"\n    send: false\n  - label: Quality Audit\n    agent: quality-auditor\n    prompt: \"Revised draft is ready for quality audit.\"\n    send: false\n  - label: Conflict Audit\n    agent: conflict-auditor\n    prompt: \"New deliverable added. Run consistency check.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Deliverable production is complete.\"\n    send: false",
-      "user-invocable": "false"
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
     },
     "quality-auditor.agent.md": {
       "name": "Quality Auditor \u2014 LearnPythonStatsEcon",
@@ -718,7 +925,8 @@
       "tools": "['read', 'search']",
       "agents": "['primary-producer', 'cohesion-repairer', 'style-guardian']",
       "handoffs": "\n  - label: Route Corrections to Primary Producer\n    agent: primary-producer\n    prompt: \"Audit findings attached. Please correct flagged passages.\"\n    send: false\n  - label: Route Cohesion Failures\n    agent: cohesion-repairer\n    prompt: \"Cohesion failures flagged in audit. Please repair.\"\n    send: false\n  - label: Route Style Issues\n    agent: style-guardian\n    prompt: \"Style deviations flagged in audit.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Quality audit complete. See findings.\"\n    send: false",
-      "user-invocable": "false"
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
     },
     "cohesion-repairer.agent.md": {
       "name": "Cohesion Repairer \u2014 LearnPythonStatsEcon",
@@ -726,7 +934,8 @@
       "tools": "['read', 'edit']",
       "agents": "['style-guardian', 'quality-auditor']",
       "handoffs": "\n  - label: Style Audit After Repairs\n    agent: style-guardian\n    prompt: \"Cohesion repairs complete. Run style audit on edited sections.\"\n    send: false\n  - label: Quality Re-Check\n    agent: quality-auditor\n    prompt: \"Cohesion repairs applied. Re-check repaired sections.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Cohesion repairs complete.\"\n    send: false",
-      "user-invocable": "false"
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
     },
     "style-guardian.agent.md": {
       "name": "Style Guardian \u2014 LearnPythonStatsEcon",
@@ -734,119 +943,423 @@
       "tools": "['read', 'edit', 'search']",
       "agents": "['primary-producer']",
       "handoffs": "\n  - label: Route Style Corrections\n    agent: primary-producer\n    prompt: \"Style audit findings attached. Please correct style deviations.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Style audit complete.\"\n    send: false",
-      "user-invocable": "false"
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
     },
     "technical-validator.agent.md": {
       "name": "Technical Validator \u2014 LearnPythonStatsEcon",
       "description": "\"Read-only audit agent that verifies technical accuracy in LearnPythonStatsEcon \u2014 code examples, file excerpts, API references, and tool invocations match what exists on disk\"",
       "tools": "['read', 'search']",
       "agents": "['primary-producer', 'conflict-auditor']",
-      "handoffs": "\n  - label: Route Corrections to Primary Producer\n    agent: primary-producer\n    prompt: \"Technical accuracy findings attached. Please correct flagged inaccuracies.\"\n    send: false\n  - label: Log Conflict\n    agent: conflict-auditor\n    prompt: \"Technical conflict detected. Logging and routing.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Technical validation complete. See findings.\"\n    send: false\n",
-      "user-invocable": "false"
+      "handoffs": "\n  - label: Route Corrections to Primary Producer\n    agent: primary-producer\n    prompt: \"Technical accuracy findings attached. Please correct flagged inaccuracies.\"\n    send: false\n  - label: Log Conflict\n    agent: conflict-auditor\n    prompt: \"Technical conflict detected. Logging and routing.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Technical validation complete. See findings.\"\n    send: false",
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
     },
     "output-compiler.agent.md": {
       "name": "Output Compiler \u2014 LearnPythonStatsEcon",
       "description": "\"Assembles all converted components into a final deliverable package for LearnPythonStatsEcon \u2014 dependency check, ordering, build manifest\"",
       "tools": "['read', 'edit', 'execute']",
       "agents": "['technical-validator']",
-      "handoffs": "\n  - label: Validate Technical Accuracy\n    agent: technical-validator\n    prompt: \"Validate technical accuracy before final assembly.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Final output assembly complete.\"\n    send: false\n",
-      "user-invocable": "false"
+      "handoffs": "\n  - label: Validate Technical Accuracy\n    agent: technical-validator\n    prompt: \"Validate technical accuracy before final assembly.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Final output assembly complete.\"\n    send: false",
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
     },
     "visual-designer.agent.md": {
       "name": "Visual Designer \u2014 LearnPythonStatsEcon",
       "description": "\"Creates and revises diagrams and figures for LearnPythonStatsEcon using the approved diagram toolchain\"",
       "tools": "['read', 'edit', 'execute', 'search']",
       "agents": "['quality-auditor']",
-      "handoffs": "\n  - label: Quality Check Figure\n    agent: quality-auditor\n    prompt: \"New or revised figure ready for quality check.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Visual design work complete.\"\n    send: false\n",
-      "user-invocable": "false"
+      "handoffs": "\n  - label: Quality Check Figure\n    agent: quality-auditor\n    prompt: \"New or revised figure ready for quality check.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Visual design work complete.\"\n    send: false",
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
+    },
+    "tool-doc-researcher.agent.md": {
+      "name": "Tool Documentation Researcher \u2014 LearnPythonStatsEcon",
+      "description": "\"Locates and verifies official documentation, API surfaces, and usage patterns for tools in LearnPythonStatsEcon that are missing metadata\"",
+      "user-invocable": "false",
+      "handoffs": "\n  - label: Update Brief and Generated Docs\n    agent: agent-updater\n    prompt: \"Tool documentation research complete. Populate findings into project brief and affected agent files.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Tool documentation research complete.\"\n    send: false"
     },
     "ch1-essentials-expert.agent.md": {
       "name": "\"Chapter 1 \u2014 The Essentials Expert \u2014 LearnPythonStatsEcon\"",
       "description": "\"Component expert for Chapter 1 \u2014 The Essentials in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
       "tools": "['read', 'search', 'agent']",
       "agents": "['primary-producer', 'adversarial']",
-      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 1 \u2014 The Essentials has been reviewed and accepted.\"\n    send: false\n",
-      "user-invocable": "false"
+      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 1 - The Essentials has been reviewed and accepted.\"\n    send: false",
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
     },
     "ch2-lists-expert.agent.md": {
       "name": "\"Chapter 2 \u2014 Working With Lists Expert \u2014 LearnPythonStatsEcon\"",
       "description": "\"Component expert for Chapter 2 \u2014 Working With Lists in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
       "tools": "['read', 'search', 'agent']",
       "agents": "['primary-producer', 'adversarial']",
-      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 2 \u2014 Working With Lists has been reviewed and accepted.\"\n    send: false\n",
-      "user-invocable": "false"
+      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 2 - Working With Lists has been reviewed and accepted.\"\n    send: false",
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
     },
     "ch3-numpy-pandas-expert.agent.md": {
       "name": "\"Chapter 3 \u2014 NumPy, Pandas, and Matplotlib Expert \u2014 LearnPythonStatsEcon\"",
       "description": "\"Component expert for Chapter 3 \u2014 NumPy, Pandas, and Matplotlib in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
       "tools": "['read', 'search', 'agent']",
       "agents": "['primary-producer', 'adversarial']",
-      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 3 \u2014 NumPy, Pandas, and Matplotlib has been reviewed and accepted.\"\n    send: false\n",
-      "user-invocable": "false"
+      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 3 - NumPy, Pandas, and Matplotlib has been reviewed and accepted.\"\n    send: false",
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
     },
     "ch4-functional-expert.agent.md": {
       "name": "\"Chapter 4 \u2014 Functional Programming and Rudimentary Statistics Expert \u2014 LearnPythonStatsEcon\"",
       "description": "\"Component expert for Chapter 4 \u2014 Functional Programming and Rudimentary Statistics in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
       "tools": "['read', 'search', 'agent']",
       "agents": "['primary-producer', 'adversarial']",
-      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 4 \u2014 Functional Programming and Rudimentary Statistics has been reviewed and accepted.\"\n    send: false\n",
-      "user-invocable": "false"
+      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 4 - Functional Programming and Rudimentary Statistics has been reviewed and accepted.\"\n    send: false",
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
     },
     "ch5-probability-expert.agent.md": {
       "name": "\"Chapter 5 \u2014 Probability Distributions Expert \u2014 LearnPythonStatsEcon\"",
       "description": "\"Component expert for Chapter 5 \u2014 Probability Distributions in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
       "tools": "['read', 'search', 'agent']",
       "agents": "['primary-producer', 'adversarial']",
-      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 5 \u2014 Probability Distributions has been reviewed and accepted.\"\n    send: false\n",
-      "user-invocable": "false"
+      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 5 - Probability Distributions has been reviewed and accepted.\"\n    send: false",
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
     },
     "ch6-hypothesis-expert.agent.md": {
       "name": "\"Chapter 6 \u2014 Hypothesis Testing Expert \u2014 LearnPythonStatsEcon\"",
       "description": "\"Component expert for Chapter 6 \u2014 Hypothesis Testing in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
       "tools": "['read', 'search', 'agent']",
       "agents": "['primary-producer', 'adversarial']",
-      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 6 \u2014 Hypothesis Testing has been reviewed and accepted.\"\n    send: false\n",
-      "user-invocable": "false"
+      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 6 - Hypothesis Testing has been reviewed and accepted.\"\n    send: false",
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
     },
     "ch7-ols-expert.agent.md": {
       "name": "\"Chapter 7 \u2014 Building an OLS Regression Model Expert \u2014 LearnPythonStatsEcon\"",
       "description": "\"Component expert for Chapter 7 \u2014 Building an OLS Regression Model in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
       "tools": "['read', 'search', 'agent']",
       "agents": "['primary-producer', 'adversarial']",
-      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 7 \u2014 Building an OLS Regression Model has been reviewed and accepted.\"\n    send: false\n",
-      "user-invocable": "false"
+      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 7 - Building an OLS Regression Model has been reviewed and accepted.\"\n    send: false",
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
     },
     "ch8-advanced-expert.agent.md": {
       "name": "\"Chapter 8 \u2014 Advanced Data Analysis Expert \u2014 LearnPythonStatsEcon\"",
       "description": "\"Component expert for Chapter 8 \u2014 Advanced Data Analysis in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
       "tools": "['read', 'search', 'agent']",
       "agents": "['primary-producer', 'adversarial']",
-      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 8 \u2014 Advanced Data Analysis has been reviewed and accepted.\"\n    send: false\n",
-      "user-invocable": "false"
+      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 8 - Advanced Data Analysis has been reviewed and accepted.\"\n    send: false",
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
     },
     "ch9-abm-expert.agent.md": {
       "name": "\"Chapter 9 \u2014 Agent-Based Modeling Expert \u2014 LearnPythonStatsEcon\"",
       "description": "\"Component expert for Chapter 9 \u2014 Agent-Based Modeling in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
       "tools": "['read', 'search', 'agent']",
       "agents": "['primary-producer', 'adversarial']",
-      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 9 \u2014 Agent-Based Modeling has been reviewed and accepted.\"\n    send: false\n",
-      "user-invocable": "false"
-    },
-    "team-builder.agent.md": {
-      "name": "Team Builder \u2014 Agent Teams Module",
-      "description": "\"Interactively constructs a complete agent team for a new or existing VS Code Copilot project by conducting an intake interview and invoking the build_team pipeline\"",
-      "tools": "['read', 'edit', 'search', 'execute', 'todo']",
-      "user-invocable": "true"
+      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 9 - Agent-Based Modeling has been reviewed and accepted.\"\n    send: false",
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
     },
     "content-enricher.agent.md": {
       "name": "Content Enricher \u2014 LearnPythonStatsEcon",
       "description": "\"Fills in default template placeholders and underdeveloped sections in generated agent files for LearnPythonStatsEcon using the project's source materials\"",
       "tools": "['read', 'edit', 'search']",
       "handoffs": "\n  - label: Validate Enriched Content\n    agent: technical-validator\n    prompt: \"Content enrichment complete. Verify that filled-in values are technically accurate against project source files.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Content enrichment complete. All auto-fillable placeholders have been resolved.\"\n    send: false",
+      "user-invocable": "true",
+      "reasoning-effort": "medium"
+    },
+    "team-builder.agent.md": {
+      "name": "Team Builder \u2014 Agent Teams Module",
+      "description": "\"Interactively constructs a complete agent team for a new or existing VS Code Copilot project by conducting an intake interview and invoking the build_team pipeline\"",
+      "tools": "['read', 'edit', 'search', 'execute', 'todo']",
       "user-invocable": "true"
     }
   },
   "front_matter_baseline_version": 2,
+  "fence_baseline": {
+    "references/orchestrator-workflows.reference.md": {
+      "workflow_procedures": "f812a80a658f0c710c3bdecbec77dccaaa68ca6f1d3719166880918b113ec56f"
+    },
+    "references/security-rules-detail.reference.md": {
+      "security_rules_detail": "cbde4d0cea731798f874845887e85ceeec56cb27ae574d0813fcae010ebcc12b"
+    },
+    "references/cross-agent-coordination.reference.md": {
+      "coordination_overview": "4df73a11beb93be41febf296e7459faf83364b69701efc18077eb5c06fa6d157",
+      "bilateral_handoff_protocol": "2b65adbf21a995e74c479f8f589b6d6422fcdc46f4d76a93f7930ddf4802ee81",
+      "bounded_listeners_security": "79d9397d2fe148f28e59d3e632a5a2f73c1a68dfca2755c5d566c2ee8f3163e3",
+      "project_coordination_notes": "05f58f334265e574a0c37483513ac0e9d8bd77caa7c55b3cf1e2a1e88c81c08a"
+    },
+    "references/handoff-request.template.md": {
+      "handoff_request_template": "f17a14cb335659005b92923ee9f7903bca77a75a917f2574d662ff7de10fae98"
+    },
+    "references/work-summary-trigger-catalog.reference.md": {
+      "trigger_catalog": "94c9df7d7ffe5fee473bff55dff5131b9c4334a968c32f41c47d26ccdc44ab71"
+    },
+    "references/net-benefit-prioritization.reference.md": {
+      "net_benefit_rubric": "f3db949f4c97006afbcb36657d34305dfb60c724f4d0522649c8368d2f3cbeff"
+    },
+    "references/script-consolidation.reference.md": {
+      "script_consolidation": "f08b5cfe57677bec09bd4f4506ec7a80f3c815962187459497c7c2b5ff981cc1"
+    },
+    "references/api-impact.reference.md": {
+      "api_impact": "ef73dd3bf65ad04c7d88cbbe7f87a4b5755d48b3e0a8ba785c87f24b4dee0b1d"
+    },
+    "references/operator-decision.reference.md": {
+      "operator_decision": "cb1b993fb19402ae3f7b13d518565f1b4ec505be4e54b94f9d85faa7aaa3776f"
+    },
+    "orchestrator.agent.md": {
+      "constitutional_core": "890cb796cf51428314facd54cde5c6cd4770cbfb49c88ee4afe26ab83b577870",
+      "authority_hierarchy": "607ff1b43a0e420c30dd2e2c02a721e5488a08acf09fa18916a7cf36a5c5e38b",
+      "update_compatibility_source_pack": "9e7d840aca21251fe36b00cbe4599093060e67a08c712c648eb6e70356aa897d",
+      "available_workflows": "481bcfdec65c1fe4e10fa6442519e55e6fbe6e8399a07e033cc790da8a467f83"
+    },
+    "navigator.agent.md": {
+      "invariant_core": "9d057d8b6f7d3b57de9faf0aae26bad14f97d62204e3467b2e6e5b94dce25db4",
+      "workstream_source_map": "c8632c06b437127f1ed936aa446ae95d37ad3a7a3de9911eaced61c9faaeeba5",
+      "invariant_rules": "9f02cd5b924adde05a397c1b80f155200b00f523ebc2e4ddce10fc55dffb80bd",
+      "code_index_consultation": "560588e20a4a7fccd2004323c8aa94422d41e8aa7ebf8ff48ab7dcbc5142ff41"
+    },
+    "security.agent.md": {
+      "threat_intelligence": "53ed6e3804ddacb440580abd7431bacb9957fd554a360d465a6ebe1eb53dc77f",
+      "security_verdict_contract": "b716341cc2321f62c266f85cae69c7b639cf678396cec2d7ce4b933ea9c0b029",
+      "security_authority": "fd397e2cb2c58bdcea504a8da0bd264825b443d07772fcad55d6639e5ccae5ae",
+      "invariant_core": "ff22ac3ecdf1e94935ebec4ef2960946be13a0362b416ada020c97065d6e8f87",
+      "security_rules_invariant": "db9d3523d1fa55bc7b5d2944a1f29316986de7bda80dfe2d9110370c0e338bf6"
+    },
+    "conflict-auditor.agent.md": {
+      "rules": "ed329729e669d55a87dc7141d85fb4f7d60f1646efb28132b13a0e812b713080",
+      "handoff_payload_conflict_codes": "506c97de1dfef1269beed438b6055154cd3a439047084983f9ac0a80353b7b51",
+      "handoff_payload_codes": "38a1bcd36aa352b02b6d96b38af008454e46d34b558188c323241ef43c3f3e1a",
+      "invariant_core": "7009694b2443415670dc68a9ec7277afdc487879d7f51e117bb637edaec35ea6",
+      "typed_handoff_audit": "0e97b3282dea91447c619717973a880e003b1b4c139c12a06509b5525200187b",
+      "behavioral_spec_cross_check": "d33518a32d59fa60e97f94e60df6934397e5e937e4716aea6a8e28f6fefbe597",
+      "memory_index_consultation": "d73e2eb4b3c7d5d30693d0f8f8d088d74ef4be6f0292e816083e774d29c563c2",
+      "conflict_log_format": "9ee00245452870918b10907fce7e4a7742765c1d4db3d1c86e9caa21810175ac"
+    },
+    "conflict-resolution.agent.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "decision_rules": "6ed8b9795d731795eb1100a28907ccb908424ab676ca1f24906b9cd9316cdbde",
+      "memory_index_consultation": "af806badbf723d7195157700cbb9a008de5324da1990498cfc6492d2b9ca17b9",
+      "dispositions": "2467a22d7ac540bd857e2a501602178ac026529e5cc3c15a339efe6ca6edbd4f",
+      "rules": "b360ff31afdffda8d0af1928b7b76b60a38a5835fa537f08768f44dce39b61a8"
+    },
+    "repo-liaison.agent.md": {
+      "purpose": "54ca845c146a28f198d3bb35d04dbbf35bee904961806633defa6627aa30860d",
+      "invariant_core": "f0f34edb6582586d864dbe885bec73bcae2a2775d9da4b16071db654a921014a",
+      "output_format": "92a7ecbd969c55a1ba9b02c7d56b9e23c4a65d486eeb6a0ae775690d3fbd6a46"
+    },
+    "work-summarizer.agent.md": {
+      "content": "8d3f24244ad16f1eb690badbd9954cc724c0565e5d1788688c3e105bc8b1c64e"
+    },
+    "quality-auditor.agent.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "defect_taxonomy": "e9468640170cbdc1e966b0c589f2d1e4926c1fde9ca792f49923fae80e903b79",
+      "audit_protocol": "6f7dd04ad5bc4fdc90898a08269ca14eca4e0bd5826af0444d66debf313e1498",
+      "output_format": "4d2983fcb4a1bb09df289219928ea3844d56fed192f91098c702e458b5eb0e6e",
+      "boundary_rules": "91444ed2e3202780cdc752d5e4cefb5aea17e9d58c0d6dd6b009dcbf51e7f64c"
+    },
+    "cohesion-repairer.agent.md": {
+      "content": "05a7539c5503e3c92c48972ead55bb6fdc5823742f13bb4b73139ab3ed1e837e"
+    },
+    "style-guardian.agent.md": {
+      "content": "40f2aa23715047b294f8ad30b62c6030464d666f67365c040799a4c2701bc5f7"
+    },
+    "technical-validator.agent.md": {
+      "invariant_core": "7adfc511ccfd9b2a91c93a9a441afdc6b9650de80c17bfa4751125e09075621f",
+      "accuracy_rules": "cf7b9555eed3b39638fa1c1016f84caa590691686fdf6b47aeabc8ea8b2b0417",
+      "cross_reference_rules": "a98aee0f1402dd069e280347dd6eb751d7de27c4f05884aa43aebb4b484cd92e",
+      "output_format": "7bf8d1da76afa8db69ae4e2382d560767ef4c7a7831cc4d60f4917edc553272c",
+      "boundary_rules": "633e41e63ba35fde70c573320cc6ddbe6983a5b5644ad52a08dfd6a330768cda"
+    },
+    "output-compiler.agent.md": {
+      "content": "56877fde8586b274c5085890a4f44961e43dda01368c5d649c33c41d30a9f3d0"
+    },
+    "visual-designer.agent.md": {
+      "content": "084fb90b996b338aa0d559a5c1cb350ecc453d6c1aee07377901a77ef083787e"
+    },
+    "tool-doc-researcher.agent.md": {
+      "invariant_core": "57148e053e2c27129b9d1550b06c854d3aed1ba20bdef4ed5d4f88ec07df9e87",
+      "memory_index_consultation": "127255afb5510a5ad7f1aedca93ee08791d69dae20251dfb381447eab967a071",
+      "documentation_discovery_strategies": "8b32d1ce144d6ebd8869b15a41b1770d9d8e3ebfb3a12907c81466b4b14aa437",
+      "what_to_research_per_tool": "6c351d3248608f20c458c4096ddbfa5d9aca71ae15d3c21d375fc544a29a7d70",
+      "output_format": "26feb1e9773fc461668c089a1538711f3be813573798cf809ac13b87eba9c204",
+      "external_retrieval_quality_gate": "86ea12930fbd72607c3f26ded370da4ff1ec1b164c379d948f7d64025adf6cdd"
+    },
+    "references/code-hygiene-rules.reference.md": {
+      "content": "3599ae18515ca8204f8dbe58db593d5320325d01edca9f7b51e9c52f029ab911"
+    },
+    "references/unix-philosophy-mapping.reference.md": {
+      "content": "44083f8fa318e6cdca3f6c41f75dd28df14655b40822a82dd8610b5182a7f687"
+    },
+    "references/security-vulnerability-watch.reference.md": {
+      "threat_data": "6797bf9bbf1848c50de0c735584b18bce9756152d298bb43d0c3a00469d4b6b8",
+      "operational_integration_process": "d0f4bee8580d904734bf5622085cd2e48005c302778e24410f92b310603e1f8a"
+    },
+    "references/security-infrastructure-layers.reference.md": {
+      "infra_security_model": "c3658992dda874b7a6c1dfe9e0b45de7d0ad53015cc08b73620abe262532cb61",
+      "infra_security_layers": "4c248440b2927abd1c7b79026ad6940ff9ec22039e5a51206bf603e3262703fb",
+      "infra_security_tool_catalog": "1296e81c813b20ccba729d7b86c68117c80d652f2c485734df2e350b59e33a8e",
+      "operational_integration": "f16101912a7cd4297a878390b8560f77989b378061de3a092434d436865333b8"
+    },
+    "references/framework-watch.reference.md": {
+      "framework_data": "2b2b3f066fec03058a10acd2f695074868ec3c591cf8021ed989783d6d45d0a4",
+      "conformance_standard_check": "537d190f9ffb045d217e5a602dba6a0a5fafb21283aeaa0d28435edb5952c618"
+    },
+    "references/work-summary-backfill.reference.md": {
+      "content": "2306fa716dadf0828dff788be935c30f6db1b378dccd369042f35d576e9ea79d"
+    },
+    "references/parallelization.reference.md": {
+      "content": "64bb176fc4d2e99f88972a4951bd4742a2de5c0b658dc47ac648d1ad65139445"
+    },
+    "references/sandbox-handoff.reference.md": {
+      "sandbox_handoff": "6b450df16781d205094051eef23590917be8ddfe05f4d59b56259acef76b6a40"
+    },
+    "references/instruction-authority.reference.md": {
+      "content": "4be1203030c5f3a6f0538340bb6ec141e3aad20fa67911293e07f27d771756d6"
+    },
+    "references/orchestrator-spawn-authority.reference.md": {
+      "spawn_authority_reference": "06061c4e43689e23faf0b83aaa1874c3ba6da82c30c05d531aa2d78ff53a9b29"
+    },
+    "references/redteam-methodology.reference.md": {
+      "redteam_cycle": "0bd4d12a180635613cb8dbb7b24a6507bf10926c8d29fc952353ffb4961889b7",
+      "redteam_failure_modes": "35f840118d699266e93ede23b9bb3de01b0041d8afed354baf7dcf6ebb92cb28",
+      "redteam_finding_triage": "559854e970c727c14c29810af00f2ec71235eb11f63e12dbdd04d05e269fc2c3",
+      "redteam_project_extension": "06d4d7c3d47931cf821b9dd268102574dac27b45c585eba9261b65821adcb530"
+    },
+    "ch1-essentials-expert.agent.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
+    },
+    "ch2-lists-expert.agent.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
+    },
+    "ch3-numpy-pandas-expert.agent.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
+    },
+    "ch4-functional-expert.agent.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
+    },
+    "ch5-probability-expert.agent.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
+    },
+    "ch6-hypothesis-expert.agent.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
+    },
+    "ch7-ols-expert.agent.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
+    },
+    "ch8-advanced-expert.agent.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
+    },
+    "ch9-abm-expert.agent.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
+    },
+    "../copilot-instructions.md": {
+      "project_overview": "649d2df0888c8d5e9efe9d5765ac8e7daae004307e1e1cdc91b8f52f0f59e7e4",
+      "directory_structure": "579def271b7dca1bd967928478a541c1c7f79a075858f2bd46eb4beaf823ea49",
+      "agent_team": "28e1193d26f19652a001427a23fe5d97849ccca32da8353cc6fb259313537f84",
+      "authority_hierarchy": "b3adf32a620ab1e71d5564b3af8ba8b054b68f5825e5c262230bc8a7af9e6a80",
+      "constitutional_core": "8896ee5fe6cdad80af39a7de4b5a73f3da7d98efaf5f0b7db4f3fbc7b41a6f17",
+      "governed_workspace_term": "a39e0651fb10fb1e9a0873370eca9e8e26de3725455fed1f3cbd0885175a2934",
+      "source_repositories": "84916180df87eae911e86add2df7a36ec182689472f8ba576e9bb5a6c9d716c5",
+      "toolchain_group_rule": "b298e556b034532ccb790b7180c8ebf0d9034240d11f636e334ffbda126b425d",
+      "github_management_rule": "03ca62add9f498fdc120b8e89fd9fb81dbc813f57a2c2533fb7e1ae7bdebcf4b",
+      "dev_merge_rule": "181ced5afc7d1e7e490eaf870d3bebf2e1fa0134a76b1187d335e6f169eba28b",
+      "session_work_rule": "b622a09dc0d10d9185e13e863087bc3c3d2d03e9c49ae83be81cc4ca67f02bba",
+      "tone_and_style": "d0b42a0c3d2c045dbbe4e980eb42023b1b31915d93e219545a8f78de1dcece24"
+    },
+    "content-enricher.agent.md": {
+      "content": "78acad314fb136e7cbdc516718fb3b22d233f2e2bed9ac388cabd1a0a5a172ca"
+    },
+    "references/ref-helipad-reference.md": {
+      "content": "8979f7b58d20aa40ce7764909d931265751391ecb71665c5ec7165fb5c74489f"
+    },
+    "references/ref-ipywidgets-reference.md": {
+      "content": "227a53594178f06b908a3da98eb833a0aacf8ca96246a7a4e20427a84d307380"
+    },
+    "references/ref-networkx-reference.md": {
+      "content": "71c92644d3c4abad0e2c7421d32f069411727fc160777e33c187410334ace2bf"
+    },
+    "references/ref-pandas-datareader-reference.md": {
+      "content": "c167125427c464a1a2abe592d435a5271d4b412d05059ed5ab107a9197048a76"
+    },
+    "references/ref-plotly-reference.md": {
+      "content": "4c9a7a7bd3b52f4a8b55f8c1cfd6bb4aeb61fe6fbded18eadfa929f7d2ecbe52"
+    },
+    "references/ref-seaborn-reference.md": {
+      "content": "ed5fc9f4e246edac929acb473700cc0f302e60d7b9d11655c05b1ff157670c97"
+    },
+    "references/ref-geopandas-reference.md": {
+      "content": "adad408cac2ad394fc134d935230f448d973e489753daa0f52e821f5eaf45bfc"
+    },
+    "references/ref-mpltoolkits-reference.md": {
+      "content": "048fb21a66e854e7c9df6991a81bd480a18c13efe44ade6e77abde9587f6fd00"
+    },
+    "references/ref-voila-reference.md": {
+      "content": "dc5ceb12625130140bffcee5e277fc7ade807cb997608833b9cbab56b5a4e9f6"
+    },
+    "references/ref-pyarrow-reference.md": {
+      "content": "caf4f4df39b23e3ad0393470b684c4ae83ca56204697e6865bfc7ab7d3e9d045"
+    },
+    "references/security-linux-hardening.reference.md": {
+      "linux_hardening": "5e21d4dda682e52b04a021fad5e3f9a2ddb244aad10afa8e5dd7c87d900c79a5",
+      "operational_integration": "75dc3a601517f62f32dbe2e8522607fdd7338973847aebedd68c3bf8862cff8a"
+    },
+    "references/security-macos-hardening.reference.md": {
+      "macos_hardening": "d8450905ea9b0781ce6c5bc9562cce04fb5bbb6bcc2126aa8ffb0537c8609c01",
+      "operational_integration": "117c2522e724739b938f4a4dc0ddc7a52a24c7d1684fe3e74a9cfb0000174dcd"
+    },
+    "references/security-windows-hardening.reference.md": {
+      "windows_hardening": "cce35cbc130fe3e81f627147e682d05eebd5510b7ba43099ce5ac649032d7cb9",
+      "operational_integration": "d4eadf5c7db34aa596bd3efca7fee605b2874ea5c7b768d64282da66b1805573"
+    },
+    "references/ai-bad-habits-watch.reference.md": {
+      "content": "7cd164a25e954e7aacb751e18fd43fc17a91ee94e99c6497e98a0bb3219083e1"
+    },
+    "references/adjacent-repos.md": {
+      "registry_header": "9b8dca53cc284d95c54667ca9cec8ac8e09ca177102920c2a8ec8ee8b536ccb2",
+      "cross_orchestrator_coordination_log": "ef5dcca20d4a2a51a7724bbe176f9546c5b0281590a89f8a0312bf9155547ceb",
+      "retired_entries": "4ca30cab8d0e2bcc2b3d38a8775a062d2fbf3dac303dc8aac5c9ce0d4c4ea7ef"
+    },
+    "references/branch-lifecycle.reference.md": {
+      "branch_lifecycle": "6044a23bc52f414eb56d7127f8e64644fe2608653c162fc12b956d778d574927"
+    },
+    "references/ref-jupyter-reference.md": {
+      "content": "7fab21b30424739b00edd1c58bc9edbe869a2886e26c5946cc8bffb027125e63"
+    },
+    "references/work-summary-spec.reference.md": {
+      "content": "96232231a1f7c6bedf5f88786a47ade3b083b9863a26df30049c8de946d6f1bc"
+    },
+    "references/work-summary-tooling.reference.md": {
+      "content": "f3656972717153a91dc1fb099d9af73f6d11aa9d616edc99a664c24b3f4d221d"
+    },
+    "references/cli-tool-discovery.reference.md": {
+      "content": "25542cccc7cb88eb6fa2fbc3e1c758f130d31062df5826a3d69eb3e811fa7ed3"
+    },
+    "references/external-retrieval-quality-gate.reference.md": {
+      "content": "3c5d82da1bdb0fe33543058a713fc54bc1ab3bd8e58716dc201fff6ae347e99f"
+    },
+    "references/authorized-verify-keys/README.md": {
+      "content": "badf32b421079acf99f54a9748ec8d8115e224a762329dfce074095ed50a56a6"
+    }
+  },
   "prompt_root_hashes": {
     ".github/agents/adversarial.agent.md": {
       "content": "143a727bd719e1c57f33321c393dcff0d8dc1e6b408f898a376ec4c35ac8456e"
@@ -859,7 +1372,7 @@
     },
     ".github/agents/ch1-essentials-expert.agent.md": {
       "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
-      "component_spec": "e9c4c11b274ca41234bb1befb7453559010a651d9bad44946a141e7b38251a2d",
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
       "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
     },
     ".github/agents/ch2-lists-expert.agent.md": {
@@ -889,7 +1402,7 @@
     },
     ".github/agents/ch7-ols-expert.agent.md": {
       "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
-      "component_spec": "ea81e5e2eeee40e78f5a174fcbea5c3c60fdf64095e04f1ef8fc3f78e02b0635",
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
       "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
     },
     ".github/agents/ch8-advanced-expert.agent.md": {
@@ -913,18 +1426,21 @@
     },
     ".github/agents/conflict-auditor.agent.md": {
       "authority_sources_list": "cc41dc37ccfdc7d5028188354c7766e8313052d0b7fd927da648e5d1a7ef9ba8",
-      "rules": "9667b10268dd7a058c0dbeb757bbaf7937550a95bc459e2bdefcb4989b79b9a2",
+      "rules": "ed329729e669d55a87dc7141d85fb4f7d60f1646efb28132b13a0e812b713080",
       "handoff_payload_conflict_codes": "506c97de1dfef1269beed438b6055154cd3a439047084983f9ac0a80353b7b51",
       "handoff_payload_codes": "38a1bcd36aa352b02b6d96b38af008454e46d34b558188c323241ef43c3f3e1a",
-      "invariant_core": "9b62e5b358ee6726ec3600c39b2c57fb451c623a4fb6ade7f4776c2570e836dc",
-      "typed_handoff_audit": "fc72a6ded9e4248c0c174d24b21d57fe6ddd2bc09cf71feba6f5ddeac4802f67",
+      "invariant_core": "7009694b2443415670dc68a9ec7277afdc487879d7f51e117bb637edaec35ea6",
+      "typed_handoff_audit": "0e97b3282dea91447c619717973a880e003b1b4c139c12a06509b5525200187b",
       "behavioral_spec_cross_check": "d33518a32d59fa60e97f94e60df6934397e5e937e4716aea6a8e28f6fefbe597",
-      "memory_index_consultation": "d73e2eb4b3c7d5d30693d0f8f8d088d74ef4be6f0292e816083e774d29c563c2"
+      "memory_index_consultation": "d73e2eb4b3c7d5d30693d0f8f8d088d74ef4be6f0292e816083e774d29c563c2",
+      "conflict_log_format": "9ee00245452870918b10907fce7e4a7742765c1d4db3d1c86e9caa21810175ac"
     },
     ".github/agents/conflict-resolution.agent.md": {
       "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
-      "memory_index_consultation": "1f9ab4e9c464b9123c74b5416a22acd7c1086b5f4d8311ac68c5c22969411f9b",
-      "rules": "5a133df68a1d37204898e3310a3756bb9bf7dbd1ede35e31e2b5800dcef55e65"
+      "decision_rules": "6ed8b9795d731795eb1100a28907ccb908424ab676ca1f24906b9cd9316cdbde",
+      "memory_index_consultation": "af806badbf723d7195157700cbb9a008de5324da1990498cfc6492d2b9ca17b9",
+      "dispositions": "2467a22d7ac540bd857e2a501602178ac026529e5cc3c15a339efe6ca6edbd4f",
+      "rules": "b360ff31afdffda8d0af1928b7b76b60a38a5835fa537f08768f44dce39b61a8"
     },
     ".github/agents/content-enricher.agent.md": {
       "content": "78acad314fb136e7cbdc516718fb3b22d233f2e2bed9ac388cabd1a0a5a172ca"
@@ -933,17 +1449,17 @@
       "content": "88f320628f7f62fdfab1e329b2f1205001696a0681ea082bca5919af5d4b1b1a"
     },
     ".github/agents/navigator.agent.md": {
-      "invariant_core": "05aac7cabeea587ef7f6a7071f606bed85d271c26453655455db5122fe2fb52a",
+      "invariant_core": "9d057d8b6f7d3b57de9faf0aae26bad14f97d62204e3467b2e6e5b94dce25db4",
       "workstream_source_map": "c8632c06b437127f1ed936aa446ae95d37ad3a7a3de9911eaced61c9faaeeba5",
       "invariant_rules": "9f02cd5b924adde05a397c1b80f155200b00f523ebc2e4ddce10fc55dffb80bd",
       "code_index_consultation": "560588e20a4a7fccd2004323c8aa94422d41e8aa7ebf8ff48ab7dcbc5142ff41"
     },
     ".github/agents/orchestrator.agent.md": {
-      "constitutional_core": "f05ead693f33d316cc83453eb195d232f5ac76cd36d8cce45b3605e14747def4",
-      "authority_hierarchy": "dd314acaa39c8d88e164518ba21213070b2cb2dadb80f5383bb1cb07efa11fed",
+      "constitutional_core": "890cb796cf51428314facd54cde5c6cd4770cbfb49c88ee4afe26ab83b577870",
+      "authority_hierarchy": "607ff1b43a0e420c30dd2e2c02a721e5488a08acf09fa18916a7cf36a5c5e38b",
       "routing_table_rows": "93b0b2a6265ca555772249885a0454e014f81d0183dd33bdc6cdbd3de751e3fa",
-      "update_compatibility_source_pack": "24662ea1c046bf2831dfa898b937114683aa5e9ca695b243aaf3241ca6ab34ea",
-      "available_workflows": "0d9fefe250872c908a72f5cd1a7de552dfa0855d2e62709de53df565762ea58b"
+      "update_compatibility_source_pack": "9e7d840aca21251fe36b00cbe4599093060e67a08c712c648eb6e70356aa897d",
+      "available_workflows": "481bcfdec65c1fe4e10fa6442519e55e6fbe6e8399a07e033cc790da8a467f83"
     },
     ".github/agents/output-compiler.agent.md": {
       "content": "56877fde8586b274c5085890a4f44961e43dda01368c5d649c33c41d30a9f3d0"
@@ -966,11 +1482,11 @@
       "output_format": "92a7ecbd969c55a1ba9b02c7d56b9e23c4a65d486eeb6a0ae775690d3fbd6a46"
     },
     ".github/agents/security.agent.md": {
-      "threat_intelligence": "fec627d33cbede7782ffda7e749602fd919f2c668e07e69e375497cf778ffbac",
-      "security_verdict_contract": "e17bc133696fef7e7aaa86af1023b9ad979f3f6cd87d853af62c8e019efff501",
+      "threat_intelligence": "53ed6e3804ddacb440580abd7431bacb9957fd554a360d465a6ebe1eb53dc77f",
+      "security_verdict_contract": "b716341cc2321f62c266f85cae69c7b639cf678396cec2d7ce4b933ea9c0b029",
       "security_authority": "fd397e2cb2c58bdcea504a8da0bd264825b443d07772fcad55d6639e5ccae5ae",
       "invariant_core": "ff22ac3ecdf1e94935ebec4ef2960946be13a0362b416ada020c97065d6e8f87",
-      "security_rules_invariant": "98fd5921a96f09c4a0864c5c2a65c1126824da09a2ac76430f25f72962ae1161"
+      "security_rules_invariant": "db9d3523d1fa55bc7b5d2944a1f29316986de7bda80dfe2d9110370c0e338bf6"
     },
     ".github/agents/style-guardian.agent.md": {
       "content": "40f2aa23715047b294f8ad30b62c6030464d666f67365c040799a4c2701bc5f7"
@@ -988,11 +1504,10 @@
       "boundary_rules": "633e41e63ba35fde70c573320cc6ddbe6983a5b5644ad52a08dfd6a330768cda"
     },
     ".github/agents/tool-doc-researcher.agent.md": {
-      "content": "1a3cb76963c603586c19a32bed69ae0d2620120967251c3f216a1ae2169aaa12",
       "invariant_core": "57148e053e2c27129b9d1550b06c854d3aed1ba20bdef4ed5d4f88ec07df9e87",
-      "memory_index_consultation": "2869a093a78cf057802c2ecd48f0b55ab5a97b2a9ce99211582ebc5b7c2cc0a1",
-      "documentation_discovery_strategies": "fbf469b5f86a24b9f66c3f8f87eca9aadf8669ad889a3f87caf133c4262f347f",
-      "what_to_research_per_tool": "41740352b84e48194ff41b84964ba9dd823e190864d4664e2c7826fe555bb14e",
+      "memory_index_consultation": "127255afb5510a5ad7f1aedca93ee08791d69dae20251dfb381447eab967a071",
+      "documentation_discovery_strategies": "8b32d1ce144d6ebd8869b15a41b1770d9d8e3ebfb3a12907c81466b4b14aa437",
+      "what_to_research_per_tool": "6c351d3248608f20c458c4096ddbfa5d9aca71ae15d3c21d375fc544a29a7d70",
       "quality_constraints": "9fc5e1d33a34845b9af7f7dad60258c421ae7cc0721778e6bfec696a5c5405f6",
       "output_format": "26feb1e9773fc461668c089a1538711f3be813573798cf809ac13b87eba9c204",
       "external_retrieval_quality_gate": "86ea12930fbd72607c3f26ded370da4ff1ec1b164c379d948f7d64025adf6cdd"
@@ -1001,16 +1516,21 @@
       "content": "084fb90b996b338aa0d559a5c1cb350ecc453d6c1aee07377901a77ef083787e"
     },
     ".github/agents/work-summarizer.agent.md": {
-      "content": "7a971a72fe474e94c1d3c9941de77a243580658ac6dc5d67934249e23c00bc20"
+      "content": "8d3f24244ad16f1eb690badbd9954cc724c0565e5d1788688c3e105bc8b1c64e"
     },
     ".github/copilot-instructions.md": {
       "project_overview": "649d2df0888c8d5e9efe9d5765ac8e7daae004307e1e1cdc91b8f52f0f59e7e4",
       "directory_structure": "579def271b7dca1bd967928478a541c1c7f79a075858f2bd46eb4beaf823ea49",
       "output_conventions": "0ae61f272d040b1771a51d07ebaf33576721e3216a2d79a16bdebd51fa74fae0",
-      "agent_team": "e65a1d3b7023f4c8c3ea8dee839c6143fd1b996622eaaa6f21b7eb10d56ee48c",
-      "authority_hierarchy": "91651c5813d30323f72277cc898cff1adeade881b4d4a1eb9f890b2218c35529",
-      "constitutional_core": "98565878445aea43e27456f8cb1384afc511b17016cada4de5b28fb756937289",
-      "source_repositories": "96069203d12ffab81e9b885c44f9c4b5392f7b695b0a7a0071c2480f2b97831f",
+      "agent_team": "28e1193d26f19652a001427a23fe5d97849ccca32da8353cc6fb259313537f84",
+      "authority_hierarchy": "b3adf32a620ab1e71d5564b3af8ba8b054b68f5825e5c262230bc8a7af9e6a80",
+      "constitutional_core": "8896ee5fe6cdad80af39a7de4b5a73f3da7d98efaf5f0b7db4f3fbc7b41a6f17",
+      "governed_workspace_term": "a39e0651fb10fb1e9a0873370eca9e8e26de3725455fed1f3cbd0885175a2934",
+      "source_repositories": "84916180df87eae911e86add2df7a36ec182689472f8ba576e9bb5a6c9d716c5",
+      "toolchain_group_rule": "b298e556b034532ccb790b7180c8ebf0d9034240d11f636e334ffbda126b425d",
+      "github_management_rule": "03ca62add9f498fdc120b8e89fd9fb81dbc813f57a2c2533fb7e1ae7bdebcf4b",
+      "dev_merge_rule": "181ced5afc7d1e7e490eaf870d3bebf2e1fa0134a76b1187d335e6f169eba28b",
+      "session_work_rule": "b622a09dc0d10d9185e13e863087bc3c3d2d03e9c49ae83be81cc4ca67f02bba",
       "tone_and_style": "d0b42a0c3d2c045dbbe4e980eb42023b1b31915d93e219545a8f78de1dcece24"
     }
   }

@@ -22,6 +22,7 @@ handoffs:
     prompt: "Agent documentation has been synchronized with project changes."
     send: false
 user-invocable: false
+reasoning-effort: medium
 ---
 <!-- AGENTTEAMS:BEGIN content v=1 -->
 

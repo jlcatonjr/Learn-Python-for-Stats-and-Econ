@@ -17,8 +17,8 @@ handoffs:
     agent: orchestrator
     prompt: "Technical validation complete. See findings."
     send: false
-
 user-invocable: false
+reasoning-effort: medium
 ---
 <!--
 SECTION MANIFEST — technical-validator.template.md
