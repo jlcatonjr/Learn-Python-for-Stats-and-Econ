@@ -35,9 +35,9 @@ gap-analysis, adjudication, and date-attribution rules that backfill specificall
 > past-day backfill trigger. The orchestrator's *Past-Day Backfill Obligation* rule, the
 > orchestrator closeout step that invokes it, and the work-summarizer's *Workflow D — Automatic
 > Backfill Sweep* all **point here** for semantics and must not restate the window, the cap, or the
-> Rule-12 partition (avoids same-fact-in-many-places drift; living-document policy).
+> daily-work-summary-rule partition (avoids same-fact-in-many-places drift; living-document policy).
 
-**Why automatic.** The today-capture obligation (orchestrator Constitutional Rule 12 / the closeout
+**Why automatic.** The today-capture obligation (the orchestrator's daily-work-summary rule / the closeout
 today-capture step) only records *today's* executed work; skipped *past* active days otherwise
 accumulate silently until a human asks for a weekly summary or an explicit backfill. The automatic
 sweep closes that gap.
@@ -49,13 +49,13 @@ surface references the name, never the literal.
 **Canonical clock.** All date math uses **git author-date in the repo-local timezone**, computed
 once at session close. "Today" = the current local date.
 
-**Partition with Rule 12 (disjoint + exhaustive).** Rule 12 owns **exactly today**. The automatic
+**Partition with the daily-work-summary rule (disjoint + exhaustive).** That rule owns **exactly today**. The automatic
 sweep owns **strictly-prior active dates**, from `yesterday` back to `AUTO_BACKFILL_LOOKBACK_CAP_DAYS`.
 **Today is never an automatic-backfill target.** No date is claimed by both rules or by neither.
 
 **Trigger conditions (all must hold).**
 1. **Executed-work gate** — the session executed work (commits, applied scripts/migrations, data
-   mutations, or adjacent-repo activity — the same predicate Rule 12 uses). Read-only/query
+   mutations, or adjacent-repo activity — the same predicate the daily-work-summary rule uses). Read-only/query
    sessions skip detection entirely (zero overhead).
 2. A gap is actually detected by Step 1 gap analysis (no gap → no work).
 

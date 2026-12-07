@@ -12,7 +12,7 @@
   "files": [
     {
       "source_path": "references/security-vulnerability-watch.reference.md",
-      "backup_path": "references/security-vulnerability-watch.reference.md",
+      "backup_path": "references/security-vulnerability-watch.reference.md.agentteams-bak",
       "source_size_bytes": 11047,
       "source_sha256": "7e322affe6c78eb5badd6b2b3070788f02417b7ae7d5c1c7ad00a75d5a8a4600"
     },
@@ -24,7 +24,7 @@
     },
     {
       "source_path": "references/pipeline-graph.md",
-      "backup_path": "references/pipeline-graph.md",
+      "backup_path": "references/pipeline-graph.md.agentteams-bak",
       "source_size_bytes": 57437,
       "source_sha256": "cdf18022d3ed51d727f950fc9162fa280bac870165e8c1b9484ae0e45861e1d5"
     },

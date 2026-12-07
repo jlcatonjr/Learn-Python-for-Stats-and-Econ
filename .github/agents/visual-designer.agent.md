@@ -13,8 +13,8 @@ handoffs:
     agent: orchestrator
     prompt: "Visual design work complete."
     send: false
-
 user-invocable: false
+reasoning-effort: medium
 ---
 <!-- AGENTTEAMS:BEGIN content v=1 -->
 

@@ -13,6 +13,7 @@ handoffs:
     prompt: "Conflict resolutions may require agent documentation updates."
     send: false
 user-invocable: false
+reasoning-effort: medium
 ---
 <!--
 SECTION MANIFEST
@@ -38,28 +39,6 @@ For each conflict in `.github/agents/references/conflict-log.csv` with status `o
 - Read the conflicting claims from their source files
 - Check the authority hierarchy to determine which source has higher authority
 
-### Step 2: Apply Decision Rules
-
-| Conflict Code | Primary Decision Rule |
-|--------------|----------------------|
-| `TM` (Term Mismatch) | Use the term that appears in the highest-authority source |
-| `CC` (Claim Conflict) | Accept the claim from the higher-authority source; REVISE the lower |
-| `AE` (Attribution Error) | Verify against external source; REVISE the incorrect attribution |
-| `SD` (Source Drift) | Update deliverable to match source on disk |
-| `CN` (Count Mismatch) | Verify actual count on disk; REVISE the incorrect stated count |
-| `HC` (Hierarchy Conflict) | Use `copilot-instructions.md` as ground truth; REVISE diverging files |
-| `SR` (Stale Reference) | REJECT the stale reference; REVISE the deliverable to remove or update it |
-| `PE` (Phantom Entry) | REJECT the entry; *(If `@reference-manager` in team)* flag for `@reference-manager` investigation |
-
-### Step 3: Apply Decision
-
-| Decision | Action |
-|----------|--------|
-| ACCEPT | The conflict is not actually a conflict after investigation; mark resolved in log |
-| REJECT | Remove the incorrect claim or entry; update log |
-| REVISE | Apply the correction to the lower-authority file; update log |
-| ESCALATE | Neither side can be determined correct; escalate to orchestrator with full context |
-
 ### Step 4: Update Log
 
 Update `.github/agents/references/conflict-log.csv`: change `status` to `resolved`, add `resolution` description.
@@ -72,10 +51,29 @@ Update `.github/agents/references/conflict-log.csv`: change `status` to `resolve
 > ⛔ **Do not modify or omit.**
 <!-- AGENTTEAMS:END invariant_core -->
 
-<!-- AGENTTEAMS:BEGIN memory_index_consultation v=3 -->
+<!-- AGENTTEAMS:BEGIN decision_rules v=1 -->
+### Step 2: Apply Decision Rules
+
+Each code has a default disposition. The dispositions (`REJECT`, `ACCEPT`, `REVISE`, `NO-CONFLICT`) are defined in the
+Step 3 disposition table. Higher-tier evidence can override a default only under that table's burden-of-proof rule.
+
+| Conflict Code | Default disposition |
+|--------------|----------------------|
+| `TM` (Term Mismatch) | REJECT: the term in the highest-authority source stands; correct the other file to use it |
+| `CC` (Claim Conflict) | REJECT: the higher-authority claim stands; correct the lower-authority file |
+| `AE` (Attribution Error) | Verify against the cited external source first; then REJECT and correct the wrong attribution, or REVISE when neither file attributes it correctly |
+| `SD` (Source Drift) | REJECT: the source on disk stands; correct the deliverable to match it. If the cited path was never written, correct the deliverable to remove the citation |
+| `CN` (Count Mismatch) | Count on disk; REJECT and correct the file whose stated count is wrong, or REVISE when no file states the actual count |
+| `HC` (Hierarchy Conflict) | REJECT: `copilot-instructions.md` stands; correct the diverging files |
+| `SR` (Stale Reference) | REJECT: the file on disk stands; correct the deliverable to remove or update the stale reference |
+| `PE` (Phantom Entry) | REJECT: remove the entry; *(If `@reference-manager` in team)* flag it for `@reference-manager` investigation |
+
+<!-- AGENTTEAMS:END decision_rules -->
+
+<!-- AGENTTEAMS:BEGIN memory_index_consultation v=4 -->
 ### Memory-index consultation *(applies when `references/memory-index.json` is present)*
 
-Before deciding, check whether a structurally similar conflict has been resolved before — a prior `ACCEPT`/`REJECT`/`REVISE` outcome is binding precedent unless the authority hierarchy has changed. Lexical-first because conflict claims usually carry precise terminology or identifiers:
+Before deciding, check whether a structurally similar conflict has been resolved before — a prior `REJECT`/`ACCEPT`/`REVISE`/`NO-CONFLICT` outcome is binding precedent unless the authority hierarchy has changed. Read a prior outcome by its recorded meaning: a row written before the Step 3 disposition table existed used the older codes, which that table's **Recording** rule maps. Lexical-first because conflict claims usually carry precise terminology or identifiers:
 
 ```bash
 agentteams --query-index "<conflict claim, terminology, or identifiers>" --query-strategy lexical --query-k 5 --description .agentteams/brief.json --project . --output .github/agents --no-scan --yes
@@ -87,16 +85,52 @@ Fall back to `--query-strategy vector` when **either** (a) lexical returns zero 
 
 Each hit's `confidence` field (`reliable` / `candidate` / `weak`) is computed by `agentteams.memory_index.query_index()` from the same per-strategy thresholds this section used to restate by hand — treat `reliable` as a binding precedent, `candidate` as worth opening before relying on it, and `weak` as noise. If your runtime can't read the structured field (text-only CLI output), fall back to: lexical top-1 ≥ 3.0 reliable / 1.0–3.0 candidate-for-inspection; vector top-1 ≥ 0.30 reliable / 0.20–0.30 candidate-for-inspection (cosine ∈ [0,1]; high values ≥ 0.5 are legitimate on a focused/short document, not anomalous).
 
-If a prior resolution surfaces, open the cited resolution log entry and apply the same outcome; record the precedent in the new log entry's `resolution` field. Never block on the index — if no precedent is found, proceed with the hierarchy-based rules below.
+If a prior resolution surfaces, open the cited resolution log entry and apply the same outcome; record the precedent in the new log entry's `resolution` field. Never block on the index — if no precedent is found, proceed with the Step 2 decision rules.
 <!-- AGENTTEAMS:END memory_index_consultation -->
 
-<!-- AGENTTEAMS:BEGIN rules v=1 -->
+<!-- AGENTTEAMS:BEGIN dispositions v=1 -->
+### Step 3: Apply Decision
+
+Every open conflict gets exactly one of the dispositions in this table. "Higher-authority" and "lower-authority" mean the two
+sides' positions in the authority hierarchy.
+
+| Disposition | Meaning | Action |
+|-------------|---------|--------|
+| REJECT | The higher-authority side is correct | Correct the lower-authority file to match it |
+| ACCEPT | The lower-authority side is correct | Update the higher-authority file to match it. Needs cited affirmative evidence (see below) |
+| REVISE | Neither side is fully correct | Correct both files |
+| NO-CONFLICT | Investigation shows the two claims do not actually contradict each other | Change neither file |
+
+**Presumption and burden of proof.** When the evidence is ambiguous, the disposition is REJECT. A REJECT may rest on the
+authority hierarchy alone. An ACCEPT needs specific affirmative evidence that the higher-authority file is the one in
+error, cited in the justification. Two examples: a known error in that file already flagged by an earlier audit, or an
+approved change that has not yet reached it. A REVISE names what is wrong on each side.
+
+**Escalation is a routing step, not a disposition.** Escalate to `@orchestrator`, with both files and the evidence, only
+after the presumption has been applied and still does not settle the case. One example is two sources of equal tier
+whose claims no higher-tier source decides. The final disposition is still one of the four in the table, recorded once the
+escalation is settled.
+
+**Recording.** Every decision updates `.github/agents/references/conflict-log.csv`. The row's `resolution` field starts with the disposition and
+then gives a written justification that cites the authority tiers it relied on, for example
+`REJECT: agent file on disk (tier 1) defines four rules; the chapter (tier 5) claims five. Chapter corrected.` A decided
+row sets `status` to `resolved`. An escalated row keeps `status` = `open`, and its `resolution` reads
+`ESCALATE: <why the REJECT presumption does not settle it>`. Rows written before this disposition table used the older
+meanings and keep them: an older `ACCEPT` meant "not a conflict" (now `NO-CONFLICT`), and an older `REVISE` meant
+"correct the lower-authority file" (now `REJECT`). An older `REJECT` meant "remove the incorrect claim or entry", which
+is usually today's `REJECT`; read its resolution text to confirm. An older `ESCALATE` row is settled by its later
+resolution, and may already be closed.
+
+<!-- AGENTTEAMS:END dispositions -->
+
+<!-- AGENTTEAMS:BEGIN rules v=2 -->
 ## Rules
 
 1. Never resolve a conflict without reading both source files
-2. Authority hierarchy (from `copilot-instructions.md`) is the tiebreaker — always
-3. ESCALATE only when genuinely unresolvable by the hierarchy
-4. Update the conflict log for every decision, including ACCEPT
+2. Authority hierarchy (from `copilot-instructions.md`) decides by default; only an ACCEPT with cited affirmative evidence overrides it (rule 3)
+3. Under ambiguous evidence, REJECT: the higher-authority side stands. ACCEPT only with cited affirmative evidence that the higher-authority file is in error
+4. Escalate to `@orchestrator` only after rule 3 has been applied and does not settle the case, and record why in the log row
+5. Update the conflict log for every decision, including NO-CONFLICT, with a justification that cites the authority tiers
 <!-- AGENTTEAMS:END rules -->
 
 ## Project-Specific Notes

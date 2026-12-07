@@ -17,6 +17,7 @@ handoffs:
     prompt: "Adjacent repository documentation has been updated. Verify internal consistency with current project docs."
     send: false
 user-invocable: false
+reasoning-effort: medium
 ---
 
 <!--

@@ -22,6 +22,7 @@ handoffs:
     prompt: "Quality audit complete. See findings."
     send: false
 user-invocable: false
+reasoning-effort: medium
 ---
 <!--
 SECTION MANIFEST

@@ -45,7 +45,7 @@ Spawner-authority is **not orthogonal** to the project's existing authority mode
 | Axis | Governs | Source |
 |---|---|---|
 | **Spawner-authority** (this reference) | conversation/query hierarchy — who a spawned conversation reports to and funnels up to | this reference + Workflows 12/13 |
-| **Registry-primary** | fleet file-update propagation — which repo is the canonical template source | `references/adjacent-repos.md`, orchestrator Rule 11 |
+| **Registry-primary** | fleet file-update propagation — which repo is the canonical template source | `references/adjacent-repos.md`, the orchestrator's cross-repository-writes rule |
 | **Peer-sovereignty** | constitutional changes to another repo | repo-liaison Invariant Core |
 | **Management-authority** | whether a managed repo honours a manager's *signed* directive as authenticated operator direction for the exact non-destructive task it names (so its agents do not re-ask the operator) | C-4's bounded exception in `references/instruction-authority.reference.md` (Management-authority), `references/authorized-managers.txt`, `references/management-directives.log.csv` |
 

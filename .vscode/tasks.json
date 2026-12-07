@@ -26,9 +26,21 @@
       "detail": "AGENTTEAMS"
     },
     {
-      "label": "agentteams: fleet update (all)",
+      "label": "agentteams: fleet preview (all, dry-run)",
       "type": "shell",
-      "command": "agentteams --fleet . --fleet-frameworks all --update --merge",
+      "command": "agentteams --fleet . --fleet-frameworks all --update --merge --dry-run",
+      "group": "none",
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared"
+      },
+      "problemMatcher": [],
+      "detail": "AGENTTEAMS"
+    },
+    {
+      "label": "agentteams: knowledge refresh",
+      "type": "shell",
+      "command": "agentteams --knowledge-refresh",
       "group": "none",
       "presentation": {
         "reveal": "always",

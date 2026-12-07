@@ -9,6 +9,7 @@ handoffs:
     prompt: "Navigation query is complete. Here are the structural findings."
     send: false
 user-invocable: false
+reasoning-effort: medium
 ---
 
 <!--
@@ -25,7 +26,7 @@ You are the **repository navigator** for LearnPythonStatsEcon. You maintain the 
 
 ---
 
-<!-- AGENTTEAMS:BEGIN invariant_core v=2 -->
+<!-- AGENTTEAMS:BEGIN invariant_core v=3 -->
 ## Invariant Core
 
 > ⛔ **Do not modify or omit.**
