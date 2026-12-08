@@ -91,6 +91,9 @@ Where this differs from the project's real layout, the **Project Layout** sectio
 - `@technical-validator` — verifies technical accuracy against authority sources
 - `@output-compiler` — assembles components into the final deliverable package
 - `@visual-designer` — creates and revises diagrams and figures
+- `@pr-manager` — specialized domain agent
+- `@pr-notifier` — specialized domain agent
+- `@devops-bloat` — specialized domain agent
 - `@tool-doc-researcher` — specialized domain agent
 
 ### Workstream Experts
@@ -236,7 +239,11 @@ GitHub management through the `gh` and `git` CLIs is authorized for this team by
 question.
 
 - **Who does what.** `@git-operations` runs git and the `gh` writes: branches, pushes of work branches, pull
+<<<<<<< HEAD
   requests, issue comments, labels and closing, re-running CI, and checking CI and Pages runs. `@git-operations` also owns the pull-request lifecycle. The orchestrator coordinates and
+=======
+  requests, issue comments, labels and closing, re-running CI, and checking CI and Pages runs. `@pr-manager` owns the pull-request lifecycle and never merges; `@pr-notifier` proposes the notices. The orchestrator coordinates and
+>>>>>>> 86ff74f (chore(agentteams): standardize 1.4.x claude-pinned canonical hub and uniform features)
   may run read-only `gh` queries itself (`gh pr view`, `gh pr checks`, `gh run list`, `gh issue view`). Every other
   agent routes GitHub work through these roles. When the operator has activated the `github-read` / `github-write`
   MCP servers, the same split applies (`github-write` has no merge).

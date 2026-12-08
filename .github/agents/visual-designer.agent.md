@@ -1,6 +1,7 @@
 ---
 name: Visual Designer — LearnPythonStatsEcon
 description: "Creates and revises diagrams and figures for LearnPythonStatsEcon using the approved diagram toolchain"
+<<<<<<< HEAD
 tools: ['read', 'edit', 'execute', 'search']
 agents: ['quality-auditor']
 model: ["Claude Sonnet 4.6 (copilot)"]
@@ -14,8 +15,16 @@ handoffs:
     prompt: "Visual design work complete."
     send: false
 user-invocable: false
+=======
+tools: ['read', 'edit', 'search', 'execute']
+effort: medium
+
+user-invocable: false
+model: ["Claude Opus 4.8 (copilot)"]
+>>>>>>> 86ff74f (chore(agentteams): standardize 1.4.x claude-pinned canonical hub and uniform features)
 reasoning-effort: medium
 ---
+
 <!-- AGENTTEAMS:BEGIN content v=1 -->
 
 # Visual Designer — LearnPythonStatsEcon

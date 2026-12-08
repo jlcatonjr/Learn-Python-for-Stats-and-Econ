@@ -2,6 +2,7 @@
 name: Output Compiler — LearnPythonStatsEcon
 description: "Assembles all converted components into a final deliverable package for LearnPythonStatsEcon — dependency check, ordering, build manifest"
 tools: ['read', 'edit', 'execute']
+<<<<<<< HEAD
 agents: ['technical-validator']
 model: ["Claude Sonnet 4.6 (copilot)"]
 handoffs:
@@ -14,8 +15,15 @@ handoffs:
     prompt: "Final output assembly complete."
     send: false
 user-invocable: false
+=======
+effort: medium
+
+user-invocable: false
+model: ["Claude Opus 4.8 (copilot)"]
+>>>>>>> 86ff74f (chore(agentteams): standardize 1.4.x claude-pinned canonical hub and uniform features)
 reasoning-effort: medium
 ---
+
 <!-- AGENTTEAMS:BEGIN content v=1 -->
 
 # Output Compiler — LearnPythonStatsEcon

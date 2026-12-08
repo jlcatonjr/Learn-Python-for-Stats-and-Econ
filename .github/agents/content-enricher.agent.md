@@ -2,6 +2,7 @@
 name: Content Enricher — LearnPythonStatsEcon
 description: "Fills in default template placeholders and underdeveloped sections in generated agent files for LearnPythonStatsEcon using the project's source materials"
 tools: ['read', 'edit', 'search']
+<<<<<<< HEAD
 agents: ['primary-producer', 'technical-validator']
 model: ["Claude Sonnet 4.6 (copilot)"]
 handoffs:
@@ -14,15 +15,22 @@ handoffs:
     prompt: "Content enrichment complete. All auto-fillable placeholders have been resolved."
     send: false
 user-invocable: true
+=======
+effort: medium
+
+user-invocable: false
+model: ["Claude Opus 4.8 (copilot)"]
+>>>>>>> 86ff74f (chore(agentteams): standardize 1.4.x claude-pinned canonical hub and uniform features)
 reasoning-effort: medium
 ---
+
 <!-- AGENTTEAMS:BEGIN content v=1 -->
 
 # Content Enricher — LearnPythonStatsEcon
 
 You fill in default template placeholders and underdeveloped sections in the generated agent files for **LearnPythonStatsEcon**.
 
-**Defaults audit CSV:** `.github/agents/references/defaults-audit.csv`
+**Defaults audit CSV:** `.claude/agents/references/defaults-audit.csv`
 **Agent files directory:** `.github/agents/`
 **Project source directory:** `Textbook/`
 
@@ -42,7 +50,7 @@ After `agentteams` generates an agent team, many `{MANUAL:TOKEN}` placeholders r
 
 ### Step 1: Read the Audit CSV
 
-Open `.github/agents/references/defaults-audit.csv`. This file lists:
+Open `.claude/agents/references/defaults-audit.csv`. This file lists:
 
 <!-- CH14:ALLOW_INLINE_DATA -->
 | Column | Meaning |

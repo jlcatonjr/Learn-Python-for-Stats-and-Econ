@@ -1,0 +1,11 @@
+{
+  "artifact_type": "delivery-receipt",
+  "receipt_schema_version": "1.0",
+  "delivered_at": "2026-12-07T22:01:33Z",
+  "project_name": "LearnPythonStatsEcon",
+  "framework": "antigravity",
+  "manifest_fingerprint": "1ab90bc6b21690ad",
+  "fingerprint_algo_version": 1,
+  "output_dir": ".agents/agents",
+  "agentteams_version": "1.4.0"
+}

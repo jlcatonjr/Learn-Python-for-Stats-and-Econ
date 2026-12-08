@@ -1,0 +1,11 @@
+{
+  "artifact_type": "delivery-receipt",
+  "receipt_schema_version": "1.0",
+  "delivered_at": "2026-12-07T13:37:02Z",
+  "project_name": "LearnPythonStatsEcon",
+  "framework": "claude",
+  "manifest_fingerprint": "d462ebdafadb21c1",
+  "fingerprint_algo_version": 1,
+  "output_dir": ".claude/agents",
+  "agentteams_version": "1.4.0"
+}

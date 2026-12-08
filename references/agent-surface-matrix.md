@@ -6,6 +6,7 @@
 
 ## Agents
 
+<<<<<<< HEAD
 | Agent | copilot |
 |---|---|
 | `adversarial` | ✓ |
@@ -47,6 +48,59 @@ Every agent exists on every present surface.
 ## Project-Specific Notes that differ by surface
 
 None.
+=======
+| Agent | claude | copilot | goose | codex | grok | antigravity |
+|---|---|---|---|---|---|---|
+| `adversarial` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `agent-refactor` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `agent-updater` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `ch1-essentials-expert` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `ch2-lists-expert` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `ch3-numpy-pandas-expert` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `ch4-functional-expert` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `ch5-probability-expert` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `ch6-hypothesis-expert` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `ch7-ols-expert` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `ch8-advanced-expert` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `ch9-abm-expert` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `cleanup` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `code-hygiene` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `cohesion-repairer` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `conflict-auditor` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `conflict-resolution` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `content-enricher` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `devops-bloat` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `git-operations` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `navigator` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `orchestrator` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `output-compiler` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `pr-manager` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `pr-notifier` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `primary-producer` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `quality-auditor` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `repo-liaison` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `security` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `style-guardian` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `team-builder` | ✓ | ✓ | ✓ | ✓ | ✓ | — |
+| `technical-validator` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `tool-doc-researcher` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `visual-designer` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| `work-summarizer` | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+
+## Gaps (1 of 35 agents)
+
+### `team-builder` — missing on antigravity
+
+- claude: Read, Edit, Write, Grep, Glob, Bash — may write and run commands (assume so)
+- copilot: read, edit, search, execute — may write and run commands (assume so)
+- goose: developer, analyze, agentteams_readfs — may write and run commands (assume so)
+- codex: sandbox_mode=workspace-write — may write and run commands (assume so)
+- grok: Read, Edit, Write, Grep, Glob, Bash — may write and run commands (assume so)
+
+## Project-Specific Notes that differ by surface
+
+Rules in an agent's notes reach only the surfaces that carry them: `adversarial`, `agent-refactor`, `agent-updater`, `cleanup`, `code-hygiene`, `cohesion-repairer`, `content-enricher`, `git-operations`, `orchestrator`, `output-compiler`, `primary-producer`, `style-guardian`, `team-builder`, `visual-designer`, `work-summarizer`.
+>>>>>>> 86ff74f (chore(agentteams): standardize 1.4.x claude-pinned canonical hub and uniform features)
 
 ## Skills by surface
 

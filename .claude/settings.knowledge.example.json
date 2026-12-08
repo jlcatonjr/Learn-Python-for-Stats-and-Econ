@@ -1,0 +1,69 @@
+{
+  "_comment": [
+    "Knowledge-refresh Stop hook: OPTIONAL. Merge this `hooks` block into your .claude/settings.json if you",
+    "want this team's agents to be told, as they finish a turn, when their own notes cite a file that has",
+    "been deleted or moved, or that never existed. It is a separate file from settings.hooks.example.json on",
+    "purpose: wiring the constitutional gate must never switch this on as a side effect.",
+    "",
+    "What it does: on a Stop event, .claude/hooks/knowledge-refresh-stop.py runs",
+    "`python -I -m agentteams.knowledge_refresh --stop-hook`. That command (1) regenerates the team topology",
+    "graph from the agent files in .github/agents, when the project has them and none of the paths is a",
+    "symlink, and (2) when an agent's learned-notes block or Project-Specific",
+    "Notes cite a missing path, stops the turn once and lists the locations so the agent revises them.",
+    "It starts no model run of its own.",
+    "",
+    "What the agent is shown: a fixed header, then one line per location holding only a finding code, the",
+    "agent file's path and a line number. No text from any file is shown. The header tells the agent to",
+    "edit only its learned-notes block and Project-Specific Notes, never front matter, fences, settings or",
+    "hooks, and to run no commands.",
+    "",
+    "It asks once per change, not once per turn: the set of locations it last asked about is remembered",
+    "under <XDG_STATE_HOME, or ~/.local/state>/agentteams/knowledge/<project hash>/ (outside the repository;",
+    "AGENTTEAMS_KNOWLEDGE_STATE_DIR overrides it), and it stays silent until that set changes. It never asks",
+    "while a Stop hook is already active.",
+    "",
+    "The project is found from the script's own location (the nearest folder above it holding .git), not",
+    "from the directory the hook starts in. CLAUDE_PROJECT_DIR and the payload's cwd are only cross-checks:",
+    "if either points outside that project, the hook refuses and says so on stderr.",
+    "",
+    "Requirements: `python3` on PATH must have agentteams installed, or set AGENTTEAMS_PYTHON to the",
+    "absolute path of an interpreter that has. The package is run in isolated mode from outside the",
+    "project, so PYTHONPATH and the working tree are ignored, and an interpreter inside the project is",
+    "refused, as is an agentteams installed from inside the project (an editable install of this very",
+    "repository). If none qualifies, the hook runs nothing and says why on stderr.",
+    "",
+    "The command below carries the SHA-256 of the script as emitted and runs it only on a match, so an",
+    "edit to the script (by an agent, or by a later --update --merge) stops the hook until you review the",
+    "script and compare its digest with `agentteams --knowledge-hook-digest`.",
+    "To switch it off without unwiring: AGENTTEAMS_KNOWLEDGE_HOOK=off. To remove it: delete the Stop entry.",
+    "The same check runs at commit, push and merge through the git hooks `agentteams --install-git-hooks`",
+    "installs, and on demand with `agentteams --knowledge-refresh`.",
+    "",
+    "Checking the script: the digest in the command was computed when this example was emitted. This file",
+    "and the script sit where agents can write, so do not trust either on sight. Before you switch the hook",
+    "on, and again whenever the command reports a mismatch, run `agentteams --knowledge-hook-digest` in your",
+    "own terminal and compare it with the digest in the command: it prints the SHA-256 of the script as",
+    "shipped in your installed agentteams. The command runs Python with -I -S, so no site or .pth file is",
+    "loaded before the check.",
+    "",
+    "The command names `python3`, which is looked up on PATH before anything is checked. If a virtual",
+    "environment inside the project may be active when the hook runs, replace `python3` in the command with",
+    "the absolute path of an interpreter outside the project.",
+    "The launcher refuses, with one line on stderr, when it is started from a working directory outside the",
+    "project, when it or a directory above it inside the project is a symlink, or when more than one `.git`",
+    "lies above it (a project nested in another repository is not supported)."
+  ],
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -S -c \"import hashlib,sys;p,h=sys.argv[1:3];b=open(p,'rb').read();sys.argv=[p]+sys.argv[3:4];hashlib.sha256(b).hexdigest()==h or sys.exit('knowledge-refresh-stop.py does not match the digest recorded in settings.json: compare the script with the output of agentteams --knowledge-hook-digest, run from your own terminal, before trusting it again');exec(compile(b,p,'exec'),{'__name__':'__main__','__file__':p})\" \"${CLAUDE_PROJECT_DIR}/.claude/hooks/knowledge-refresh-stop.py\" a777434c1d3b8bd536d2c101f8a43b2dd9aa2faaff3a13068cb36705bdad96d1",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

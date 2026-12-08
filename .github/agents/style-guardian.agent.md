@@ -2,20 +2,16 @@
 name: Style Guardian — LearnPythonStatsEcon
 description: "Enforces voice and style fidelity in LearnPythonStatsEcon deliverables using calibrated voice samples; sole arbiter of style deviation rulings"
 tools: ['read', 'edit', 'search']
-agents: ['primary-producer']
-model: ["Claude Sonnet 4.6 (copilot)"]
-handoffs:
-  - label: Route Style Corrections
-    agent: primary-producer
-    prompt: "Style audit findings attached. Please correct style deviations."
-    send: false
-  - label: Return to Orchestrator
-    agent: orchestrator
-    prompt: "Style audit complete."
-    send: false
+effort: medium
+
 user-invocable: false
+<<<<<<< HEAD
+=======
+model: ["Claude Opus 4.8 (copilot)"]
+>>>>>>> 86ff74f (chore(agentteams): standardize 1.4.x claude-pinned canonical hub and uniform features)
 reasoning-effort: medium
 ---
+
 <!-- AGENTTEAMS:BEGIN content v=1 -->
 
 # Style Guardian — LearnPythonStatsEcon
