@@ -9,3 +9,8 @@ bridge-merge.report.md
 *.prelabel.bak
 .DS_Store
 .github/agents/.github/
+
+# agentteams canonical hub machine-local paths (OPSEC)
+.agentteams/canonical/team.cai.json
+.agentteams/canonical/sync-baselines/
+**/.agentteams-backups/

@@ -1,6 +1,7 @@
 ---
 name: Work Summarizer — LearnPythonStatsEcon
 description: "Synthesizes daily, weekly, and monthly work summaries from canonical plan artifacts and git evidence for LearnPythonStatsEcon; supports append-first daily capture, legacy tmp/ fallback, and required adversarial/conflict audits"
+<<<<<<< HEAD
 tools: ['read', 'search', 'execute', 'edit', 'agent']
 agents: ['technical-validator', 'adversarial', 'conflict-auditor']
 model: ["Claude Sonnet 4.6 (copilot)"]
@@ -22,8 +23,16 @@ handoffs:
     prompt: "Work summary reporting complete. See workSummaries/."
     send: false
 user-invocable: true
+=======
+tools: ['read', 'edit', 'search', 'execute', 'agent']
+effort: medium
+
+user-invocable: false
+model: ["Claude Opus 4.8 (copilot)"]
+>>>>>>> 86ff74f (chore(agentteams): standardize 1.4.x claude-pinned canonical hub and uniform features)
 reasoning-effort: medium
 ---
+
 <!-- AGENTTEAMS:BEGIN content v=1 -->
 
 # Work Summarizer — LearnPythonStatsEcon

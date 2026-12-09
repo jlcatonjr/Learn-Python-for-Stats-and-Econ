@@ -2,28 +2,96 @@
   "authorized_managers": ["infrastructure-management"],
   "project_name": "LearnPythonStatsEcon",
   "project_goal": "Author and maintain a Python programming textbook for economists and social scientists, covering core Python, statistical analysis, econometrics, and data visualization. The textbook is delivered as a series of Jupyter notebooks organized into chapters, with accompanying tutorials, in-class demonstrations, and student projects.",
-  "deliverables": ["Jupyter notebooks", "tutorial notebooks", "in-class demonstration notebooks", "student project notebooks"],
+  "deliverables": [
+    "Jupyter notebooks",
+    "tutorial notebooks",
+    "in-class demonstration notebooks",
+    "student project notebooks"
+  ],
   "output_format": "Jupyter notebooks (.ipynb)",
   "primary_output_dir": "Textbook/",
   "components": [
-    {"slug": "ch1-essentials", "name": "Chapter 1 — The Essentials", "number": 1},
-    {"slug": "ch2-lists", "name": "Chapter 2 — Working With Lists", "number": 2},
-    {"slug": "ch3-numpy-pandas", "name": "Chapter 3 — NumPy, Pandas, and Matplotlib", "number": 3},
-    {"slug": "ch4-functional", "name": "Chapter 4 — Functional Programming and Rudimentary Statistics", "number": 4},
-    {"slug": "ch5-probability", "name": "Chapter 5 — Probability Distributions", "number": 5},
-    {"slug": "ch6-hypothesis", "name": "Chapter 6 — Hypothesis Testing", "number": 6},
-    {"slug": "ch7-ols", "name": "Chapter 7 — Building an OLS Regression Model", "number": 7},
-    {"slug": "ch8-advanced", "name": "Chapter 8 — Advanced Data Analysis", "number": 8},
-    {"slug": "ch9-abm", "name": "Chapter 9 — Agent-Based Modeling", "number": 9}
+    {
+      "slug": "ch1-essentials",
+      "name": "Chapter 1 \u2014 The Essentials",
+      "number": 1
+    },
+    {
+      "slug": "ch2-lists",
+      "name": "Chapter 2 \u2014 Working With Lists",
+      "number": 2
+    },
+    {
+      "slug": "ch3-numpy-pandas",
+      "name": "Chapter 3 \u2014 NumPy, Pandas, and Matplotlib",
+      "number": 3
+    },
+    {
+      "slug": "ch4-functional",
+      "name": "Chapter 4 \u2014 Functional Programming and Rudimentary Statistics",
+      "number": 4
+    },
+    {
+      "slug": "ch5-probability",
+      "name": "Chapter 5 \u2014 Probability Distributions",
+      "number": 5
+    },
+    {
+      "slug": "ch6-hypothesis",
+      "name": "Chapter 6 \u2014 Hypothesis Testing",
+      "number": 6
+    },
+    {
+      "slug": "ch7-ols",
+      "name": "Chapter 7 \u2014 Building an OLS Regression Model",
+      "number": 7
+    },
+    {
+      "slug": "ch8-advanced",
+      "name": "Chapter 8 \u2014 Advanced Data Analysis",
+      "number": 8
+    },
+    {
+      "slug": "ch9-abm",
+      "name": "Chapter 9 \u2014 Agent-Based Modeling",
+      "number": 9
+    }
   ],
   "tools": [
-    {"name": "Python", "category": "language"},
-    {"name": "Jupyter", "category": "framework", "needs_specialist_agent": false},
-    {"name": "NumPy", "category": "library", "needs_specialist_agent": false},
-    {"name": "Pandas", "category": "library", "needs_specialist_agent": false},
-    {"name": "Matplotlib", "category": "library", "needs_specialist_agent": false},
-    {"name": "SciPy", "category": "library", "needs_specialist_agent": false},
-    {"name": "Statsmodels", "category": "library", "needs_specialist_agent": false}
+    {
+      "name": "Python",
+      "category": "language"
+    },
+    {
+      "name": "Jupyter",
+      "category": "framework",
+      "needs_specialist_agent": false
+    },
+    {
+      "name": "NumPy",
+      "category": "library",
+      "needs_specialist_agent": false
+    },
+    {
+      "name": "Pandas",
+      "category": "library",
+      "needs_specialist_agent": false
+    },
+    {
+      "name": "Matplotlib",
+      "category": "library",
+      "needs_specialist_agent": false
+    },
+    {
+      "name": "SciPy",
+      "category": "library",
+      "needs_specialist_agent": false
+    },
+    {
+      "name": "Statsmodels",
+      "category": "library",
+      "needs_specialist_agent": false
+    }
   ],
   "authority_sources": [
     "Textbook/Chapter 1 - The Essentials.ipynb",
@@ -31,5 +99,27 @@
     "ECON 411 611 Syllabus.docx"
   ],
   "style_reference": null,
-  "existing_project_path": "/Users/jamescaton/githubrepositories/learn-python-for-stats-and-econ"
+  "project_rules_source": ".claude/CLAUDE.md",
+  "pr_management": true,
+  "github_management": true,
+  "enforce_decision_signing": true,
+  "goose_tool_scoping": "grant",
+  "coordination_protocol": {
+    "coordination_dir": "references/cross-orchestrator-requests",
+    "queue_mode": "bilateral",
+    "poll_interval_seconds": 15,
+    "max_poll_iterations": 20,
+    "bus_dir": "~/.agentteams/bus",
+    "event_log_format": "jsonl",
+    "archive_on_terminal": true
+  },
+  "post_production_audit": {
+    "trigger_contract_version": "v1",
+    "bulk_mutation_threshold": 10,
+    "duplicate_cluster_cap": 20,
+    "audit_slug": "post-production-audit"
+  },
+  "vulnerability_scanning": {
+    "level": "scan"
+  }
 }

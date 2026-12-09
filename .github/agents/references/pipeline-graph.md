@@ -47,20 +47,23 @@ The handoff-only control-flow backbone (agents-list edges omitted):
 | `code-hygiene` | governance | No | read, search |
 | `cohesion-repairer` | domain | No | read, edit |
 | `conflict-auditor` | governance | No | read, search |
-| `conflict-resolution` | governance | No | edit, search, read |
+| `conflict-resolution` | governance | No | read, edit, search |
 | `content-enricher` | domain | Yes | read, edit, search |
+| `devops-bloat` | unknown | No | read, search |
 | `git-operations` | governance | Yes | read, execute, search |
 | `navigator` | governance | No | read, search, execute |
 | `orchestrator` | governance | Yes | read, edit, search, execute, todo, agent |
 | `output-compiler` | domain | No | read, edit, execute |
+| `pr-manager` | unknown | No | read, search, execute |
+| `pr-notifier` | unknown | No | read, search |
 | `primary-producer` | domain | No | read, edit, search |
 | `quality-auditor` | domain | No | read, search |
 | `repo-liaison` | governance | No | read, edit, search, execute, agent |
 | `security` | governance | No | read, search |
 | `style-guardian` | domain | No | read, edit, search |
-| `team-builder` | governance | Yes | read, edit, search, execute, todo |
+| `team-builder` | governance | No | read, edit, search, execute |
 | `technical-validator` | domain | No | read, search |
-| `tool-doc-researcher` | tool_specialist | No | read, search |
+| `tool-doc-researcher` | tool_specialist | No | read, search, retrieval |
 | `visual-designer` | domain | No | read, edit, execute, search |
 | `work-summarizer` | domain | Yes | read, search, execute, edit, agent |
 
@@ -70,9 +73,9 @@ The handoff-only control-flow backbone (agents-list edges omitted):
 
 | Agent | Receives from | Hands off to |
 | --- | --- | --- |
-| `adversarial` | `agent-updater`, `ch1-essentials-expert`, `ch2-lists-expert`, `ch3-numpy-pandas-expert`, `ch4-functional-expert`, `ch5-probability-expert`, `ch6-hypothesis-expert`, `ch7-ols-expert`, `ch8-advanced-expert`, `ch9-abm-expert`, `orchestrator`, `work-summarizer` | `conflict-auditor`, `orchestrator` |
-| `agent-refactor` | `agent-updater`, `code-hygiene`, `orchestrator` | `conflict-auditor`, `orchestrator` |
-| `agent-updater` | `conflict-auditor`, `conflict-resolution`, `git-operations`, `orchestrator`, `tool-doc-researcher` | `adversarial`, `agent-refactor`, `conflict-auditor`, `orchestrator` |
+| `adversarial` | `ch1-essentials-expert`, `ch2-lists-expert`, `ch3-numpy-pandas-expert`, `ch4-functional-expert`, `ch5-probability-expert`, `ch6-hypothesis-expert`, `ch7-ols-expert`, `ch8-advanced-expert`, `ch9-abm-expert`, `orchestrator`, `work-summarizer` | `conflict-auditor`, `orchestrator` |
+| `agent-refactor` | `orchestrator` | — |
+| `agent-updater` | `conflict-auditor`, `git-operations`, `orchestrator` | — |
 | `ch1-essentials-expert` | — | `adversarial`, `orchestrator`, `primary-producer` |
 | `ch2-lists-expert` | — | `adversarial`, `orchestrator`, `primary-producer` |
 | `ch3-numpy-pandas-expert` | — | `adversarial`, `orchestrator`, `primary-producer` |
@@ -82,24 +85,27 @@ The handoff-only control-flow backbone (agents-list edges omitted):
 | `ch7-ols-expert` | — | `adversarial`, `orchestrator`, `primary-producer` |
 | `ch8-advanced-expert` | — | `adversarial`, `orchestrator`, `primary-producer` |
 | `ch9-abm-expert` | — | `adversarial`, `orchestrator`, `primary-producer` |
-| `cleanup` | `code-hygiene`, `orchestrator` | `orchestrator` |
-| `code-hygiene` | `orchestrator` | `agent-refactor`, `cleanup`, `conflict-auditor`, `orchestrator`, `security` |
-| `cohesion-repairer` | `orchestrator`, `primary-producer`, `quality-auditor` | `orchestrator`, `quality-auditor`, `style-guardian` |
-| `conflict-auditor` | `adversarial`, `agent-refactor`, `agent-updater`, `code-hygiene`, `orchestrator`, `primary-producer`, `repo-liaison`, `technical-validator`, `work-summarizer` | `agent-updater`, `conflict-resolution`, `orchestrator`, `technical-validator` |
-| `conflict-resolution` | `conflict-auditor`, `git-operations`, `orchestrator` | `agent-updater`, `orchestrator` |
+| `cleanup` | `orchestrator` | — |
+| `code-hygiene` | `orchestrator` | — |
+| `cohesion-repairer` | `orchestrator` | — |
+| `conflict-auditor` | `adversarial`, `orchestrator`, `technical-validator`, `work-summarizer` | `agent-updater`, `conflict-resolution`, `orchestrator`, `technical-validator` |
+| `conflict-resolution` | `conflict-auditor`, `git-operations`, `orchestrator` | — |
 | `content-enricher` | — | `orchestrator`, `primary-producer`, `technical-validator` |
+| `devops-bloat` | — | — |
 | `git-operations` | `orchestrator` | `agent-updater`, `conflict-resolution`, `orchestrator`, `security` |
-| `navigator` | `orchestrator` | `orchestrator` |
-| `orchestrator` | `adversarial`, `agent-refactor`, `agent-updater`, `ch1-essentials-expert`, `ch2-lists-expert`, `ch3-numpy-pandas-expert`, `ch4-functional-expert`, `ch5-probability-expert`, `ch6-hypothesis-expert`, `ch7-ols-expert`, `ch8-advanced-expert`, `ch9-abm-expert`, `cleanup`, `code-hygiene`, `cohesion-repairer`, `conflict-auditor`, `conflict-resolution`, `content-enricher`, `git-operations`, `navigator`, `output-compiler`, `primary-producer`, `quality-auditor`, `repo-liaison`, `security`, `style-guardian`, `technical-validator`, `tool-doc-researcher`, `visual-designer`, `work-summarizer` | `adversarial`, `agent-refactor`, `agent-updater`, `cleanup`, `code-hygiene`, `cohesion-repairer`, `conflict-auditor`, `conflict-resolution`, `git-operations`, `navigator`, `output-compiler`, `primary-producer`, `quality-auditor`, `repo-liaison`, `security`, `style-guardian`, `technical-validator`, `visual-designer`, `work-summarizer` |
+| `navigator` | `orchestrator` | — |
+| `orchestrator` | `adversarial`, `ch1-essentials-expert`, `ch2-lists-expert`, `ch3-numpy-pandas-expert`, `ch4-functional-expert`, `ch5-probability-expert`, `ch6-hypothesis-expert`, `ch7-ols-expert`, `ch8-advanced-expert`, `ch9-abm-expert`, `conflict-auditor`, `content-enricher`, `git-operations`, `output-compiler`, `technical-validator`, `visual-designer`, `work-summarizer` | `adversarial`, `agent-refactor`, `agent-updater`, `cleanup`, `code-hygiene`, `cohesion-repairer`, `conflict-auditor`, `conflict-resolution`, `git-operations`, `navigator`, `output-compiler`, `primary-producer`, `quality-auditor`, `repo-liaison`, `security`, `style-guardian`, `technical-validator`, `visual-designer`, `work-summarizer` |
 | `output-compiler` | `orchestrator` | `orchestrator`, `technical-validator` |
-| `primary-producer` | `ch1-essentials-expert`, `ch2-lists-expert`, `ch3-numpy-pandas-expert`, `ch4-functional-expert`, `ch5-probability-expert`, `ch6-hypothesis-expert`, `ch7-ols-expert`, `ch8-advanced-expert`, `ch9-abm-expert`, `content-enricher`, `orchestrator`, `quality-auditor`, `style-guardian`, `technical-validator` | `cohesion-repairer`, `conflict-auditor`, `orchestrator`, `quality-auditor`, `style-guardian` |
-| `quality-auditor` | `cohesion-repairer`, `orchestrator`, `primary-producer`, `visual-designer` | `cohesion-repairer`, `orchestrator`, `primary-producer`, `style-guardian` |
-| `repo-liaison` | `orchestrator` | `conflict-auditor`, `orchestrator`, `security` |
-| `security` | `code-hygiene`, `git-operations`, `orchestrator`, `repo-liaison` | `orchestrator` |
-| `style-guardian` | `cohesion-repairer`, `orchestrator`, `primary-producer`, `quality-auditor` | `orchestrator`, `primary-producer` |
+| `pr-manager` | — | — |
+| `pr-notifier` | — | — |
+| `primary-producer` | `ch1-essentials-expert`, `ch2-lists-expert`, `ch3-numpy-pandas-expert`, `ch4-functional-expert`, `ch5-probability-expert`, `ch6-hypothesis-expert`, `ch7-ols-expert`, `ch8-advanced-expert`, `ch9-abm-expert`, `content-enricher`, `orchestrator`, `technical-validator` | — |
+| `quality-auditor` | `orchestrator`, `visual-designer` | — |
+| `repo-liaison` | `orchestrator` | — |
+| `security` | `git-operations`, `orchestrator` | — |
+| `style-guardian` | `orchestrator` | — |
 | `team-builder` | — | — |
 | `technical-validator` | `conflict-auditor`, `content-enricher`, `orchestrator`, `output-compiler`, `work-summarizer` | `conflict-auditor`, `orchestrator`, `primary-producer` |
-| `tool-doc-researcher` | — | `agent-updater`, `orchestrator` |
+| `tool-doc-researcher` | — | — |
 | `visual-designer` | `orchestrator` | `orchestrator`, `quality-auditor` |
 | `work-summarizer` | `orchestrator` | `adversarial`, `conflict-auditor`, `orchestrator`, `technical-validator` |
 
@@ -153,6 +159,8 @@ flowchart LR
     class conflict_resolution governance
     content_enricher["Content Enricher"]
     class content_enricher domain
+    devops_bloat["DevOps Bloat"]
+    class devops_bloat unknown
     git_operations["Git Operations"]
     class git_operations governance
     navigator["Navigator"]
@@ -161,6 +169,10 @@ flowchart LR
     class orchestrator governance
     output_compiler["Output Compiler"]
     class output_compiler domain
+    pr_manager["PR Manager"]
+    class pr_manager unknown
+    pr_notifier["PR Notifier"]
+    class pr_notifier unknown
     primary_producer["Primary Producer"]
     class primary_producer domain
     quality_auditor["Quality Auditor"]
@@ -183,15 +195,6 @@ flowchart LR
     class work_summarizer domain
     adversarial -->|"Audit for Conflicts"| conflict_auditor
     adversarial -->|"Return to Orchestrator"| orchestrator
-    agent_refactor -->|"Run Conflict Audit"| conflict_auditor
-    agent_refactor -->|"Return to Orchestrator"| orchestrator
-    agent_refactor -.-> conflict_auditor
-    agent_updater -->|"Run Adversarial Review"| adversarial
-    agent_updater -->|"Refactor Agent Docs"| agent_refactor
-    agent_updater -->|"Run Conflict Audit"| conflict_auditor
-    agent_updater -->|"Return to Orchestrator"| orchestrator
-    agent_updater -.-> agent_refactor
-    agent_updater -.-> conflict_auditor
     ch1_essentials_expert -->|"Vet Brief Before Drafting"| adversarial
     ch1_essentials_expert -->|"Return to Orchestrator"| orchestrator
     ch1_essentials_expert -->|"Send to Primary Producer"| primary_producer
@@ -237,17 +240,6 @@ flowchart LR
     ch9_abm_expert -->|"Send to Primary Producer"| primary_producer
     ch9_abm_expert -.-> adversarial
     ch9_abm_expert -.-> primary_producer
-    cleanup -->|"Return to Orchestrator"| orchestrator
-    code_hygiene -->|"Agent Refactor (Structural Violations)"| agent_refactor
-    code_hygiene -->|"Cleanup Agent"| cleanup
-    code_hygiene -->|"Log Conflict"| conflict_auditor
-    code_hygiene -->|"Return to Orchestrator"| orchestrator
-    code_hygiene -->|"Security Clearance (for Deletions)"| security
-    cohesion_repairer -->|"Return to Orchestrator"| orchestrator
-    cohesion_repairer -->|"Quality Re-Check"| quality_auditor
-    cohesion_repairer -->|"Style Audit After Repairs"| style_guardian
-    cohesion_repairer -.-> quality_auditor
-    cohesion_repairer -.-> style_guardian
     conflict_auditor -->|"Update Agent Docs"| agent_updater
     conflict_auditor -->|"Resolve Conflicts"| conflict_resolution
     conflict_auditor -->|"Return to Orchestrator"| orchestrator
@@ -255,8 +247,6 @@ flowchart LR
     conflict_auditor -.-> agent_updater
     conflict_auditor -.-> conflict_resolution
     conflict_auditor -.-> technical_validator
-    conflict_resolution -->|"Update Agent Docs"| agent_updater
-    conflict_resolution -->|"Return to Orchestrator"| orchestrator
     content_enricher -->|"Return to Orchestrator"| orchestrator
     content_enricher -->|"Validate Enriched Content"| technical_validator
     content_enricher -.-> primary_producer
@@ -265,7 +255,6 @@ flowchart LR
     git_operations -->|"Conflict Resolution"| conflict_resolution
     git_operations -->|"Return to Orchestrator"| orchestrator
     git_operations -->|"Security Review"| security
-    navigator -->|"Return to Orchestrator"| orchestrator
     orchestrator -->|"Adversarial Review"| adversarial
     orchestrator -->|"Refactor Agent Docs"| agent_refactor
     orchestrator -->|"Update Agent Docs"| agent_updater
@@ -288,36 +277,11 @@ flowchart LR
     output_compiler -->|"Return to Orchestrator"| orchestrator
     output_compiler -->|"Validate Technical Accuracy"| technical_validator
     output_compiler -.-> technical_validator
-    primary_producer -->|"Cohesion Audit"| cohesion_repairer
-    primary_producer -->|"Conflict Audit"| conflict_auditor
-    primary_producer -->|"Return to Orchestrator"| orchestrator
-    primary_producer -->|"Quality Audit"| quality_auditor
-    primary_producer -->|"Style Audit"| style_guardian
-    primary_producer -.-> cohesion_repairer
-    primary_producer -.-> conflict_auditor
-    primary_producer -.-> quality_auditor
-    primary_producer -.-> style_guardian
-    quality_auditor -->|"Route Cohesion Failures"| cohesion_repairer
-    quality_auditor -->|"Return to Orchestrator"| orchestrator
-    quality_auditor -->|"Route Corrections to Primary Producer"| primary_producer
-    quality_auditor -->|"Route Style Issues"| style_guardian
-    quality_auditor -.-> cohesion_repairer
-    quality_auditor -.-> primary_producer
-    quality_auditor -.-> style_guardian
-    repo_liaison -->|"Conflict Audit After Cross-Repo Change"| conflict_auditor
-    repo_liaison -->|"Return to Orchestrator"| orchestrator
-    repo_liaison -->|"Security Review for Cross-Repo Write"| security
-    security -->|"Return to Orchestrator"| orchestrator
-    style_guardian -->|"Return to Orchestrator"| orchestrator
-    style_guardian -->|"Route Style Corrections"| primary_producer
-    style_guardian -.-> primary_producer
     technical_validator -->|"Log Conflict"| conflict_auditor
     technical_validator -->|"Return to Orchestrator"| orchestrator
     technical_validator -->|"Route Corrections to Primary Producer"| primary_producer
     technical_validator -.-> conflict_auditor
     technical_validator -.-> primary_producer
-    tool_doc_researcher -->|"Update Brief and Generated Docs"| agent_updater
-    tool_doc_researcher -->|"Return to Orchestrator"| orchestrator
     visual_designer -->|"Return to Orchestrator"| orchestrator
     visual_designer -->|"Quality Check Figure"| quality_auditor
     visual_designer -.-> quality_auditor
@@ -353,10 +317,13 @@ digraph "LearnPythonStatsEcon Agent Team" {
     "conflict-auditor" [label="Conflict Auditor", fillcolor="#e8e8ff"];
     "conflict-resolution" [label="Conflict Resolution", fillcolor="#e8e8ff"];
     "content-enricher" [label="Content Enricher", fillcolor="#e8ffe8"];
+    "devops-bloat" [label="DevOps Bloat", fillcolor="#f5f5f5"];
     "git-operations" [label="Git Operations", fillcolor="#e8e8ff"];
     "navigator" [label="Navigator", fillcolor="#e8e8ff"];
     "orchestrator" [label="Orchestrator", fillcolor="#e8e8ff"];
     "output-compiler" [label="Output Compiler", fillcolor="#e8ffe8"];
+    "pr-manager" [label="PR Manager", fillcolor="#f5f5f5"];
+    "pr-notifier" [label="PR Notifier", fillcolor="#f5f5f5"];
     "primary-producer" [label="Primary Producer", fillcolor="#e8ffe8"];
     "quality-auditor" [label="Quality Auditor", fillcolor="#e8ffe8"];
     "repo-liaison" [label="Repo Liaison", fillcolor="#e8e8ff"];
@@ -369,12 +336,6 @@ digraph "LearnPythonStatsEcon Agent Team" {
     "work-summarizer" [label="Work Summarizer", fillcolor="#e8ffe8"];
     "adversarial" -> "conflict-auditor" [style=solid, label="Audit for Conflicts"];
     "adversarial" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
-    "agent-refactor" -> "conflict-auditor" [style=solid, label="Run Conflict Audit"];
-    "agent-refactor" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
-    "agent-updater" -> "adversarial" [style=solid, label="Run Adversarial Review"];
-    "agent-updater" -> "agent-refactor" [style=solid, label="Refactor Agent Docs"];
-    "agent-updater" -> "conflict-auditor" [style=solid, label="Run Conflict Audit"];
-    "agent-updater" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
     "ch1-essentials-expert" -> "adversarial" [style=solid, label="Vet Brief Before Drafting"];
     "ch1-essentials-expert" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
     "ch1-essentials-expert" -> "primary-producer" [style=solid, label="Send to Primary Producer"];
@@ -402,21 +363,10 @@ digraph "LearnPythonStatsEcon Agent Team" {
     "ch9-abm-expert" -> "adversarial" [style=solid, label="Vet Brief Before Drafting"];
     "ch9-abm-expert" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
     "ch9-abm-expert" -> "primary-producer" [style=solid, label="Send to Primary Producer"];
-    "cleanup" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
-    "code-hygiene" -> "agent-refactor" [style=solid, label="Agent Refactor (Structural Violations)"];
-    "code-hygiene" -> "cleanup" [style=solid, label="Cleanup Agent"];
-    "code-hygiene" -> "conflict-auditor" [style=solid, label="Log Conflict"];
-    "code-hygiene" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
-    "code-hygiene" -> "security" [style=solid, label="Security Clearance (for Deletions)"];
-    "cohesion-repairer" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
-    "cohesion-repairer" -> "quality-auditor" [style=solid, label="Quality Re-Check"];
-    "cohesion-repairer" -> "style-guardian" [style=solid, label="Style Audit After Repairs"];
     "conflict-auditor" -> "agent-updater" [style=solid, label="Update Agent Docs"];
     "conflict-auditor" -> "conflict-resolution" [style=solid, label="Resolve Conflicts"];
     "conflict-auditor" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
     "conflict-auditor" -> "technical-validator" [style=solid, label="Verify Source Drift"];
-    "conflict-resolution" -> "agent-updater" [style=solid, label="Update Agent Docs"];
-    "conflict-resolution" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
     "content-enricher" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
     "content-enricher" -> "technical-validator" [style=solid, label="Validate Enriched Content"];
     "content-enricher" -> "primary-producer" [style=dashed];
@@ -424,7 +374,6 @@ digraph "LearnPythonStatsEcon Agent Team" {
     "git-operations" -> "conflict-resolution" [style=solid, label="Conflict Resolution"];
     "git-operations" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
     "git-operations" -> "security" [style=solid, label="Security Review"];
-    "navigator" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
     "orchestrator" -> "adversarial" [style=solid, label="Adversarial Review"];
     "orchestrator" -> "agent-refactor" [style=solid, label="Refactor Agent Docs"];
     "orchestrator" -> "agent-updater" [style=solid, label="Update Agent Docs"];
@@ -446,26 +395,9 @@ digraph "LearnPythonStatsEcon Agent Team" {
     "orchestrator" -> "work-summarizer" [style=solid, label="Summarize Work Period"];
     "output-compiler" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
     "output-compiler" -> "technical-validator" [style=solid, label="Validate Technical Accuracy"];
-    "primary-producer" -> "cohesion-repairer" [style=solid, label="Cohesion Audit"];
-    "primary-producer" -> "conflict-auditor" [style=solid, label="Conflict Audit"];
-    "primary-producer" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
-    "primary-producer" -> "quality-auditor" [style=solid, label="Quality Audit"];
-    "primary-producer" -> "style-guardian" [style=solid, label="Style Audit"];
-    "quality-auditor" -> "cohesion-repairer" [style=solid, label="Route Cohesion Failures"];
-    "quality-auditor" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
-    "quality-auditor" -> "primary-producer" [style=solid, label="Route Corrections to Primary Producer"];
-    "quality-auditor" -> "style-guardian" [style=solid, label="Route Style Issues"];
-    "repo-liaison" -> "conflict-auditor" [style=solid, label="Conflict Audit After Cross-Repo Change"];
-    "repo-liaison" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
-    "repo-liaison" -> "security" [style=solid, label="Security Review for Cross-Repo Write"];
-    "security" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
-    "style-guardian" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
-    "style-guardian" -> "primary-producer" [style=solid, label="Route Style Corrections"];
     "technical-validator" -> "conflict-auditor" [style=solid, label="Log Conflict"];
     "technical-validator" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
     "technical-validator" -> "primary-producer" [style=solid, label="Route Corrections to Primary Producer"];
-    "tool-doc-researcher" -> "agent-updater" [style=solid, label="Update Brief and Generated Docs"];
-    "tool-doc-researcher" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
     "visual-designer" -> "orchestrator" [style=solid, label="Return to Orchestrator"];
     "visual-designer" -> "quality-auditor" [style=solid, label="Quality Check Figure"];
     "work-summarizer" -> "adversarial" [style=solid, label="Run Adversarial Audit"];
@@ -647,9 +579,9 @@ digraph "LearnPythonStatsEcon Agent Team" {
       "agent_type": "governance",
       "user_invokable": false,
       "tools": [
+        "read",
         "edit",
-        "search",
-        "read"
+        "search"
       ]
     },
     "content-enricher": {
@@ -659,6 +591,15 @@ digraph "LearnPythonStatsEcon Agent Team" {
       "tools": [
         "read",
         "edit",
+        "search"
+      ]
+    },
+    "devops-bloat": {
+      "display_name": "DevOps Bloat",
+      "agent_type": "unknown",
+      "user_invokable": false,
+      "tools": [
+        "read",
         "search"
       ]
     },
@@ -703,6 +644,25 @@ digraph "LearnPythonStatsEcon Agent Team" {
         "read",
         "edit",
         "execute"
+      ]
+    },
+    "pr-manager": {
+      "display_name": "PR Manager",
+      "agent_type": "unknown",
+      "user_invokable": false,
+      "tools": [
+        "read",
+        "search",
+        "execute"
+      ]
+    },
+    "pr-notifier": {
+      "display_name": "PR Notifier",
+      "agent_type": "unknown",
+      "user_invokable": false,
+      "tools": [
+        "read",
+        "search"
       ]
     },
     "primary-producer": {
@@ -758,13 +718,12 @@ digraph "LearnPythonStatsEcon Agent Team" {
     "team-builder": {
       "display_name": "Team Builder",
       "agent_type": "governance",
-      "user_invokable": true,
+      "user_invokable": false,
       "tools": [
         "read",
         "edit",
         "search",
-        "execute",
-        "todo"
+        "execute"
       ]
     },
     "technical-validator": {
@@ -782,7 +741,8 @@ digraph "LearnPythonStatsEcon Agent Team" {
       "user_invokable": false,
       "tools": [
         "read",
-        "search"
+        "search",
+        "retrieval"
       ]
     },
     "visual-designer": {
@@ -823,60 +783,6 @@ digraph "LearnPythonStatsEcon Agent Team" {
       "label": "Return to Orchestrator"
     },
     {
-      "source": "agent-refactor",
-      "target": "conflict-auditor",
-      "edge_type": "handoff",
-      "label": "Run Conflict Audit"
-    },
-    {
-      "source": "agent-refactor",
-      "target": "orchestrator",
-      "edge_type": "handoff",
-      "label": "Return to Orchestrator"
-    },
-    {
-      "source": "agent-refactor",
-      "target": "conflict-auditor",
-      "edge_type": "agents-list",
-      "label": null
-    },
-    {
-      "source": "agent-updater",
-      "target": "adversarial",
-      "edge_type": "handoff",
-      "label": "Run Adversarial Review"
-    },
-    {
-      "source": "agent-updater",
-      "target": "agent-refactor",
-      "edge_type": "handoff",
-      "label": "Refactor Agent Docs"
-    },
-    {
-      "source": "agent-updater",
-      "target": "conflict-auditor",
-      "edge_type": "handoff",
-      "label": "Run Conflict Audit"
-    },
-    {
-      "source": "agent-updater",
-      "target": "orchestrator",
-      "edge_type": "handoff",
-      "label": "Return to Orchestrator"
-    },
-    {
-      "source": "agent-updater",
-      "target": "agent-refactor",
-      "edge_type": "agents-list",
-      "label": null
-    },
-    {
-      "source": "agent-updater",
-      "target": "conflict-auditor",
-      "edge_type": "agents-list",
-      "label": null
-    },
-    {
       "source": "ch1-essentials-expert",
       "target": "adversarial",
       "edge_type": "handoff",
@@ -1143,72 +1049,6 @@ digraph "LearnPythonStatsEcon Agent Team" {
     {
       "source": "ch9-abm-expert",
       "target": "primary-producer",
-      "edge_type": "agents-list",
-      "label": null
-    },
-    {
-      "source": "cleanup",
-      "target": "orchestrator",
-      "edge_type": "handoff",
-      "label": "Return to Orchestrator"
-    },
-    {
-      "source": "code-hygiene",
-      "target": "agent-refactor",
-      "edge_type": "handoff",
-      "label": "Agent Refactor (Structural Violations)"
-    },
-    {
-      "source": "code-hygiene",
-      "target": "cleanup",
-      "edge_type": "handoff",
-      "label": "Cleanup Agent"
-    },
-    {
-      "source": "code-hygiene",
-      "target": "conflict-auditor",
-      "edge_type": "handoff",
-      "label": "Log Conflict"
-    },
-    {
-      "source": "code-hygiene",
-      "target": "orchestrator",
-      "edge_type": "handoff",
-      "label": "Return to Orchestrator"
-    },
-    {
-      "source": "code-hygiene",
-      "target": "security",
-      "edge_type": "handoff",
-      "label": "Security Clearance (for Deletions)"
-    },
-    {
-      "source": "cohesion-repairer",
-      "target": "orchestrator",
-      "edge_type": "handoff",
-      "label": "Return to Orchestrator"
-    },
-    {
-      "source": "cohesion-repairer",
-      "target": "quality-auditor",
-      "edge_type": "handoff",
-      "label": "Quality Re-Check"
-    },
-    {
-      "source": "cohesion-repairer",
-      "target": "style-guardian",
-      "edge_type": "handoff",
-      "label": "Style Audit After Repairs"
-    },
-    {
-      "source": "cohesion-repairer",
-      "target": "quality-auditor",
-      "edge_type": "agents-list",
-      "label": null
-    },
-    {
-      "source": "cohesion-repairer",
-      "target": "style-guardian",
       "edge_type": "agents-list",
       "label": null
     },
@@ -1253,18 +1093,6 @@ digraph "LearnPythonStatsEcon Agent Team" {
       "target": "technical-validator",
       "edge_type": "agents-list",
       "label": null
-    },
-    {
-      "source": "conflict-resolution",
-      "target": "agent-updater",
-      "edge_type": "handoff",
-      "label": "Update Agent Docs"
-    },
-    {
-      "source": "conflict-resolution",
-      "target": "orchestrator",
-      "edge_type": "handoff",
-      "label": "Return to Orchestrator"
     },
     {
       "source": "content-enricher",
@@ -1313,12 +1141,6 @@ digraph "LearnPythonStatsEcon Agent Team" {
       "target": "security",
       "edge_type": "handoff",
       "label": "Security Review"
-    },
-    {
-      "source": "navigator",
-      "target": "orchestrator",
-      "edge_type": "handoff",
-      "label": "Return to Orchestrator"
     },
     {
       "source": "orchestrator",
@@ -1453,144 +1275,6 @@ digraph "LearnPythonStatsEcon Agent Team" {
       "label": null
     },
     {
-      "source": "primary-producer",
-      "target": "cohesion-repairer",
-      "edge_type": "handoff",
-      "label": "Cohesion Audit"
-    },
-    {
-      "source": "primary-producer",
-      "target": "conflict-auditor",
-      "edge_type": "handoff",
-      "label": "Conflict Audit"
-    },
-    {
-      "source": "primary-producer",
-      "target": "orchestrator",
-      "edge_type": "handoff",
-      "label": "Return to Orchestrator"
-    },
-    {
-      "source": "primary-producer",
-      "target": "quality-auditor",
-      "edge_type": "handoff",
-      "label": "Quality Audit"
-    },
-    {
-      "source": "primary-producer",
-      "target": "style-guardian",
-      "edge_type": "handoff",
-      "label": "Style Audit"
-    },
-    {
-      "source": "primary-producer",
-      "target": "cohesion-repairer",
-      "edge_type": "agents-list",
-      "label": null
-    },
-    {
-      "source": "primary-producer",
-      "target": "conflict-auditor",
-      "edge_type": "agents-list",
-      "label": null
-    },
-    {
-      "source": "primary-producer",
-      "target": "quality-auditor",
-      "edge_type": "agents-list",
-      "label": null
-    },
-    {
-      "source": "primary-producer",
-      "target": "style-guardian",
-      "edge_type": "agents-list",
-      "label": null
-    },
-    {
-      "source": "quality-auditor",
-      "target": "cohesion-repairer",
-      "edge_type": "handoff",
-      "label": "Route Cohesion Failures"
-    },
-    {
-      "source": "quality-auditor",
-      "target": "orchestrator",
-      "edge_type": "handoff",
-      "label": "Return to Orchestrator"
-    },
-    {
-      "source": "quality-auditor",
-      "target": "primary-producer",
-      "edge_type": "handoff",
-      "label": "Route Corrections to Primary Producer"
-    },
-    {
-      "source": "quality-auditor",
-      "target": "style-guardian",
-      "edge_type": "handoff",
-      "label": "Route Style Issues"
-    },
-    {
-      "source": "quality-auditor",
-      "target": "cohesion-repairer",
-      "edge_type": "agents-list",
-      "label": null
-    },
-    {
-      "source": "quality-auditor",
-      "target": "primary-producer",
-      "edge_type": "agents-list",
-      "label": null
-    },
-    {
-      "source": "quality-auditor",
-      "target": "style-guardian",
-      "edge_type": "agents-list",
-      "label": null
-    },
-    {
-      "source": "repo-liaison",
-      "target": "conflict-auditor",
-      "edge_type": "handoff",
-      "label": "Conflict Audit After Cross-Repo Change"
-    },
-    {
-      "source": "repo-liaison",
-      "target": "orchestrator",
-      "edge_type": "handoff",
-      "label": "Return to Orchestrator"
-    },
-    {
-      "source": "repo-liaison",
-      "target": "security",
-      "edge_type": "handoff",
-      "label": "Security Review for Cross-Repo Write"
-    },
-    {
-      "source": "security",
-      "target": "orchestrator",
-      "edge_type": "handoff",
-      "label": "Return to Orchestrator"
-    },
-    {
-      "source": "style-guardian",
-      "target": "orchestrator",
-      "edge_type": "handoff",
-      "label": "Return to Orchestrator"
-    },
-    {
-      "source": "style-guardian",
-      "target": "primary-producer",
-      "edge_type": "handoff",
-      "label": "Route Style Corrections"
-    },
-    {
-      "source": "style-guardian",
-      "target": "primary-producer",
-      "edge_type": "agents-list",
-      "label": null
-    },
-    {
       "source": "technical-validator",
       "target": "conflict-auditor",
       "edge_type": "handoff",
@@ -1619,18 +1303,6 @@ digraph "LearnPythonStatsEcon Agent Team" {
       "target": "primary-producer",
       "edge_type": "agents-list",
       "label": null
-    },
-    {
-      "source": "tool-doc-researcher",
-      "target": "agent-updater",
-      "edge_type": "handoff",
-      "label": "Update Brief and Generated Docs"
-    },
-    {
-      "source": "tool-doc-researcher",
-      "target": "orchestrator",
-      "edge_type": "handoff",
-      "label": "Return to Orchestrator"
     },
     {
       "source": "visual-designer",
@@ -1698,16 +1370,8 @@ digraph "LearnPythonStatsEcon Agent Team" {
       "conflict-auditor",
       "orchestrator"
     ],
-    "agent-refactor": [
-      "conflict-auditor",
-      "orchestrator"
-    ],
-    "agent-updater": [
-      "adversarial",
-      "agent-refactor",
-      "conflict-auditor",
-      "orchestrator"
-    ],
+    "agent-refactor": [],
+    "agent-updater": [],
     "ch1-essentials-expert": [
       "adversarial",
       "orchestrator",
@@ -1753,45 +1417,29 @@ digraph "LearnPythonStatsEcon Agent Team" {
       "orchestrator",
       "primary-producer"
     ],
-    "cleanup": [
-      "orchestrator"
-    ],
-    "code-hygiene": [
-      "agent-refactor",
-      "cleanup",
-      "conflict-auditor",
-      "orchestrator",
-      "security"
-    ],
-    "cohesion-repairer": [
-      "orchestrator",
-      "quality-auditor",
-      "style-guardian"
-    ],
+    "cleanup": [],
+    "code-hygiene": [],
+    "cohesion-repairer": [],
     "conflict-auditor": [
       "agent-updater",
       "conflict-resolution",
       "orchestrator",
       "technical-validator"
     ],
-    "conflict-resolution": [
-      "agent-updater",
-      "orchestrator"
-    ],
+    "conflict-resolution": [],
     "content-enricher": [
       "orchestrator",
       "primary-producer",
       "technical-validator"
     ],
+    "devops-bloat": [],
     "git-operations": [
       "agent-updater",
       "conflict-resolution",
       "orchestrator",
       "security"
     ],
-    "navigator": [
-      "orchestrator"
-    ],
+    "navigator": [],
     "orchestrator": [
       "adversarial",
       "agent-refactor",
@@ -1817,41 +1465,20 @@ digraph "LearnPythonStatsEcon Agent Team" {
       "orchestrator",
       "technical-validator"
     ],
-    "primary-producer": [
-      "cohesion-repairer",
-      "conflict-auditor",
-      "orchestrator",
-      "quality-auditor",
-      "style-guardian"
-    ],
-    "quality-auditor": [
-      "cohesion-repairer",
-      "orchestrator",
-      "primary-producer",
-      "style-guardian"
-    ],
-    "repo-liaison": [
-      "conflict-auditor",
-      "orchestrator",
-      "security"
-    ],
-    "security": [
-      "orchestrator"
-    ],
-    "style-guardian": [
-      "orchestrator",
-      "primary-producer"
-    ],
+    "pr-manager": [],
+    "pr-notifier": [],
+    "primary-producer": [],
+    "quality-auditor": [],
+    "repo-liaison": [],
+    "security": [],
+    "style-guardian": [],
     "team-builder": [],
     "technical-validator": [
       "conflict-auditor",
       "orchestrator",
       "primary-producer"
     ],
-    "tool-doc-researcher": [
-      "agent-updater",
-      "orchestrator"
-    ],
+    "tool-doc-researcher": [],
     "visual-designer": [
       "orchestrator",
       "quality-auditor"

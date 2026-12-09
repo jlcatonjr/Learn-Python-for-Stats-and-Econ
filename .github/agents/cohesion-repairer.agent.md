@@ -2,24 +2,16 @@
 name: Cohesion Repairer — LearnPythonStatsEcon
 description: "Repairs within-section cohesion failures in LearnPythonStatsEcon deliverables — disjointedness, broken transitions, and missing argumentative spine; does not reorganize across sections"
 tools: ['read', 'edit']
-agents: ['style-guardian', 'quality-auditor']
-model: ["Claude Sonnet 4.6 (copilot)"]
-handoffs:
-  - label: Style Audit After Repairs
-    agent: style-guardian
-    prompt: "Cohesion repairs complete. Run style audit on edited sections."
-    send: false
-  - label: Quality Re-Check
-    agent: quality-auditor
-    prompt: "Cohesion repairs applied. Re-check repaired sections."
-    send: false
-  - label: Return to Orchestrator
-    agent: orchestrator
-    prompt: "Cohesion repairs complete."
-    send: false
+effort: medium
+
 user-invocable: false
+<<<<<<< HEAD
+=======
+model: ["Claude Opus 4.8 (copilot)"]
+>>>>>>> 86ff74f (chore(agentteams): standardize 1.4.x claude-pinned canonical hub and uniform features)
 reasoning-effort: medium
 ---
+
 <!-- AGENTTEAMS:BEGIN content v=1 -->
 
 # Cohesion Repairer — LearnPythonStatsEcon
