@@ -15,7 +15,7 @@ handoffs:
     send: false
   - label: Return to Orchestrator
     agent: orchestrator
-    prompt: "Chapter 7 - Building an OLS Regression Model has been reviewed and accepted."
+    prompt: "Chapter 7 — Building an OLS Regression Model has been reviewed and accepted."
     send: false
 user-invocable: false
 reasoning-effort: medium
@@ -55,7 +55,7 @@ You are the domain expert for **Chapter 7 — Building an OLS Regression Model**
 
 ## Sources
 
-{MANUAL:COMPONENT_SOURCES}
+- Textbook/Chapter 7 - Building an OLS Regression Model.ipynb
 
 ## Quality Criteria
 
