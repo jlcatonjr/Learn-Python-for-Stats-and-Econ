@@ -8,7 +8,7 @@
     "dirty": false,
     "on_remote": true
   },
-  "generated_at": "2026-12-14T11:45:50.963697+00:00",
+  "generated_at": "2026-12-14T11:55:44.647957+00:00",
   "project_name": "LearnPythonStatsEcon",
   "framework": "copilot-vscode",
   "project_type": "software",
@@ -647,28 +647,13 @@
     "repo-liaison",
     "git-operations"
   ],
-  "manifest_fingerprint": "7d215674184c9c91",
+  "manifest_fingerprint": "a1c8ed509931e315",
   "fingerprint_algo_version": 2,
   "file_hashes": {
-    "orchestrator.agent.md": "7d052fc277016729",
-    "tool-doc-researcher.agent.md": "bbcd0d9c6e86f22b",
-    "references/security-vulnerability-watch.reference.md": "e2a0242ed408534d",
-    "references/security-vulnerability-watch.json": "564bc7c579383358",
-    "references/framework-watch.reference.md": "76284342a288a2c9",
-    "references/cross-agent-coordination.reference.md": "a0d87f3ec70b213a",
-    "ch1-essentials-expert.agent.md": "6adf108c42225602",
-    "ch2-lists-expert.agent.md": "f985d1caa42bcbb9",
-    "ch3-numpy-pandas-expert.agent.md": "4d5849e3e3e0a27e",
-    "ch4-functional-expert.agent.md": "3aab0ec04f8ed240",
-    "ch5-probability-expert.agent.md": "da4fc2ad379c0a97",
-    "ch6-hypothesis-expert.agent.md": "ca39d75bb7ed858a",
-    "ch7-ols-expert.agent.md": "1d9db1d2078a3d30",
-    "ch8-advanced-expert.agent.md": "d1862421d58fb466",
-    "ch9-abm-expert.agent.md": "25ac004822f20c42",
-    "../copilot-instructions.md": "3280e3e77a6be2ac",
+    "references/security-vulnerability-watch.json": "f7efd804b7774d72",
     "references/pipeline-graph.md": "51027e866c4392d4",
     "references/pipeline-graph.svg": "292ccf878625c028",
-    "references/coord-hooks/copilot-hooks.example.json": "7194c8263c01cc0e",
+    "orchestrator.agent.md": "7d052fc277016729",
     "navigator.agent.md": "c8d4f10dca7c2587",
     "security.agent.md": "22b8955bfb009efa",
     "code-hygiene.agent.md": "0620f62a5d971ed1",
@@ -688,16 +673,29 @@
     "technical-validator.agent.md": "5fd5b2fa498c74f9",
     "output-compiler.agent.md": "cd3c57a42eac5dd6",
     "visual-designer.agent.md": "d6e0f37012eb9483",
+    "tool-doc-researcher.agent.md": "bbcd0d9c6e86f22b",
     "references/code-hygiene-rules.reference.md": "3599ae18515ca820",
     "references/unix-philosophy-mapping.reference.md": "44083f8fa318e6cd",
+    "references/security-vulnerability-watch.reference.md": "e2a0242ed408534d",
     "references/security-linux-hardening.reference.md": "fbc824595f0cca73",
     "references/security-macos-hardening.reference.md": "59d45d4ea942955d",
     "references/security-windows-hardening.reference.md": "78698ec86ced5ce6",
     "references/ai-bad-habits-watch.reference.md": "030b52121b9fcce6",
+    "references/framework-watch.reference.md": "76284342a288a2c9",
     "references/adjacent-repos.md": "e56b18a47b66a12b",
     "references/github-workflows-merge.reference.md": "3a2f5e8a261d2fb8",
     "references/retrospective-remediation.reference.md": "ad2e6855ecf03605",
     "references/skill-generation.reference.md": "5afe8c28e86bce98",
+    "ch1-essentials-expert.agent.md": "6adf108c42225602",
+    "ch2-lists-expert.agent.md": "f985d1caa42bcbb9",
+    "ch3-numpy-pandas-expert.agent.md": "4d5849e3e3e0a27e",
+    "ch4-functional-expert.agent.md": "3aab0ec04f8ed240",
+    "ch5-probability-expert.agent.md": "da4fc2ad379c0a97",
+    "ch6-hypothesis-expert.agent.md": "ca39d75bb7ed858a",
+    "ch7-ols-expert.agent.md": "1d9db1d2078a3d30",
+    "ch8-advanced-expert.agent.md": "d1862421d58fb466",
+    "ch9-abm-expert.agent.md": "25ac004822f20c42",
+    "../copilot-instructions.md": "3280e3e77a6be2ac",
     "team-builder.agent.md": "9d29aab02681c08c",
     "SETUP-REQUIRED.md": "47182160973143e3",
     "content-enricher.agent.md": "80fe4719e0b7d245",
@@ -728,94 +726,6 @@
       "tools": "['read', 'edit', 'search', 'execute', 'todo', 'agent']",
       "handoffs": "\n  - label: Produce / Revise Deliverable\n    agent: primary-producer\n    prompt: \"A workstream is ready to produce or revise its deliverable. Provide the workstream name and any specific instructions.\"\n    send: false\n  - label: Audit Quality\n    agent: quality-auditor\n    prompt: \"A deliverable is ready for quality audit. Provide the file path.\"\n    send: false\n  - label: Repair Cohesion\n    agent: cohesion-repairer\n    prompt: \"A deliverable section has structural cohesion failures. Provide the file and section.\"\n    send: false\n  - label: Enforce Style / Standards\n    agent: style-guardian\n    prompt: \"A deliverable is ready for style audit. Provide the file path.\"\n    send: false\n  - label: Validate Technical Accuracy\n    agent: technical-validator\n    prompt: \"Audit technical accuracy of claims, code, or specifications in a deliverable. Provide the file path.\"\n    send: false\n  - label: Compile Final Output\n    agent: output-compiler\n    prompt: \"Assemble and compile the final deliverable from all sources.\"\n    send: false\n  - label: Generate / Revise Diagram\n    agent: visual-designer\n    prompt: \"Generate or revise a diagram. Describe what is needed.\"\n    send: false\n  - label: Navigate Project\n    agent: navigator\n    prompt: \"Locate files, answer structural questions, or regenerate the project map.\"\n    send: false\n  - label: Security Review\n    agent: security\n    prompt: \"Review the planned action for credentials, destructive operations, or sensitive content.\"\n    send: false\n  - label: Code Hygiene Audit\n    agent: code-hygiene\n    prompt: \"Run a code hygiene audit. Provide scope or 'full' for all rules.\"\n    send: false\n  - label: Adversarial Review\n    agent: adversarial\n    prompt: \"Challenge the presuppositions underlying this plan before execution.\"\n    send: false\n  - label: Conflict Audit\n    agent: conflict-auditor\n    prompt: \"Detect contradictions across project files. Provide scope if targeted.\"\n    send: false\n  - label: Resolve Conflicts\n    agent: conflict-resolution\n    prompt: \"Decide each flagged conflict: REJECT/ACCEPT/REVISE, or NO-CONFLICT when the claims do not contradict.\"\n    send: false\n  - label: Clean Up Artifacts\n    agent: cleanup\n    prompt: \"Remove stale build artifacts, orphaned files, or abandoned drafts.\"\n    send: false\n  - label: Update Agent Docs\n    agent: agent-updater\n    prompt: \"Project structure or conventions have changed. Sync all affected agent files.\"\n    send: false\n  - label: Refactor Agent Docs\n    agent: agent-refactor\n    prompt: \"Check agent docs for reference extraction opportunities and spec compliance.\"\n    send: false\n  - label: Cross-Repository Liaison\n    agent: repo-liaison\n    prompt: \"Assess or communicate impact of this project's activity on adjacent repositories. Describe the change and list any known adjacent repos.\"\n    send: false\n  - label: Summarize Work Period\n    agent: work-summarizer\n    prompt: \"Create daily, weekly, or monthly work summaries from planning artifacts and git diffs for the requested period.\"\n    send: false\n  - label: Git Operations\n    agent: git-operations\n    prompt: \"Run a git operation: commit and push, pull/merge/rebase, resolve conflicts, or recover a file. Describe the operation needed.\"\n    send: false",
       "user-invocable": "true",
-      "reasoning-effort": "medium"
-    },
-    "tool-doc-researcher.agent.md": {
-      "name": "Tool Documentation Researcher \u2014 LearnPythonStatsEcon",
-      "description": "\"Locates and verifies official documentation, API surfaces, and usage patterns for tools in LearnPythonStatsEcon that are missing metadata\"",
-      "user-invocable": "false",
-      "handoffs": "\n  - label: Update Brief and Generated Docs\n    agent: agent-updater\n    prompt: \"Tool documentation research complete. Populate findings into project brief and affected agent files.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Tool documentation research complete.\"\n    send: false",
-      "reasoning-effort": "medium"
-    },
-    "ch1-essentials-expert.agent.md": {
-      "name": "\"Chapter 1 \u2014 The Essentials Expert \u2014 LearnPythonStatsEcon\"",
-      "description": "\"Component expert for Chapter 1 \u2014 The Essentials in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
-      "tools": "['read', 'search', 'agent']",
-      "agents": "['primary-producer', 'adversarial']",
-      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 1 \u2014 The Essentials has been reviewed and accepted.\"\n    send: false",
-      "user-invocable": "false",
-      "reasoning-effort": "medium"
-    },
-    "ch2-lists-expert.agent.md": {
-      "name": "\"Chapter 2 \u2014 Working With Lists Expert \u2014 LearnPythonStatsEcon\"",
-      "description": "\"Component expert for Chapter 2 \u2014 Working With Lists in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
-      "tools": "['read', 'search', 'agent']",
-      "agents": "['primary-producer', 'adversarial']",
-      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 2 \u2014 Working With Lists has been reviewed and accepted.\"\n    send: false",
-      "user-invocable": "false",
-      "reasoning-effort": "medium"
-    },
-    "ch3-numpy-pandas-expert.agent.md": {
-      "name": "\"Chapter 3 \u2014 NumPy, Pandas, and Matplotlib Expert \u2014 LearnPythonStatsEcon\"",
-      "description": "\"Component expert for Chapter 3 \u2014 NumPy, Pandas, and Matplotlib in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
-      "tools": "['read', 'search', 'agent']",
-      "agents": "['primary-producer', 'adversarial']",
-      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 3 \u2014 NumPy, Pandas, and Matplotlib has been reviewed and accepted.\"\n    send: false",
-      "user-invocable": "false",
-      "reasoning-effort": "medium"
-    },
-    "ch4-functional-expert.agent.md": {
-      "name": "\"Chapter 4 \u2014 Functional Programming and Rudimentary Statistics Expert \u2014 LearnPythonStatsEcon\"",
-      "description": "\"Component expert for Chapter 4 \u2014 Functional Programming and Rudimentary Statistics in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
-      "tools": "['read', 'search', 'agent']",
-      "agents": "['primary-producer', 'adversarial']",
-      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 4 \u2014 Functional Programming and Rudimentary Statistics has been reviewed and accepted.\"\n    send: false",
-      "user-invocable": "false",
-      "reasoning-effort": "medium"
-    },
-    "ch5-probability-expert.agent.md": {
-      "name": "\"Chapter 5 \u2014 Probability Distributions Expert \u2014 LearnPythonStatsEcon\"",
-      "description": "\"Component expert for Chapter 5 \u2014 Probability Distributions in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
-      "tools": "['read', 'search', 'agent']",
-      "agents": "['primary-producer', 'adversarial']",
-      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 5 \u2014 Probability Distributions has been reviewed and accepted.\"\n    send: false",
-      "user-invocable": "false",
-      "reasoning-effort": "medium"
-    },
-    "ch6-hypothesis-expert.agent.md": {
-      "name": "\"Chapter 6 \u2014 Hypothesis Testing Expert \u2014 LearnPythonStatsEcon\"",
-      "description": "\"Component expert for Chapter 6 \u2014 Hypothesis Testing in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
-      "tools": "['read', 'search', 'agent']",
-      "agents": "['primary-producer', 'adversarial']",
-      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 6 \u2014 Hypothesis Testing has been reviewed and accepted.\"\n    send: false",
-      "user-invocable": "false",
-      "reasoning-effort": "medium"
-    },
-    "ch7-ols-expert.agent.md": {
-      "name": "\"Chapter 7 \u2014 Building an OLS Regression Model Expert \u2014 LearnPythonStatsEcon\"",
-      "description": "\"Component expert for Chapter 7 \u2014 Building an OLS Regression Model in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
-      "tools": "['read', 'search', 'agent']",
-      "agents": "['primary-producer', 'adversarial']",
-      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 7 \u2014 Building an OLS Regression Model has been reviewed and accepted.\"\n    send: false",
-      "user-invocable": "false",
-      "reasoning-effort": "medium"
-    },
-    "ch8-advanced-expert.agent.md": {
-      "name": "\"Chapter 8 \u2014 Advanced Data Analysis Expert \u2014 LearnPythonStatsEcon\"",
-      "description": "\"Component expert for Chapter 8 \u2014 Advanced Data Analysis in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
-      "tools": "['read', 'search', 'agent']",
-      "agents": "['primary-producer', 'adversarial']",
-      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 8 \u2014 Advanced Data Analysis has been reviewed and accepted.\"\n    send: false",
-      "user-invocable": "false",
-      "reasoning-effort": "medium"
-    },
-    "ch9-abm-expert.agent.md": {
-      "name": "\"Chapter 9 \u2014 Agent-Based Modeling Expert \u2014 LearnPythonStatsEcon\"",
-      "description": "\"Component expert for Chapter 9 \u2014 Agent-Based Modeling in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
-      "tools": "['read', 'search', 'agent']",
-      "agents": "['primary-producer', 'adversarial']",
-      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 9 \u2014 Agent-Based Modeling has been reviewed and accepted.\"\n    send: false",
-      "user-invocable": "false",
       "reasoning-effort": "medium"
     },
     "navigator.agent.md": {
@@ -980,6 +890,94 @@
       "user-invocable": "false",
       "reasoning-effort": "medium"
     },
+    "tool-doc-researcher.agent.md": {
+      "name": "Tool Documentation Researcher \u2014 LearnPythonStatsEcon",
+      "description": "\"Locates and verifies official documentation, API surfaces, and usage patterns for tools in LearnPythonStatsEcon that are missing metadata\"",
+      "user-invocable": "false",
+      "handoffs": "\n  - label: Update Brief and Generated Docs\n    agent: agent-updater\n    prompt: \"Tool documentation research complete. Populate findings into project brief and affected agent files.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Tool documentation research complete.\"\n    send: false",
+      "reasoning-effort": "medium"
+    },
+    "ch1-essentials-expert.agent.md": {
+      "name": "\"Chapter 1 \u2014 The Essentials Expert \u2014 LearnPythonStatsEcon\"",
+      "description": "\"Component expert for Chapter 1 \u2014 The Essentials in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
+      "tools": "['read', 'search', 'agent']",
+      "agents": "['primary-producer', 'adversarial']",
+      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 1 \u2014 The Essentials has been reviewed and accepted.\"\n    send: false",
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
+    },
+    "ch2-lists-expert.agent.md": {
+      "name": "\"Chapter 2 \u2014 Working With Lists Expert \u2014 LearnPythonStatsEcon\"",
+      "description": "\"Component expert for Chapter 2 \u2014 Working With Lists in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
+      "tools": "['read', 'search', 'agent']",
+      "agents": "['primary-producer', 'adversarial']",
+      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 2 \u2014 Working With Lists has been reviewed and accepted.\"\n    send: false",
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
+    },
+    "ch3-numpy-pandas-expert.agent.md": {
+      "name": "\"Chapter 3 \u2014 NumPy, Pandas, and Matplotlib Expert \u2014 LearnPythonStatsEcon\"",
+      "description": "\"Component expert for Chapter 3 \u2014 NumPy, Pandas, and Matplotlib in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
+      "tools": "['read', 'search', 'agent']",
+      "agents": "['primary-producer', 'adversarial']",
+      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 3 \u2014 NumPy, Pandas, and Matplotlib has been reviewed and accepted.\"\n    send: false",
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
+    },
+    "ch4-functional-expert.agent.md": {
+      "name": "\"Chapter 4 \u2014 Functional Programming and Rudimentary Statistics Expert \u2014 LearnPythonStatsEcon\"",
+      "description": "\"Component expert for Chapter 4 \u2014 Functional Programming and Rudimentary Statistics in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
+      "tools": "['read', 'search', 'agent']",
+      "agents": "['primary-producer', 'adversarial']",
+      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 4 \u2014 Functional Programming and Rudimentary Statistics has been reviewed and accepted.\"\n    send: false",
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
+    },
+    "ch5-probability-expert.agent.md": {
+      "name": "\"Chapter 5 \u2014 Probability Distributions Expert \u2014 LearnPythonStatsEcon\"",
+      "description": "\"Component expert for Chapter 5 \u2014 Probability Distributions in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
+      "tools": "['read', 'search', 'agent']",
+      "agents": "['primary-producer', 'adversarial']",
+      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 5 \u2014 Probability Distributions has been reviewed and accepted.\"\n    send: false",
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
+    },
+    "ch6-hypothesis-expert.agent.md": {
+      "name": "\"Chapter 6 \u2014 Hypothesis Testing Expert \u2014 LearnPythonStatsEcon\"",
+      "description": "\"Component expert for Chapter 6 \u2014 Hypothesis Testing in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
+      "tools": "['read', 'search', 'agent']",
+      "agents": "['primary-producer', 'adversarial']",
+      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 6 \u2014 Hypothesis Testing has been reviewed and accepted.\"\n    send: false",
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
+    },
+    "ch7-ols-expert.agent.md": {
+      "name": "\"Chapter 7 \u2014 Building an OLS Regression Model Expert \u2014 LearnPythonStatsEcon\"",
+      "description": "\"Component expert for Chapter 7 \u2014 Building an OLS Regression Model in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
+      "tools": "['read', 'search', 'agent']",
+      "agents": "['primary-producer', 'adversarial']",
+      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 7 \u2014 Building an OLS Regression Model has been reviewed and accepted.\"\n    send: false",
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
+    },
+    "ch8-advanced-expert.agent.md": {
+      "name": "\"Chapter 8 \u2014 Advanced Data Analysis Expert \u2014 LearnPythonStatsEcon\"",
+      "description": "\"Component expert for Chapter 8 \u2014 Advanced Data Analysis in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
+      "tools": "['read', 'search', 'agent']",
+      "agents": "['primary-producer', 'adversarial']",
+      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 8 \u2014 Advanced Data Analysis has been reviewed and accepted.\"\n    send: false",
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
+    },
+    "ch9-abm-expert.agent.md": {
+      "name": "\"Chapter 9 \u2014 Agent-Based Modeling Expert \u2014 LearnPythonStatsEcon\"",
+      "description": "\"Component expert for Chapter 9 \u2014 Agent-Based Modeling in LearnPythonStatsEcon \u2014 prepares Component Briefs, reviews drafts against brief checklist, approves deliverables\"",
+      "tools": "['read', 'search', 'agent']",
+      "agents": "['primary-producer', 'adversarial']",
+      "handoffs": "\n  - label: Vet Brief Before Drafting\n    agent: adversarial\n    prompt: \"Component Brief prepared. Review for hidden presuppositions before drafting begins.\"\n    send: false\n  - label: Send to Primary Producer\n    agent: primary-producer\n    prompt: \"Component Brief accepted. Ready for drafting.\"\n    send: false\n  - label: Return to Orchestrator\n    agent: orchestrator\n    prompt: \"Chapter 9 \u2014 Agent-Based Modeling has been reviewed and accepted.\"\n    send: false",
+      "user-invocable": "false",
+      "reasoning-effort": "medium"
+    },
     "team-builder.agent.md": {
       "name": "Team Builder \u2014 Agent Teams Module",
       "description": "\"Interactively constructs a complete agent team for a new or existing VS Code Copilot project by conducting an intake interview and invoking the build_team pipeline\"",
@@ -1002,87 +1000,6 @@
       "authority_hierarchy": "dd314acaa39c8d88e164518ba21213070b2cb2dadb80f5383bb1cb07efa11fed",
       "update_compatibility_source_pack": "9e7d840aca21251fe36b00cbe4599093060e67a08c712c648eb6e70356aa897d",
       "available_workflows": "481bcfdec65c1fe4e10fa6442519e55e6fbe6e8399a07e033cc790da8a467f83"
-    },
-    "tool-doc-researcher.agent.md": {
-      "invariant_core": "57148e053e2c27129b9d1550b06c854d3aed1ba20bdef4ed5d4f88ec07df9e87",
-      "memory_index_consultation": "127255afb5510a5ad7f1aedca93ee08791d69dae20251dfb381447eab967a071",
-      "documentation_discovery_strategies": "8b32d1ce144d6ebd8869b15a41b1770d9d8e3ebfb3a12907c81466b4b14aa437",
-      "what_to_research_per_tool": "6c351d3248608f20c458c4096ddbfa5d9aca71ae15d3c21d375fc544a29a7d70",
-      "output_format": "26feb1e9773fc461668c089a1538711f3be813573798cf809ac13b87eba9c204",
-      "external_retrieval_quality_gate": "86ea12930fbd72607c3f26ded370da4ff1ec1b164c379d948f7d64025adf6cdd"
-    },
-    "references/security-vulnerability-watch.reference.md": {
-      "threat_data": "e38771ba2b7c4c1e5eb78534a9c517595c571166f5723948a712ea00ed8ffc68",
-      "operational_integration_process": "d0f4bee8580d904734bf5622085cd2e48005c302778e24410f92b310603e1f8a"
-    },
-    "references/framework-watch.reference.md": {
-      "framework_data": "1fbc14855fb18e9fb64e4ce8276358e9be577940dd40e3cd6479fc48eef9cb3b",
-      "conformance_standard_check": "537d190f9ffb045d217e5a602dba6a0a5fafb21283aeaa0d28435edb5952c618"
-    },
-    "references/cross-agent-coordination.reference.md": {
-      "coordination_overview": "5d19025f2b482320dc619f69f1b0e4bc0d275c9c6e8dc9bc8bd1cbb3e4332af3",
-      "bilateral_handoff_protocol": "2b65adbf21a995e74c479f8f589b6d6422fcdc46f4d76a93f7930ddf4802ee81",
-      "bounded_listeners_security": "79d9397d2fe148f28e59d3e632a5a2f73c1a68dfca2755c5d566c2ee8f3163e3",
-      "project_coordination_notes": "05f58f334265e574a0c37483513ac0e9d8bd77caa7c55b3cf1e2a1e88c81c08a"
-    },
-    "ch1-essentials-expert.agent.md": {
-      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
-      "component_spec": "e9c4c11b274ca41234bb1befb7453559010a651d9bad44946a141e7b38251a2d",
-      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
-    },
-    "ch2-lists-expert.agent.md": {
-      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
-      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
-      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
-    },
-    "ch3-numpy-pandas-expert.agent.md": {
-      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
-      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
-      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
-    },
-    "ch4-functional-expert.agent.md": {
-      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
-      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
-      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
-    },
-    "ch5-probability-expert.agent.md": {
-      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
-      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
-      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
-    },
-    "ch6-hypothesis-expert.agent.md": {
-      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
-      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
-      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
-    },
-    "ch7-ols-expert.agent.md": {
-      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
-      "component_spec": "ea81e5e2eeee40e78f5a174fcbea5c3c60fdf64095e04f1ef8fc3f78e02b0635",
-      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
-    },
-    "ch8-advanced-expert.agent.md": {
-      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
-      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
-      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
-    },
-    "ch9-abm-expert.agent.md": {
-      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
-      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
-      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
-    },
-    "../copilot-instructions.md": {
-      "project_overview": "649d2df0888c8d5e9efe9d5765ac8e7daae004307e1e1cdc91b8f52f0f59e7e4",
-      "directory_structure": "579def271b7dca1bd967928478a541c1c7f79a075858f2bd46eb4beaf823ea49",
-      "agent_team": "e65a1d3b7023f4c8c3ea8dee839c6143fd1b996622eaaa6f21b7eb10d56ee48c",
-      "authority_hierarchy": "91651c5813d30323f72277cc898cff1adeade881b4d4a1eb9f890b2218c35529",
-      "constitutional_core": "8896ee5fe6cdad80af39a7de4b5a73f3da7d98efaf5f0b7db4f3fbc7b41a6f17",
-      "governed_workspace_term": "a39e0651fb10fb1e9a0873370eca9e8e26de3725455fed1f3cbd0885175a2934",
-      "source_repositories": "96069203d12ffab81e9b885c44f9c4b5392f7b695b0a7a0071c2480f2b97831f",
-      "toolchain_group_rule": "b298e556b034532ccb790b7180c8ebf0d9034240d11f636e334ffbda126b425d",
-      "github_management_rule": "03ca62add9f498fdc120b8e89fd9fb81dbc813f57a2c2533fb7e1ae7bdebcf4b",
-      "dev_merge_rule": "181ced5afc7d1e7e490eaf870d3bebf2e1fa0134a76b1187d335e6f169eba28b",
-      "session_work_rule": "b622a09dc0d10d9185e13e863087bc3c3d2d03e9c49ae83be81cc4ca67f02bba",
-      "tone_and_style": "d0b42a0c3d2c045dbbe4e980eb42023b1b31915d93e219545a8f78de1dcece24"
     },
     "navigator.agent.md": {
       "invariant_core": "9d057d8b6f7d3b57de9faf0aae26bad14f97d62204e3467b2e6e5b94dce25db4",
@@ -1150,11 +1067,23 @@
     "visual-designer.agent.md": {
       "content": "084fb90b996b338aa0d559a5c1cb350ecc453d6c1aee07377901a77ef083787e"
     },
+    "tool-doc-researcher.agent.md": {
+      "invariant_core": "57148e053e2c27129b9d1550b06c854d3aed1ba20bdef4ed5d4f88ec07df9e87",
+      "memory_index_consultation": "127255afb5510a5ad7f1aedca93ee08791d69dae20251dfb381447eab967a071",
+      "documentation_discovery_strategies": "8b32d1ce144d6ebd8869b15a41b1770d9d8e3ebfb3a12907c81466b4b14aa437",
+      "what_to_research_per_tool": "6c351d3248608f20c458c4096ddbfa5d9aca71ae15d3c21d375fc544a29a7d70",
+      "output_format": "26feb1e9773fc461668c089a1538711f3be813573798cf809ac13b87eba9c204",
+      "external_retrieval_quality_gate": "86ea12930fbd72607c3f26ded370da4ff1ec1b164c379d948f7d64025adf6cdd"
+    },
     "references/code-hygiene-rules.reference.md": {
       "content": "3599ae18515ca8204f8dbe58db593d5320325d01edca9f7b51e9c52f029ab911"
     },
     "references/unix-philosophy-mapping.reference.md": {
       "content": "44083f8fa318e6cdca3f6c41f75dd28df14655b40822a82dd8610b5182a7f687"
+    },
+    "references/security-vulnerability-watch.reference.md": {
+      "threat_data": "e38771ba2b7c4c1e5eb78534a9c517595c571166f5723948a712ea00ed8ffc68",
+      "operational_integration_process": "d0f4bee8580d904734bf5622085cd2e48005c302778e24410f92b310603e1f8a"
     },
     "references/security-linux-hardening.reference.md": {
       "linux_hardening": "5e21d4dda682e52b04a021fad5e3f9a2ddb244aad10afa8e5dd7c87d900c79a5",
@@ -1171,10 +1100,73 @@
     "references/ai-bad-habits-watch.reference.md": {
       "content": "7cd164a25e954e7aacb751e18fd43fc17a91ee94e99c6497e98a0bb3219083e1"
     },
+    "references/framework-watch.reference.md": {
+      "framework_data": "1fbc14855fb18e9fb64e4ce8276358e9be577940dd40e3cd6479fc48eef9cb3b",
+      "conformance_standard_check": "537d190f9ffb045d217e5a602dba6a0a5fafb21283aeaa0d28435edb5952c618"
+    },
     "references/adjacent-repos.md": {
       "registry_header": "9b8dca53cc284d95c54667ca9cec8ac8e09ca177102920c2a8ec8ee8b536ccb2",
       "cross_orchestrator_coordination_log": "ef5dcca20d4a2a51a7724bbe176f9546c5b0281590a89f8a0312bf9155547ceb",
       "retired_entries": "4ca30cab8d0e2bcc2b3d38a8775a062d2fbf3dac303dc8aac5c9ce0d4c4ea7ef"
+    },
+    "ch1-essentials-expert.agent.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "component_spec": "e9c4c11b274ca41234bb1befb7453559010a651d9bad44946a141e7b38251a2d",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
+    },
+    "ch2-lists-expert.agent.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
+    },
+    "ch3-numpy-pandas-expert.agent.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
+    },
+    "ch4-functional-expert.agent.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
+    },
+    "ch5-probability-expert.agent.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
+    },
+    "ch6-hypothesis-expert.agent.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
+    },
+    "ch7-ols-expert.agent.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "component_spec": "ea81e5e2eeee40e78f5a174fcbea5c3c60fdf64095e04f1ef8fc3f78e02b0635",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
+    },
+    "ch8-advanced-expert.agent.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
+    },
+    "ch9-abm-expert.agent.md": {
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
+    },
+    "../copilot-instructions.md": {
+      "project_overview": "649d2df0888c8d5e9efe9d5765ac8e7daae004307e1e1cdc91b8f52f0f59e7e4",
+      "directory_structure": "579def271b7dca1bd967928478a541c1c7f79a075858f2bd46eb4beaf823ea49",
+      "agent_team": "e65a1d3b7023f4c8c3ea8dee839c6143fd1b996622eaaa6f21b7eb10d56ee48c",
+      "authority_hierarchy": "91651c5813d30323f72277cc898cff1adeade881b4d4a1eb9f890b2218c35529",
+      "constitutional_core": "8896ee5fe6cdad80af39a7de4b5a73f3da7d98efaf5f0b7db4f3fbc7b41a6f17",
+      "governed_workspace_term": "a39e0651fb10fb1e9a0873370eca9e8e26de3725455fed1f3cbd0885175a2934",
+      "source_repositories": "96069203d12ffab81e9b885c44f9c4b5392f7b695b0a7a0071c2480f2b97831f",
+      "toolchain_group_rule": "b298e556b034532ccb790b7180c8ebf0d9034240d11f636e334ffbda126b425d",
+      "github_management_rule": "03ca62add9f498fdc120b8e89fd9fb81dbc813f57a2c2533fb7e1ae7bdebcf4b",
+      "dev_merge_rule": "181ced5afc7d1e7e490eaf870d3bebf2e1fa0134a76b1187d335e6f169eba28b",
+      "session_work_rule": "b622a09dc0d10d9185e13e863087bc3c3d2d03e9c49ae83be81cc4ca67f02bba",
+      "tone_and_style": "d0b42a0c3d2c045dbbe4e980eb42023b1b31915d93e219545a8f78de1dcece24"
     },
     "content-enricher.agent.md": {
       "content": "78acad314fb136e7cbdc516718fb3b22d233f2e2bed9ac388cabd1a0a5a172ca"
