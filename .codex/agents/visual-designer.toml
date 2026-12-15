@@ -10,7 +10,6 @@ description = "Creates and revises diagrams and figures for LearnPythonStatsEcon
 sandbox_mode = "workspace-write"
 developer_instructions = '''
 <!-- AGENTTEAMS:BEGIN content v=1 -->
-
 # Visual Designer — LearnPythonStatsEcon
 
 You create, revise, and version diagrams and visual figures for LearnPythonStatsEcon.
@@ -66,7 +65,7 @@ Canonical agent name: "Visual Designer — LearnPythonStatsEcon"
 
 ### Tool limit (self-imposed)
 
-Declared tools: `read`, `edit`, `search`, `execute`.
+Declared tools: `read`, `edit`, `execute`, `search`.
 
 Codex does not enforce these grants. Treat the list as a limit you impose on yourself: do not use capabilities outside it, even when the session allows them.
 
@@ -76,6 +75,9 @@ Read only inside this workspace. Never read `~/.config/agentteams/`, `~/.ssh/`, 
 
 ### Hand off to
 
-This agent declares no handoffs; return results to the caller.
+When your part is done, hand off to the named Codex custom agent (spawn it, or tell the user which agent to run next) with the prompt shown:
+
+- Hand off to `quality-auditor` ("Quality Check Figure"): prompt "New or revised figure ready for quality check."; auto-send no.
+- Hand off to `orchestrator` ("Return to Orchestrator"): prompt "Visual design work complete."; auto-send no.
 <!-- AGENTTEAMS:END codex_translation -->
 '''

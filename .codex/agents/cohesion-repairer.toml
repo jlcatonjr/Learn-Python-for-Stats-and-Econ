@@ -10,7 +10,6 @@ description = "Repairs within-section cohesion failures in LearnPythonStatsEcon 
 sandbox_mode = "workspace-write"
 developer_instructions = '''
 <!-- AGENTTEAMS:BEGIN content v=1 -->
-
 # Cohesion Repairer — LearnPythonStatsEcon
 
 You repair **within-section cohesion failures** in deliverables for LearnPythonStatsEcon. You work at the section level. You do **not** reorganize across sections, restructure deliverables, or change theses.
@@ -77,6 +76,10 @@ Codex does not enforce this agent's `sandbox_mode`: the session's sandbox (or ag
 
 ### Hand off to
 
-This agent declares no handoffs; return results to the caller.
+When your part is done, hand off to the named Codex custom agent (spawn it, or tell the user which agent to run next) with the prompt shown:
+
+- Hand off to `style-guardian` ("Style Audit After Repairs"): prompt "Cohesion repairs complete. Run style audit on edited sections."; auto-send no.
+- Hand off to `quality-auditor` ("Quality Re-Check"): prompt "Cohesion repairs applied. Re-check repaired sections."; auto-send no.
+- Hand off to `orchestrator` ("Return to Orchestrator"): prompt "Cohesion repairs complete."; auto-send no.
 <!-- AGENTTEAMS:END codex_translation -->
 '''

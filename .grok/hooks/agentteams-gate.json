@@ -1,0 +1,2 @@
+{"_comment": "agentteams-managed: advisory constitutional gate for Grok Build (fails open; see docs/grok-privileges)",
+ "hooks": {"PreToolUse": [{"hooks": [{"type": "command", "command": "./agentteams-gate-shim.py", "timeout": 10}]}]}}

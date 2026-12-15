@@ -214,6 +214,11 @@ Read only inside this workspace. Never read `~/.config/agentteams/`, `~/.ssh/`, 
 
 ### Hand off to
 
-This agent declares no handoffs; return results to the caller.
+When your part is done, hand off to the named Codex custom agent (spawn it, or tell the user which agent to run next) with the prompt shown:
+
+- Hand off to `agent-refactor` ("Refactor Agent Docs"): prompt "Documentation has been updated. Check for reference extraction opportunities and spec compliance."; auto-send no.
+- Hand off to `adversarial` ("Run Adversarial Review"): prompt "Documentation has been updated. Challenge the repository change census, docs/API impact decision, and any newly synchronized assumptions before closeout."; auto-send no.
+- Hand off to `conflict-auditor` ("Run Conflict Audit"): prompt "Documentation has been updated. Run a conflict audit to verify consistency."; auto-send no.
+- Hand off to `orchestrator` ("Return to Orchestrator"): prompt "Agent documentation has been synchronized with project changes."; auto-send no.
 <!-- AGENTTEAMS:END codex_translation -->
 '''

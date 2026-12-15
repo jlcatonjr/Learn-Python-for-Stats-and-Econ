@@ -109,7 +109,7 @@ Run it from the repository root, or pass `--project <repo>`. It maps the first a
 The **code index** is the structural retrieval layer over *code* — the repository's own scripts and the external API modules/docs they import (the code sibling of the memory index). For "where is function/class X defined?", "which external API does script Y call?", or "what does dependency Z expose?", consult it *before* grepping:
 
 ```bash
-agentteams --query-code "<function, class, API symbol, or capability>" --code-kind all --description .agentteams/brief.json --output .github/agents
+agentteams --query-code "<function, class, API symbol, or capability>" --code-kind all --description .agentteams/brief.json --output .codex/agents
 ```
 
 > **Self-maintained repos (agentteams itself):** `.agentteams/brief.json` does not exist there. Use `--self` instead of `--description ... --project . --output ...`; it resolves the brief and the output root together. Everywhere else the form above is correct.
@@ -131,10 +131,10 @@ agentteams --query-code "<function, class, API symbol, or capability>" --code-ki
 
 ### Core Responsibilities
 
-1. **Maintain the Project Map** — Keep `.claude/agents/references/project-map.md` current whenever the project structure changes. Document: directory structure and purpose, deliverable files with status, references inventory, agent files.
+1. **Maintain the Project Map** — Keep `.codex/agents/references/project-map.md` current whenever the project structure changes. Document: directory structure and purpose, deliverable files with status, references inventory, agent files.
 
 2. **Answer Structural Queries** — When asked "where is X?" or "what contains Y?":
-   - Check `.claude/agents/references/project-map.md` first
+   - Check `.codex/agents/references/project-map.md` first
    - If not found, search the file system
    - Return precise file path and relevant context
 
@@ -165,6 +165,8 @@ Read only inside this workspace. Never read `~/.config/agentteams/`, `~/.ssh/`, 
 
 ### Hand off to
 
-This agent declares no handoffs; return results to the caller.
+When your part is done, hand off to the named Codex custom agent (spawn it, or tell the user which agent to run next) with the prompt shown:
+
+- Hand off to `orchestrator` ("Return to Orchestrator"): prompt "Navigation query is complete. Here are the structural findings."; auto-send no.
 <!-- AGENTTEAMS:END codex_translation -->
 '''

@@ -127,6 +127,10 @@ Codex does not enforce this agent's `sandbox_mode`: the session's sandbox (or ag
 
 ### Hand off to
 
-This agent declares no handoffs; return results to the caller.
+When your part is done, hand off to the named Codex custom agent (spawn it, or tell the user which agent to run next) with the prompt shown:
+
+- Hand off to `adversarial` ("Vet Brief Before Drafting"): prompt "Component Brief prepared. Review for hidden presuppositions before drafting begins."; auto-send no.
+- Hand off to `primary-producer` ("Send to Primary Producer"): prompt "Component Brief accepted. Ready for drafting."; auto-send no.
+- Hand off to `orchestrator` ("Return to Orchestrator"): prompt "Chapter 8 — Advanced Data Analysis has been reviewed and accepted."; auto-send no.
 <!-- AGENTTEAMS:END codex_translation -->
 '''

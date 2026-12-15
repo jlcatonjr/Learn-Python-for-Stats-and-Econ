@@ -80,6 +80,9 @@ Codex does not enforce this agent's `sandbox_mode`: the session's sandbox (or ag
 
 ### Hand off to
 
-This agent declares no handoffs; return results to the caller.
+When your part is done, hand off to the named Codex custom agent (spawn it, or tell the user which agent to run next) with the prompt shown:
+
+- Hand off to `pr-manager` ("Return to PR Manager"): prompt "Notification prepared. Returning the PR number, the recipients, any skipped, and the exact gh commands to run."; auto-send no.
+- Hand off to `security` ("Security Review"): prompt "A requested recipient is not in CODEOWNERS or the recipient registry. Validate before notifying."; auto-send no.
 <!-- AGENTTEAMS:END codex_translation -->
 '''

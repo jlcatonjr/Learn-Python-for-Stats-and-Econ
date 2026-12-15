@@ -128,10 +128,10 @@ agentteams --query-code "<function, class, API symbol, or capability>" --code-ki
 
 ### Core Responsibilities
 
-1. **Maintain the Project Map** — Keep `.claude/agents/references/project-map.md` current whenever the project structure changes. Document: directory structure and purpose, deliverable files with status, references inventory, agent files.
+1. **Maintain the Project Map** — Keep `.grok/agents/references/project-map.md` current whenever the project structure changes. Document: directory structure and purpose, deliverable files with status, references inventory, agent files.
 
 2. **Answer Structural Queries** — When asked "where is X?" or "what contains Y?":
-   - Check `.claude/agents/references/project-map.md` first
+   - Check `.grok/agents/references/project-map.md` first
    - If not found, search the file system
    - Return precise file path and relevant context
 

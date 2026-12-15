@@ -1,0 +1,65 @@
+{
+  "_comment": [
+    "Knowledge-refresh Stop hook for Codex: OPTIONAL and inert as emitted.",
+    "NEVER merge this into the project's .codex/hooks.json: the role gate owns that file, and the runner",
+    "checks its hash and refuses to start if it changes. Enable it in CODEX_HOME/hooks.json instead, edited",
+    "by you outside the launcher (a hook there runs outside the sandbox; never let an agent write it).",
+    "",
+    "What it does: on Stop it runs knowledge-refresh-session.py stop, which regenerates the team topology",
+    "graph and, when an agent's own notes cite a file that has been deleted or moved, asks the agent once to",
+    "revise them. Only finding codes, agent-file paths and line numbers are shown.",
+    "Inside the runner's sandbox the hook cannot record that it has asked (its state lives under",
+    "~/.local/state, outside the writable roots), so it does not ask there and only refreshes.",
+    "",
+    "UNVERIFIED: the Stop event shape follows OpenAI's documentation for Codex hooks and was not exercised",
+    "against a live codex here; whether Codex honours a block decision from Stop is also unverified.",
+    "The command names the launcher by a path relative to the project root; if Codex does not start hooks",
+    "in the project root, replace it with the absolute path of this project's launcher.",
+    "",
+    "The project is found from the script's own location (the nearest folder above it holding .git), not",
+    "from the directory the hook starts in; a payload cwd outside that project makes the hook refuse.",
+    "The topology graph is refreshed only for a project with .github/agents.",
+    "",
+    "Requirements: `python3` on PATH must have agentteams installed, or set AGENTTEAMS_PYTHON to the",
+    "absolute path of an interpreter that has. The package is run in isolated mode from outside the",
+    "project, so PYTHONPATH and the working tree are ignored, and an interpreter inside the project is",
+    "refused, as is an agentteams installed from inside the project (an editable install of this very",
+    "repository). If none qualifies, the hook runs nothing and says why on stderr.",
+    "",
+    "Each command carries the SHA-256 of the script as emitted and runs it only on a match, so an edit to",
+    "the script (by an agent, or by a later --update --merge) stops the hook until you review the script",
+    "and compare its digest with `agentteams --knowledge-hook-digest`.",
+    "To switch it off without unwiring: AGENTTEAMS_KNOWLEDGE_HOOK=off.",
+    "",
+    "Checking the script: the digest in the command was computed when this example was emitted. This file",
+    "and the script sit where agents can write, so do not trust either on sight. Before you switch the hook",
+    "on, and again whenever the command reports a mismatch, run `agentteams --knowledge-hook-digest` in your",
+    "own terminal and compare it with the digest in the command: it prints the SHA-256 of the script as",
+    "shipped in your installed agentteams. The command runs Python with -I -S, so no site or .pth file is",
+    "loaded before the check.",
+    "",
+    "CODEX_HOME/hooks.json applies to every Codex project, so write the launcher's ABSOLUTE path in the",
+    "command when you copy it. As shipped the path is relative to this project's root; in a project",
+    "without the launcher the command exits quietly.",
+    "",
+    "The command names `python3`, which is looked up on PATH before anything is checked. If a virtual",
+    "environment inside the project may be active when the hook runs, replace `python3` in the command with",
+    "the absolute path of an interpreter outside the project.",
+    "The launcher refuses, with one line on stderr, when it is started from a working directory outside the",
+    "project, when it or a directory above it inside the project is a symlink, or when more than one `.git`",
+    "lies above it (a project nested in another repository is not supported)."
+  ],
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -S -c \"import hashlib,os,sys;p,h=sys.argv[1:3];os.path.isfile(p) or sys.exit(0);b=open(p,'rb').read();sys.argv=[p]+sys.argv[3:4];hashlib.sha256(b).hexdigest()==h or sys.exit('knowledge-refresh-session.py does not match the digest recorded in CODEX_HOME/hooks.json: compare the script with the output of agentteams --knowledge-hook-digest, run from your own terminal, before trusting it again');exec(compile(b,p,'exec'),{'__name__':'__main__','__file__':p})\" .codex/agents/references/knowledge-hooks/knowledge-refresh-session.py a777434c1d3b8bd536d2c101f8a43b2dd9aa2faaff3a13068cb36705bdad96d1 stop",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

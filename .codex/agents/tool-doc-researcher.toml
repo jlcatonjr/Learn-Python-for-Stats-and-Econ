@@ -46,7 +46,7 @@ If this list reads "No tools with missing metadata", your work is complete — r
 Before opening external documentation tiers, check whether the team has already researched this tool — prior handoffs, work summaries, or tool reference files may already carry the `docs_url`, `api_surface`, or version-pinned `common_patterns` for the version listed in the project brief:
 
 ```bash
-agentteams --query-index "<tool name> <version>" --query-strategy lexical --query-k 5 --description .agentteams/brief.json --project . --output .github/agents --no-scan --yes
+agentteams --query-index "<tool name> <version>" --query-strategy lexical --query-k 5 --description .agentteams/brief.json --project . --output .codex/agents --no-scan --yes
 ```
 
 > **Self-maintained repos (agentteams itself):** `.agentteams/brief.json` does not exist there. Use `--self` instead of `--description ... --project . --output ...`; it resolves the brief and the output root together. Everywhere else the form above is correct.
@@ -213,6 +213,9 @@ Read only inside this workspace. Never read `~/.config/agentteams/`, `~/.ssh/`, 
 
 ### Hand off to
 
-This agent declares no handoffs; return results to the caller.
+When your part is done, hand off to the named Codex custom agent (spawn it, or tell the user which agent to run next) with the prompt shown:
+
+- Hand off to `agent-updater` ("Update Brief and Generated Docs"): prompt "Tool documentation research complete. Populate findings into project brief and affected agent files."; auto-send no.
+- Hand off to `orchestrator` ("Return to Orchestrator"): prompt "Tool documentation research complete."; auto-send no.
 <!-- AGENTTEAMS:END codex_translation -->
 '''

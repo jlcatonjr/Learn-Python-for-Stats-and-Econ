@@ -195,7 +195,7 @@ Canonical agent name: "Team Builder — Agent Teams Module"
 
 ### Tool limit (self-imposed)
 
-Declared tools: `read`, `edit`, `search`, `execute`.
+Declared tools: `read`, `edit`, `search`, `execute`, `todo`.
 
 Codex does not enforce these grants. Treat the list as a limit you impose on yourself: do not use capabilities outside it, even when the session allows them.
 

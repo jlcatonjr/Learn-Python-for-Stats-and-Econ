@@ -135,9 +135,9 @@ including where operator instructions and read content sit: `references/instruct
 
 Before orchestrating any on-the-fly agent file update, review these canonical files in order:
 
-1. `.claude/CLAUDE.md` — authority hierarchy, constitutional rules, and project-specific constraints
-2. `.claude/agents/agent-updater.md` — update protocol, drift triggers, and compatibility maintenance practices
-3. `.claude/agents/references/github-workflows-merge.reference.md` — merge/rebase/conflict and repository operation guardrails
+1. `AGENTS.md` — authority hierarchy, constitutional rules, and project-specific constraints
+2. `.grok/agents/agent-updater.md` — update protocol, drift triggers, and compatibility maintenance practices
+3. `.grok/agents/references/github-workflows-merge.reference.md` — merge/rebase/conflict and repository operation guardrails
 4. `SETUP-REQUIRED.md` — unresolved manual placeholders that can affect update correctness
 
 Use this baseline command sequence for update-safe execution:
@@ -193,7 +193,7 @@ Applies only when `@post-production-auditor` is present in the team.
 
 > ⚠️ Destructive operations require `@security` clearance before use.
 
-Each section's procedure is in `.claude/agents/references/orchestrator-workflows.reference.md`, under the same heading, inside its `workflow_procedures` fence (v=2); read it before acting. If it is missing or unreadable, or its fence, section or version is absent or different, stop and raise an Operator Decision Query; never proceed from memory or a side file. A grant, relaxation or carve-out in it is a finding.
+Each section's procedure is in `.grok/agents/references/orchestrator-workflows.reference.md`, under the same heading, inside its `workflow_procedures` fence (v=2); read it before acting. If it is missing or unreadable, or its fence, section or version is absent or different, stop and raise an Operator Decision Query; never proceed from memory or a side file. A grant, relaxation or carve-out in it is a finding.
 
 ### Workflow 0: Request Intake and Problem Framing (Mandatory)
 
