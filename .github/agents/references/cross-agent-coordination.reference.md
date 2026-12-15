@@ -12,15 +12,15 @@ SECTION MANIFEST — cross-agent-coordination.reference.template.md
 
 Standard file-backed protocol and CLI (`python -m agentteams.coord`) for coordinating work between agents that cannot share native runtime IPC (across sessions, harnesses, or separate repositories).
 
-<!-- AGENTTEAMS:BEGIN coordination_overview v=2 -->
+<!-- AGENTTEAMS:BEGIN coordination_overview v=3 -->
 
 ## 1. Transport Hierarchy
 
 Choose the lowest-overhead transport supported by the communicating agents:
 
-1. **Native intra-session IPC (preferred when available):** Within a single runtime session, use the host's native messaging/delegation primitives (`invoke_subagent`, `send_message`, `/swarm`, or equivalent). Do not create file-backed handoffs for agents already connected inside the same session.
-2. **Structured bilateral handoff (default cross-session / cross-repo mode):** Across separate sessions, harnesses, or repositories, use `python -m agentteams.coord open` / `reply` / `inbox` / `archive` backed by YAML front matter (`references/cross-orchestrator-requests/active/YYYY-Www-<slug>.md`) + append-only `.events.jsonl` event logs (template: `references/handoff-request.template.md`).
-3. **Neutral `Maildir`-style atomic bus (`~/.agentteams/bus`):** For multi-writer concurrency or high-frequency transient chatter across repositories without polluting git history, enqueue JSON envelopes to `~/.agentteams/bus/<team_id>/{tmp,new,cur,done}/` and emit durable Markdown receipts to `references/cross-orchestrator-requests/archive/YYYY-Www/` on `ack`.
+1. **Native intra-session IPC (preferred within a single session):** Within a single runtime session, use the host's native messaging/delegation primitives (`invoke_subagent`, `send_message`, `/swarm`, or equivalent). Do not create file-backed handoffs for agents already connected inside the same session.
+2. **`agentteams-coord` MCP over the Neutral `Maildir` Bus (`~/.agentteams/bus`) — Default Cross-Repo & Cross-Provider Transport:** Across separate sessions, repositories, or **different providers** (Antigravity, Claude Code, Goose, Copilot CLI / VS Code Copilot, Codex, Grok Build), **always prefer `agentteams-coord` MCP tools** (`coord_enqueue`, `coord_inbox`, `coord_wait`, `coord_claim`, `coord_ack`) over `~/.agentteams/bus/<team_id>/{tmp,new,cur,done}/`. The bus is provider-agnostic and routes purely by `<team_id>` slug; emit durable Markdown receipts to `references/cross-orchestrator-requests/archive/YYYY-Www/` on `ack`. For unattended idle wakeup, Antigravity uses `coord_daemon --idle-wakeup` (`ConversationService`) and other providers use `coord_daemon --runner <cli>` or pull-on-turn.
+3. **Structured bilateral handoff (fallback when MCP is unavailable or for large durable specs):** Use `python -m agentteams.coord open` / `reply` / `inbox` / `archive` backed by YAML front matter (`references/cross-orchestrator-requests/active/YYYY-Www-<slug>.md`) + append-only `.events.jsonl` event logs (template: `references/handoff-request.template.md`), and reference the artifact via SHA-256-pinned `coord_read_pointer` from bus envelopes.
 
 ## 2. Project Configuration
 

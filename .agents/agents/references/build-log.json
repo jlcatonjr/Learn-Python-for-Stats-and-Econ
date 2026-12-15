@@ -1,14 +1,14 @@
 {
   "schema_version": "1.5",
-  "agentteams_version": "1.4.0",
+  "agentteams_version": "1.5.6",
   "agentteams_source": {
-    "kind": "vcs-pin",
-    "commit": "71b8379020e276cf9600c9a7d3255b5ec1985fa4",
+    "kind": "checkout",
+    "commit": "3347acb3a53390fbab3ca2ba603f9918cab93fda",
     "branch": null,
     "dirty": false,
-    "on_remote": null
+    "on_remote": true
   },
-  "generated_at": "2026-12-07T22:01:33.287464+00:00",
+  "generated_at": "2026-12-15T03:03:04.159962+00:00",
   "project_name": "LearnPythonStatsEcon",
   "framework": "antigravity",
   "project_type": "software",
@@ -36,7 +36,10 @@
     "ch8-advanced",
     "ch9-abm"
   ],
-  "files_written": [],
+  "files_written": [
+    ".agents/rules/agentteams-antigravity-runtime.md",
+    ".agents/rules/agentteams-orchestrator-bridge.md"
+  ],
   "manual_required": 45,
   "template_hashes": {
     "universal/orchestrator.template.md": "e14cd517443470e1",
@@ -77,7 +80,7 @@
     "universal/ai-bad-habits-watch.reference.template.md": "3265a4ef0b7e5f7a",
     "universal/framework-watch.reference.template.md": "ca23bcc73afc2e2a",
     "universal/adjacent-repos.reference.template.md": "3c6022a8f46f28c1",
-    "universal/cross-agent-coordination.reference.template.md": "3ef5e2c58a4541bd",
+    "universal/cross-agent-coordination.reference.template.md": "f054c50af5823ea3",
     "universal/handoff-request.template.md": "abb7061efa305640",
     "universal/github-workflows-merge.reference.template.md": "ae42a053c497c1c6",
     "universal/branch-lifecycle.reference.template.md": "49d996d0d76b3fe7",
@@ -674,11 +677,18 @@
     "repo-liaison",
     "git-operations"
   ],
-  "manifest_fingerprint": "1ab90bc6b21690ad",
-  "fingerprint_algo_version": 1,
+  "manifest_fingerprint": "b31d405b2611cc36",
+  "fingerprint_algo_version": 2,
   "file_hashes": {
-    "references/security-vulnerability-watch.json": "a30f6134f0d5b751",
-    "references/security-vulnerability-watch.reference.md": "8a5708803d2658f2",
+    "../rules/agentteams-antigravity-runtime.md": "63779bef076da802",
+    "../rules/agentteams-orchestrator-bridge.md": "84bb3ef49fbb8734",
+    "references/security-vulnerability-watch.reference.md": "7b86892f1b48d4ea",
+    "references/security-vulnerability-watch.json": "4347a89573c6f9fd",
+    "references/framework-watch.reference.md": "0defc592473ea905",
+    "references/cross-agent-coordination.reference.md": "a0d87f3ec70b213a",
+    "../../AGENTS.md": "53f39fa8b3c304d5",
+    "../hooks.agentteams.example.json": "9967f2c328df7493",
+    "../mcp_config.agentteams.json": "ab64749db46af6c3",
     "references/runtime-handoffs.json": "b72db8c1425854f3",
     "orchestrator.md": "a86097e6204067b5",
     "navigator.md": "194b47d59f166da5",
@@ -731,12 +741,17 @@
     "ch7-ols-expert.md": "f9901621bfabf59b",
     "ch8-advanced-expert.md": "b6d10cb675e781fa",
     "ch9-abm-expert.md": "1281bdc57d56935e",
-    "../../AGENTS.md": "af351a32226ac1c2",
     "SETUP-REQUIRED.md": "ddf37a0040580169",
     "content-enricher.md": "fa8e82406ae07852",
     "references/pipeline-graph.md": "01594a6584c41556"
   },
   "front_matter_baseline": {
+    "../rules/agentteams-antigravity-runtime.md": {
+      "trigger": "always_on"
+    },
+    "../rules/agentteams-orchestrator-bridge.md": {
+      "trigger": "always_on"
+    },
     "orchestrator.md": {
       "name": "orchestrator",
       "description": "\"Orchestrator \u2014 LearnPythonStatsEcon (orchestrator)\"",
@@ -957,9 +972,42 @@
   },
   "front_matter_baseline_version": 2,
   "fence_baseline": {
+    "../rules/agentteams-antigravity-runtime.md": {
+      "content": "914b6e4fb8760f7e01b47adff35165f2829fc0325991c7fb543b2a93ff368f0d"
+    },
+    "../rules/agentteams-orchestrator-bridge.md": {
+      "content": "da67eb79288efbb01d53431af44acc723ae8e686c56e51e481d58e823d9cd4e5"
+    },
     "references/security-vulnerability-watch.reference.md": {
-      "threat_data": "dedc40c47ded4431a2337e2d3240b54d0f3c000a3f86733f4e7b7ced99991d56",
+      "threat_data": "d236fd6982c61562fef83a83ec76fe65035a39ae2791e32b8f9f1dc131ed989e",
       "operational_integration_process": "d0f4bee8580d904734bf5622085cd2e48005c302778e24410f92b310603e1f8a"
+    },
+    "references/framework-watch.reference.md": {
+      "framework_data": "68b507e2873dfde0580754690e9dd8874330b1fc20efc210cff6e2e5d2435f6e",
+      "operational_integration_process": "157d0f536d83f2a774e8b4520699ed625464572a33f1eb05f8e57498b91e1361",
+      "conformance_standard_check": "537d190f9ffb045d217e5a602dba6a0a5fafb21283aeaa0d28435edb5952c618"
+    },
+    "references/cross-agent-coordination.reference.md": {
+      "coordination_overview": "5d19025f2b482320dc619f69f1b0e4bc0d275c9c6e8dc9bc8bd1cbb3e4332af3",
+      "bilateral_handoff_protocol": "2b65adbf21a995e74c479f8f589b6d6422fcdc46f4d76a93f7930ddf4802ee81",
+      "bounded_listeners_security": "79d9397d2fe148f28e59d3e632a5a2f73c1a68dfca2755c5d566c2ee8f3163e3",
+      "project_coordination_notes": "05f58f334265e574a0c37483513ac0e9d8bd77caa7c55b3cf1e2a1e88c81c08a"
+    },
+    "../../AGENTS.md": {
+      "project_overview": "649d2df0888c8d5e9efe9d5765ac8e7daae004307e1e1cdc91b8f52f0f59e7e4",
+      "output_conventions": "2599117c177716eeb6d409d63bec5246f380df11756779907b9b18118aee3f0f",
+      "agent_team": "9715c512f5cc52ca9a3e38400ea00d220d60c5743b77a93dc2b094aa7e57b4cd",
+      "tone_and_style": "d0b42a0c3d2c045dbbe4e980eb42023b1b31915d93e219545a8f78de1dcece24",
+      "authority_hierarchy": "91651c5813d30323f72277cc898cff1adeade881b4d4a1eb9f890b2218c35529",
+      "constitutional_core": "8896ee5fe6cdad80af39a7de4b5a73f3da7d98efaf5f0b7db4f3fbc7b41a6f17",
+      "constitutional_rules_baseline": "9ee209ce83e090762a0160aebed98811cc959a4e06dfeea42719c249e63527fe",
+      "governed_workspace_term": "7601a3d772c08e695ea8972579fd60e2d7c2326923218252297c75c2d457e2a7",
+      "source_repositories": "96069203d12ffab81e9b885c44f9c4b5392f7b695b0a7a0071c2480f2b97831f",
+      "toolchain_group_rule": "b298e556b034532ccb790b7180c8ebf0d9034240d11f636e334ffbda126b425d",
+      "github_management_rule": "75b73d6e301c13aaaec4229cc858a956dff7d0f45db269fe143ed488e6b3e943",
+      "dev_merge_rule": "181ced5afc7d1e7e490eaf870d3bebf2e1fa0134a76b1187d335e6f169eba28b",
+      "session_work_rule": "b622a09dc0d10d9185e13e863087bc3c3d2d03e9c49ae83be81cc4ca67f02bba",
+      "antigravity_runtime": "8409f77adee7db508ac262bf60978cc4c902c9b908be08776cd803d132012d49"
     },
     "orchestrator.md": {
       "constitutional_core": "890cb796cf51428314facd54cde5c6cd4770cbfb49c88ee4afe26ab83b577870",
@@ -1174,22 +1222,6 @@
       "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
       "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
       "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf"
-    },
-    "../../AGENTS.md": {
-      "project_overview": "649d2df0888c8d5e9efe9d5765ac8e7daae004307e1e1cdc91b8f52f0f59e7e4",
-      "output_conventions": "2599117c177716eeb6d409d63bec5246f380df11756779907b9b18118aee3f0f",
-      "agent_team": "9715c512f5cc52ca9a3e38400ea00d220d60c5743b77a93dc2b094aa7e57b4cd",
-      "tone_and_style": "d0b42a0c3d2c045dbbe4e980eb42023b1b31915d93e219545a8f78de1dcece24",
-      "authority_hierarchy": "91651c5813d30323f72277cc898cff1adeade881b4d4a1eb9f890b2218c35529",
-      "constitutional_core": "8896ee5fe6cdad80af39a7de4b5a73f3da7d98efaf5f0b7db4f3fbc7b41a6f17",
-      "constitutional_rules_baseline": "9ee209ce83e090762a0160aebed98811cc959a4e06dfeea42719c249e63527fe",
-      "governed_workspace_term": "7601a3d772c08e695ea8972579fd60e2d7c2326923218252297c75c2d457e2a7",
-      "source_repositories": "96069203d12ffab81e9b885c44f9c4b5392f7b695b0a7a0071c2480f2b97831f",
-      "toolchain_group_rule": "b298e556b034532ccb790b7180c8ebf0d9034240d11f636e334ffbda126b425d",
-      "github_management_rule": "75b73d6e301c13aaaec4229cc858a956dff7d0f45db269fe143ed488e6b3e943",
-      "dev_merge_rule": "181ced5afc7d1e7e490eaf870d3bebf2e1fa0134a76b1187d335e6f169eba28b",
-      "session_work_rule": "b622a09dc0d10d9185e13e863087bc3c3d2d03e9c49ae83be81cc4ca67f02bba",
-      "antigravity_runtime": "94c5eecc83d92a7f60c9491eba11cccd75093aaef7b9d9f7d8c65062e31c9f39"
     },
     "SETUP-REQUIRED.md": {
       "content": "ddf37a00405801698616d46b5e84cd9d81436a640a67640af0046f420ca3873e"

@@ -188,18 +188,3 @@ extensions:
     name: developer
     bundled: true
     timeout: 300
-    available_tools: [write, edit, shell, tree]
-  - type: platform
-    name: analyze
-    available_tools: [__none__]
-  - type: stdio
-    name: "agentteams_readfs"
-    cmd: "python3"
-    args:
-      - "-I"
-      - "-S"
-      - "scripts/goose-readfs-mcp.py"
-      - "--root"
-      - "."
-    timeout: 300
-    available_tools: [read_file, list_dir, find, grep, stat]

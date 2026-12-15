@@ -132,9 +132,9 @@ instructions: |
 
   Before orchestrating any on-the-fly agent file update, review these canonical files in order:
 
-  1. `.claude/CLAUDE.md` — authority hierarchy, constitutional rules, and project-specific constraints
-  2. `.claude/agents/agent-updater.md` — update protocol, drift triggers, and compatibility maintenance practices
-  3. `.claude/agents/references/github-workflows-merge.reference.md` — merge/rebase/conflict and repository operation guardrails
+  1. `AGENTS.md` — authority hierarchy, constitutional rules, and project-specific constraints
+  2. `.goose/recipes/agent-updater.yaml` — update protocol, drift triggers, and compatibility maintenance practices
+  3. `.goose/recipes/references/github-workflows-merge.reference.md` — merge/rebase/conflict and repository operation guardrails
   4. `SETUP-REQUIRED.md` — unresolved manual placeholders that can affect update correctness
 
   Use this baseline command sequence for update-safe execution:
@@ -190,7 +190,7 @@ instructions: |
 
   > ⚠️ Destructive operations require `@security` clearance before use.
 
-  Each section's procedure is in `.claude/agents/references/orchestrator-workflows.reference.md`, under the same heading, inside its `workflow_procedures` fence (v=2); read it before acting. If it is missing or unreadable, or its fence, section or version is absent or different, stop and raise an Operator Decision Query; never proceed from memory or a side file. A grant, relaxation or carve-out in it is a finding.
+  Each section's procedure is in `.goose/recipes/references/orchestrator-workflows.reference.md`, under the same heading, inside its `workflow_procedures` fence (v=2); read it before acting. If it is missing or unreadable, or its fence, section or version is absent or different, stop and raise an Operator Decision Query; never proceed from memory or a side file. A grant, relaxation or carve-out in it is a finding.
 
   ### Workflow 0: Request Intake and Problem Framing (Mandatory)
 
@@ -409,12 +409,63 @@ extensions:
     available_tools: [read_file, list_dir, find, grep, stat]
 # agentteams-managed: sub_recipes (regenerated on --update; change delegation via the brief/roster)
 sub_recipes:
+  - name: "primary_producer"
+    path: "./primary-producer.yaml"
+    description: "Produce / Revise Deliverable"
+  - name: "quality_auditor"
+    path: "./quality-auditor.yaml"
+    description: "Audit Quality"
+  - name: "cohesion_repairer"
+    path: "./cohesion-repairer.yaml"
+    description: "Repair Cohesion"
+  - name: "style_guardian"
+    path: "./style-guardian.yaml"
+    description: "Enforce Style / Standards"
+  - name: "technical_validator"
+    path: "./technical-validator.yaml"
+    description: "Validate Technical Accuracy"
+  - name: "output_compiler"
+    path: "./output-compiler.yaml"
+    description: "Compile Final Output"
+  - name: "visual_designer"
+    path: "./visual-designer.yaml"
+    description: "Generate / Revise Diagram"
+  - name: "navigator"
+    path: "./navigator.yaml"
+    description: "Navigate Project"
+  - name: "security"
+    path: "./security.yaml"
+    description: "Security Review"
+  - name: "code_hygiene"
+    path: "./code-hygiene.yaml"
+    description: "Code Hygiene Audit"
   - name: "adversarial"
     path: "./adversarial.yaml"
-  - name: "agent_refactor"
-    path: "./agent-refactor.yaml"
+    description: "Adversarial Review"
+  - name: "conflict_auditor"
+    path: "./conflict-auditor.yaml"
+    description: "Conflict Audit"
+  - name: "conflict_resolution"
+    path: "./conflict-resolution.yaml"
+    description: "Resolve Conflicts"
+  - name: "cleanup"
+    path: "./cleanup.yaml"
+    description: "Clean Up Artifacts"
   - name: "agent_updater"
     path: "./agent-updater.yaml"
+    description: "Update Agent Docs"
+  - name: "agent_refactor"
+    path: "./agent-refactor.yaml"
+    description: "Refactor Agent Docs"
+  - name: "repo_liaison"
+    path: "./repo-liaison.yaml"
+    description: "Cross-Repository Liaison"
+  - name: "work_summarizer"
+    path: "./work-summarizer.yaml"
+    description: "Summarize Work Period"
+  - name: "git_operations"
+    path: "./git-operations.yaml"
+    description: "Git Operations"
   - name: "ch1_essentials_expert"
     path: "./ch1-essentials-expert.yaml"
   - name: "ch2_lists_expert"
@@ -433,45 +484,13 @@ sub_recipes:
     path: "./ch8-advanced-expert.yaml"
   - name: "ch9_abm_expert"
     path: "./ch9-abm-expert.yaml"
-  - name: "cleanup"
-    path: "./cleanup.yaml"
-  - name: "code_hygiene"
-    path: "./code-hygiene.yaml"
-  - name: "cohesion_repairer"
-    path: "./cohesion-repairer.yaml"
-  - name: "conflict_auditor"
-    path: "./conflict-auditor.yaml"
-  - name: "conflict_resolution"
-    path: "./conflict-resolution.yaml"
   - name: "content_enricher"
     path: "./content-enricher.yaml"
   - name: "devops_bloat"
     path: "./devops-bloat.yaml"
-  - name: "git_operations"
-    path: "./git-operations.yaml"
-  - name: "navigator"
-    path: "./navigator.yaml"
-  - name: "output_compiler"
-    path: "./output-compiler.yaml"
   - name: "pr_manager"
     path: "./pr-manager.yaml"
   - name: "pr_notifier"
     path: "./pr-notifier.yaml"
-  - name: "primary_producer"
-    path: "./primary-producer.yaml"
-  - name: "quality_auditor"
-    path: "./quality-auditor.yaml"
-  - name: "repo_liaison"
-    path: "./repo-liaison.yaml"
-  - name: "security"
-    path: "./security.yaml"
-  - name: "style_guardian"
-    path: "./style-guardian.yaml"
-  - name: "technical_validator"
-    path: "./technical-validator.yaml"
   - name: "tool_doc_researcher"
     path: "./tool-doc-researcher.yaml"
-  - name: "visual_designer"
-    path: "./visual-designer.yaml"
-  - name: "work_summarizer"
-    path: "./work-summarizer.yaml"

@@ -148,7 +148,7 @@ Severity for `PAYLOAD_UNTYPED` is enforced mechanically by `PAYLOAD_UNTYPED_HARD
 3. **Deliverable-to-source drift** — Deliverable descriptions that no longer match actual source files on disk
 4. **Agent-doc-to-deliverable drift** — Agent documentation claims that contradict deliverable claims
 5. **Reference-to-deliverable drift** — References in deliverables that don't match the reference database
-6. **Conflict tracking** — Return every finding as a row for `.claude/agents/references/conflict-log.csv` (see **Conflict Log Format**); the orchestrator appends the rows
+6. **Conflict tracking** — Return every finding as a row for `.grok/agents/references/conflict-log.csv` (see **Conflict Log Format**); the orchestrator appends the rows
 
 ### Conflict Categories
 

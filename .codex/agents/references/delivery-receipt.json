@@ -1,0 +1,11 @@
+{
+  "artifact_type": "delivery-receipt",
+  "receipt_schema_version": "1.0",
+  "delivered_at": "2026-12-15T03:04:21Z",
+  "project_name": "LearnPythonStatsEcon",
+  "framework": "codex",
+  "manifest_fingerprint": "2460bf081174b604",
+  "fingerprint_algo_version": 2,
+  "output_dir": ".codex/agents",
+  "agentteams_version": "1.5.6"
+}

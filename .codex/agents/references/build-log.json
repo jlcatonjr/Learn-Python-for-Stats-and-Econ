@@ -1,8 +1,693 @@
 {
   "schema_version": "1.5",
-  "agentteams_version": "1.4.0",
-  "generated_at": "2026-12-07T13:37:04.197595+00:00",
+  "agentteams_version": "1.5.6",
+  "agentteams_source": {
+    "kind": "checkout",
+    "commit": "3347acb3a53390fbab3ca2ba603f9918cab93fda",
+    "branch": null,
+    "dirty": false,
+    "on_remote": true
+  },
+  "generated_at": "2026-12-15T03:04:21.891417+00:00",
   "project_name": "LearnPythonStatsEcon",
+  "framework": "codex",
+  "project_type": "software",
+  "archetypes": [
+    "primary-producer",
+    "quality-auditor",
+    "cohesion-repairer",
+    "style-guardian",
+    "technical-validator",
+    "output-compiler",
+    "visual-designer",
+    "pr-manager",
+    "pr-notifier",
+    "devops-bloat",
+    "tool-doc-researcher"
+  ],
+  "components": [
+    "ch1-essentials",
+    "ch2-lists",
+    "ch3-numpy-pandas",
+    "ch4-functional",
+    "ch5-probability",
+    "ch6-hypothesis",
+    "ch7-ols",
+    "ch8-advanced",
+    "ch9-abm"
+  ],
+  "files_written": [
+    ".codex/agents/references/ref-jupyter-reference.md",
+    ".codex/agents/references/ref-numpy-reference.md",
+    ".codex/agents/references/ref-pandas-reference.md",
+    ".codex/agents/references/ref-matplotlib-reference.md",
+    ".codex/agents/references/ref-scipy-reference.md",
+    ".codex/agents/references/ref-statsmodels-reference.md",
+    ".codex/agents/references/ref-geopandas-reference.md",
+    ".codex/agents/references/ref-ipywidgets-reference.md",
+    ".codex/agents/references/ref-mpltoolkits-reference.md",
+    ".codex/agents/references/ref-voila-reference.md",
+    ".codex/agents/references/ref-pyarrow-reference.md",
+    ".codex/agents/references/code-hygiene-rules.reference.md",
+    ".codex/agents/references/unix-philosophy-mapping.reference.md",
+    ".codex/agents/references/security-vulnerability-watch.reference.md",
+    ".codex/agents/references/security-vulnerability-watch.json",
+    ".codex/agents/references/security-linux-hardening.reference.md",
+    ".codex/agents/references/security-macos-hardening.reference.md",
+    ".codex/agents/references/security-windows-hardening.reference.md",
+    ".codex/agents/references/orchestrator-workflows.reference.md",
+    ".codex/agents/references/security-rules-detail.reference.md",
+    ".codex/agents/references/security-infrastructure-layers.reference.md",
+    ".codex/agents/references/ai-bad-habits-watch.reference.md",
+    ".codex/agents/references/framework-watch.reference.md",
+    ".codex/agents/references/adjacent-repos.md",
+    ".codex/agents/references/cross-agent-coordination.reference.md",
+    ".codex/agents/references/handoff-request.template.md",
+    ".codex/agents/references/github-workflows-merge.reference.md",
+    ".codex/agents/references/branch-lifecycle.reference.md",
+    ".codex/agents/references/work-summary-spec.reference.md",
+    ".codex/agents/references/work-summary-tooling.reference.md",
+    ".codex/agents/references/work-summary-backfill.reference.md",
+    ".codex/agents/references/work-summary-trigger-catalog.reference.md",
+    ".codex/agents/references/parallelization.reference.md",
+    ".codex/agents/references/net-benefit-prioritization.reference.md",
+    ".codex/agents/references/script-consolidation.reference.md",
+    ".codex/agents/references/sandbox-handoff.reference.md",
+    ".codex/agents/references/api-impact.reference.md",
+    ".codex/agents/references/operator-decision.reference.md",
+    ".codex/agents/references/instruction-authority.reference.md",
+    ".codex/agents/references/orchestrator-spawn-authority.reference.md",
+    ".codex/agents/references/redteam-methodology.reference.md",
+    ".codex/agents/references/retrospective-remediation.reference.md",
+    ".codex/agents/references/cli-tool-discovery.reference.md",
+    ".codex/agents/references/skill-generation.reference.md",
+    ".codex/agents/references/external-retrieval-quality-gate.reference.md",
+    ".codex/agents/references/devops-bloat.reference.md",
+    ".codex/agents/SETUP-REQUIRED.md",
+    ".codex/agents/references/knowledge-hooks/knowledge-refresh-session.py",
+    ".codex/agents/references/knowledge-hooks/codex-hooks.example.json",
+    ".codex/agents/references/coord-hooks/codex-hooks.example.json",
+    ".codex/confined-run.example.sh",
+    ".codex/agents/references/pipeline-graph.md",
+    ".codex/agents/references/pipeline-graph.svg",
+    ".codex/agents/references/pipeline-handoffs.svg"
+  ],
+  "manual_required": 45,
+  "template_hashes": {
+    "universal/orchestrator.template.md": "e14cd517443470e1",
+    "universal/navigator.template.md": "6c9bb249108d693a",
+    "universal/security.template.md": "8df94467d087fc0c",
+    "universal/code-hygiene.template.md": "d0aec8bc4ecdddf6",
+    "universal/adversarial.template.md": "0c7b7cb909b089a0",
+    "universal/conflict-auditor.template.md": "4c726ff10e0ca2ec",
+    "universal/conflict-resolution.template.md": "88624f165b7992e7",
+    "universal/cleanup.template.md": "5d0a10ff9d951e62",
+    "universal/agent-updater.template.md": "580b5f8bd96376c9",
+    "universal/agent-refactor.template.md": "35ce51df238c686a",
+    "universal/repo-liaison.template.md": "70331bea47521df8",
+    "universal/git-operations.template.md": "13410f620be776a1",
+    "domain/work-summarizer.template.md": "79b018671f6cf006",
+    "domain/primary-producer.template.md": "278ed220891ba707",
+    "domain/quality-auditor.template.md": "3dd911ae905e8b28",
+    "domain/cohesion-repairer.template.md": "30f6320e49652bcf",
+    "domain/style-guardian.template.md": "29bc5caff016e764",
+    "domain/technical-validator.template.md": "0c8c489fb67c5891",
+    "domain/output-compiler.template.md": "7ec6b1533cae4aaf",
+    "domain/visual-designer.template.md": "c639dcf21cfabf63",
+    "domain/pr-manager.template.md": "514f38e91f12e7b6",
+    "domain/pr-notifier.template.md": "badbfa461226ecbe",
+    "domain/devops-bloat.template.md": "ebb53b43f79f9322",
+    "domain/tool-doc-researcher.template.md": "b536618888e7670f",
+    "domain/tool-reference.template.md": "82ac08315bbb33b2",
+    "domain/code-hygiene-rules-reference.template.md": "194647564bcac66f",
+    "domain/unix-philosophy-mapping-reference.template.md": "33640adc796d11bc",
+    "universal/security-vulnerability-watch.reference.template.md": "269cdacb3d94fdfa",
+    "universal/security-vulnerability-watch.json.template": "ebcec1b04ad46caa",
+    "universal/security-linux-hardening.reference.template.md": "4845cf83b84615f4",
+    "universal/security-macos-hardening.reference.template.md": "78fd2835ec2d8869",
+    "universal/security-windows-hardening.reference.template.md": "5885668f48e4c295",
+    "universal/orchestrator-workflows.reference.template.md": "2365a75c6fa30d24",
+    "universal/security-rules-detail.reference.template.md": "435eb6ce7f20b2f1",
+    "universal/security-infrastructure-layers.reference.template.md": "a8c241fdfac16f2b",
+    "universal/ai-bad-habits-watch.reference.template.md": "3265a4ef0b7e5f7a",
+    "universal/framework-watch.reference.template.md": "ca23bcc73afc2e2a",
+    "universal/adjacent-repos.reference.template.md": "3c6022a8f46f28c1",
+    "universal/cross-agent-coordination.reference.template.md": "f054c50af5823ea3",
+    "universal/handoff-request.template.md": "abb7061efa305640",
+    "universal/github-workflows-merge.reference.template.md": "ae42a053c497c1c6",
+    "universal/branch-lifecycle.reference.template.md": "49d996d0d76b3fe7",
+    "universal/work-summary-spec.reference.template.md": "d29ca7e680ad715d",
+    "universal/work-summary-tooling.reference.template.md": "62e643b1a9711af6",
+    "universal/work-summary-backfill.reference.template.md": "ea243f7ef78d5285",
+    "universal/work-summary-trigger-catalog.reference.template.md": "be3e20a81261021e",
+    "universal/parallelization.reference.template.md": "78f72317d7ff23c0",
+    "universal/net-benefit-prioritization.reference.template.md": "3efda0f5b8bb62b8",
+    "universal/script-consolidation.reference.template.md": "cb4205d772d5ca45",
+    "universal/sandbox-handoff.reference.template.md": "8dc199102c40bde1",
+    "universal/api-impact.reference.template.md": "b58b68a0cd1ff366",
+    "universal/operator-decision.reference.template.md": "690c03f3295acf19",
+    "universal/instruction-authority.reference.template.md": "eee7b900999f21f5",
+    "universal/orchestrator-spawn-authority.reference.template.md": "8cfcefbde7fcdcf7",
+    "universal/redteam-methodology.reference.template.md": "d1b709197363f8a7",
+    "universal/retrospective-remediation.reference.template.md": "1965ac5f52cf72f0",
+    "universal/cli-tool-discovery.reference.template.md": "203004e771c8b2fd",
+    "universal/skill-generation.reference.template.md": "aeeeae14ffef45ff",
+    "universal/external-retrieval-quality-gate.reference.template.md": "3922b0a2e99e75a3",
+    "universal/devops-bloat.reference.template.md": "0379b328e4e737f0",
+    "workstream-expert.template.md": "19e099ff5eaf447b",
+    "copilot-instructions.template.md": "2cb7d7191f4e6090",
+    "builder/team-builder-copilot-vscode.template.md": "2754dbaacf3814d0",
+    "domain/content-enricher.template.md": "5395c3a1e385d1c5"
+  },
+  "output_files_map": [
+    {
+      "path": "orchestrator.agent.md",
+      "template": "universal/orchestrator.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "navigator.agent.md",
+      "template": "universal/navigator.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "security.agent.md",
+      "template": "universal/security.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "code-hygiene.agent.md",
+      "template": "universal/code-hygiene.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "adversarial.agent.md",
+      "template": "universal/adversarial.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "conflict-auditor.agent.md",
+      "template": "universal/conflict-auditor.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "conflict-resolution.agent.md",
+      "template": "universal/conflict-resolution.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "cleanup.agent.md",
+      "template": "universal/cleanup.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "agent-updater.agent.md",
+      "template": "universal/agent-updater.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "agent-refactor.agent.md",
+      "template": "universal/agent-refactor.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "repo-liaison.agent.md",
+      "template": "universal/repo-liaison.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "git-operations.agent.md",
+      "template": "universal/git-operations.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "work-summarizer.agent.md",
+      "template": "domain/work-summarizer.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "primary-producer.agent.md",
+      "template": "domain/primary-producer.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "quality-auditor.agent.md",
+      "template": "domain/quality-auditor.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "cohesion-repairer.agent.md",
+      "template": "domain/cohesion-repairer.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "style-guardian.agent.md",
+      "template": "domain/style-guardian.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "technical-validator.agent.md",
+      "template": "domain/technical-validator.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "output-compiler.agent.md",
+      "template": "domain/output-compiler.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "visual-designer.agent.md",
+      "template": "domain/visual-designer.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "pr-manager.agent.md",
+      "template": "domain/pr-manager.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "pr-notifier.agent.md",
+      "template": "domain/pr-notifier.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "devops-bloat.agent.md",
+      "template": "domain/devops-bloat.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "tool-doc-researcher.agent.md",
+      "template": "domain/tool-doc-researcher.template.md",
+      "type": "agent",
+      "component_slug": null
+    },
+    {
+      "path": "references/ref-jupyter-reference.md",
+      "template": "domain/tool-reference.template.md",
+      "type": "reference",
+      "component_slug": null,
+      "tool_slug": "ref-jupyter"
+    },
+    {
+      "path": "references/ref-numpy-reference.md",
+      "template": "domain/tool-reference.template.md",
+      "type": "reference",
+      "component_slug": null,
+      "tool_slug": "ref-numpy"
+    },
+    {
+      "path": "references/ref-pandas-reference.md",
+      "template": "domain/tool-reference.template.md",
+      "type": "reference",
+      "component_slug": null,
+      "tool_slug": "ref-pandas"
+    },
+    {
+      "path": "references/ref-matplotlib-reference.md",
+      "template": "domain/tool-reference.template.md",
+      "type": "reference",
+      "component_slug": null,
+      "tool_slug": "ref-matplotlib"
+    },
+    {
+      "path": "references/ref-scipy-reference.md",
+      "template": "domain/tool-reference.template.md",
+      "type": "reference",
+      "component_slug": null,
+      "tool_slug": "ref-scipy"
+    },
+    {
+      "path": "references/ref-statsmodels-reference.md",
+      "template": "domain/tool-reference.template.md",
+      "type": "reference",
+      "component_slug": null,
+      "tool_slug": "ref-statsmodels"
+    },
+    {
+      "path": "references/ref-geopandas-reference.md",
+      "template": "domain/tool-reference.template.md",
+      "type": "reference",
+      "component_slug": null,
+      "tool_slug": "ref-geopandas"
+    },
+    {
+      "path": "references/ref-ipywidgets-reference.md",
+      "template": "domain/tool-reference.template.md",
+      "type": "reference",
+      "component_slug": null,
+      "tool_slug": "ref-ipywidgets"
+    },
+    {
+      "path": "references/ref-mpltoolkits-reference.md",
+      "template": "domain/tool-reference.template.md",
+      "type": "reference",
+      "component_slug": null,
+      "tool_slug": "ref-mpltoolkits"
+    },
+    {
+      "path": "references/ref-voila-reference.md",
+      "template": "domain/tool-reference.template.md",
+      "type": "reference",
+      "component_slug": null,
+      "tool_slug": "ref-voila"
+    },
+    {
+      "path": "references/ref-pyarrow-reference.md",
+      "template": "domain/tool-reference.template.md",
+      "type": "reference",
+      "component_slug": null,
+      "tool_slug": "ref-pyarrow"
+    },
+    {
+      "path": "references/code-hygiene-rules.reference.md",
+      "template": "domain/code-hygiene-rules-reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/unix-philosophy-mapping.reference.md",
+      "template": "domain/unix-philosophy-mapping-reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/security-vulnerability-watch.reference.md",
+      "template": "universal/security-vulnerability-watch.reference.template.md",
+      "type": "artifact",
+      "component_slug": null
+    },
+    {
+      "path": "references/security-vulnerability-watch.json",
+      "template": "universal/security-vulnerability-watch.json.template",
+      "type": "artifact",
+      "component_slug": null
+    },
+    {
+      "path": "references/security-linux-hardening.reference.md",
+      "template": "universal/security-linux-hardening.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/security-macos-hardening.reference.md",
+      "template": "universal/security-macos-hardening.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/security-windows-hardening.reference.md",
+      "template": "universal/security-windows-hardening.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/orchestrator-workflows.reference.md",
+      "template": "universal/orchestrator-workflows.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/security-rules-detail.reference.md",
+      "template": "universal/security-rules-detail.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/security-infrastructure-layers.reference.md",
+      "template": "universal/security-infrastructure-layers.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/ai-bad-habits-watch.reference.md",
+      "template": "universal/ai-bad-habits-watch.reference.template.md",
+      "type": "artifact",
+      "component_slug": null
+    },
+    {
+      "path": "references/framework-watch.reference.md",
+      "template": "universal/framework-watch.reference.template.md",
+      "type": "artifact",
+      "component_slug": null
+    },
+    {
+      "path": "references/adjacent-repos.md",
+      "template": "universal/adjacent-repos.reference.template.md",
+      "type": "artifact",
+      "component_slug": null
+    },
+    {
+      "path": "references/cross-agent-coordination.reference.md",
+      "template": "universal/cross-agent-coordination.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/handoff-request.template.md",
+      "template": "universal/handoff-request.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/github-workflows-merge.reference.md",
+      "template": "universal/github-workflows-merge.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/branch-lifecycle.reference.md",
+      "template": "universal/branch-lifecycle.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/work-summary-spec.reference.md",
+      "template": "universal/work-summary-spec.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/work-summary-tooling.reference.md",
+      "template": "universal/work-summary-tooling.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/work-summary-backfill.reference.md",
+      "template": "universal/work-summary-backfill.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/work-summary-trigger-catalog.reference.md",
+      "template": "universal/work-summary-trigger-catalog.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/parallelization.reference.md",
+      "template": "universal/parallelization.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/net-benefit-prioritization.reference.md",
+      "template": "universal/net-benefit-prioritization.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/script-consolidation.reference.md",
+      "template": "universal/script-consolidation.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/sandbox-handoff.reference.md",
+      "template": "universal/sandbox-handoff.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/api-impact.reference.md",
+      "template": "universal/api-impact.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/operator-decision.reference.md",
+      "template": "universal/operator-decision.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/instruction-authority.reference.md",
+      "template": "universal/instruction-authority.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/orchestrator-spawn-authority.reference.md",
+      "template": "universal/orchestrator-spawn-authority.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/redteam-methodology.reference.md",
+      "template": "universal/redteam-methodology.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/retrospective-remediation.reference.md",
+      "template": "universal/retrospective-remediation.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/cli-tool-discovery.reference.md",
+      "template": "universal/cli-tool-discovery.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/skill-generation.reference.md",
+      "template": "universal/skill-generation.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/external-retrieval-quality-gate.reference.md",
+      "template": "universal/external-retrieval-quality-gate.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "references/devops-bloat.reference.md",
+      "template": "universal/devops-bloat.reference.template.md",
+      "type": "reference",
+      "component_slug": null
+    },
+    {
+      "path": "ch1-essentials-expert.agent.md",
+      "template": "workstream-expert.template.md",
+      "type": "agent",
+      "component_slug": "ch1-essentials"
+    },
+    {
+      "path": "ch2-lists-expert.agent.md",
+      "template": "workstream-expert.template.md",
+      "type": "agent",
+      "component_slug": "ch2-lists"
+    },
+    {
+      "path": "ch3-numpy-pandas-expert.agent.md",
+      "template": "workstream-expert.template.md",
+      "type": "agent",
+      "component_slug": "ch3-numpy-pandas"
+    },
+    {
+      "path": "ch4-functional-expert.agent.md",
+      "template": "workstream-expert.template.md",
+      "type": "agent",
+      "component_slug": "ch4-functional"
+    },
+    {
+      "path": "ch5-probability-expert.agent.md",
+      "template": "workstream-expert.template.md",
+      "type": "agent",
+      "component_slug": "ch5-probability"
+    },
+    {
+      "path": "ch6-hypothesis-expert.agent.md",
+      "template": "workstream-expert.template.md",
+      "type": "agent",
+      "component_slug": "ch6-hypothesis"
+    },
+    {
+      "path": "ch7-ols-expert.agent.md",
+      "template": "workstream-expert.template.md",
+      "type": "agent",
+      "component_slug": "ch7-ols"
+    },
+    {
+      "path": "ch8-advanced-expert.agent.md",
+      "template": "workstream-expert.template.md",
+      "type": "agent",
+      "component_slug": "ch8-advanced"
+    },
+    {
+      "path": "ch9-abm-expert.agent.md",
+      "template": "workstream-expert.template.md",
+      "type": "agent",
+      "component_slug": "ch9-abm"
+    },
+    {
+      "path": "../copilot-instructions.md",
+      "template": "copilot-instructions.template.md",
+      "type": "instructions",
+      "component_slug": null
+    },
+    {
+      "path": "team-builder.agent.md",
+      "template": "builder/team-builder-copilot-vscode.template.md",
+      "type": "builder",
+      "component_slug": null
+    },
+    {
+      "path": "SETUP-REQUIRED.md",
+      "template": "",
+      "type": "setup-required",
+      "component_slug": null
+    },
+    {
+      "path": "references/pipeline-graph.md",
+      "template": "",
+      "type": "graph",
+      "component_slug": null
+    },
+    {
+      "path": "references/pipeline-graph.svg",
+      "template": "",
+      "type": "graph-svg",
+      "component_slug": null
+    },
+    {
+      "path": "references/pipeline-handoffs.svg",
+      "template": "",
+      "type": "graph-svg",
+      "component_slug": null
+    },
+    {
+      "path": "content-enricher.agent.md",
+      "template": "domain/content-enricher.template.md",
+      "type": "agent",
+      "component_slug": null
+    }
+  ],
   "agent_slug_list": [
     "orchestrator",
     "navigator",
@@ -38,84 +723,688 @@
     "ch8-advanced-expert",
     "ch9-abm-expert"
   ],
-  "framework": "codex",
-  "files_written": [
-    ".codex/agents/adversarial.toml",
-    ".codex/agents/agent-refactor.toml",
-    ".codex/agents/agent-updater.toml",
-    ".codex/agents/ch1-essentials-expert.toml",
-    ".codex/agents/ch2-lists-expert.toml",
-    ".codex/agents/ch3-numpy-pandas-expert.toml",
-    ".codex/agents/ch4-functional-expert.toml",
-    ".codex/agents/ch5-probability-expert.toml",
-    ".codex/agents/ch6-hypothesis-expert.toml",
-    ".codex/agents/ch7-ols-expert.toml",
-    ".codex/agents/ch8-advanced-expert.toml",
-    ".codex/agents/ch9-abm-expert.toml",
-    ".codex/agents/cleanup.toml",
-    ".codex/agents/code-hygiene.toml",
-    ".codex/agents/cohesion-repairer.toml",
-    ".codex/agents/conflict-auditor.toml",
-    ".codex/agents/conflict-resolution.toml",
-    ".codex/agents/content-enricher.toml",
-    ".codex/agents/devops-bloat.toml",
-    ".codex/agents/git-operations.toml",
-    ".codex/agents/navigator.toml",
-    ".codex/agents/orchestrator.toml",
-    ".codex/agents/output-compiler.toml",
-    ".codex/agents/pr-manager.toml",
-    ".codex/agents/pr-notifier.toml",
-    ".codex/agents/primary-producer.toml",
-    ".codex/agents/quality-auditor.toml",
-    ".codex/agents/repo-liaison.toml",
-    ".codex/agents/security.toml",
-    ".codex/agents/style-guardian.toml",
-    ".codex/agents/team-builder.toml",
-    ".codex/agents/technical-validator.toml",
-    ".codex/agents/tool-doc-researcher.toml",
-    ".codex/agents/visual-designer.toml",
-    ".codex/agents/work-summarizer.toml"
+  "governance_agents": [
+    "navigator",
+    "security",
+    "code-hygiene",
+    "adversarial",
+    "conflict-auditor",
+    "conflict-resolution",
+    "cleanup",
+    "agent-updater",
+    "agent-refactor",
+    "repo-liaison",
+    "git-operations"
   ],
+  "manifest_fingerprint": "2460bf081174b604",
+  "fingerprint_algo_version": 2,
   "file_hashes": {
-    "adversarial.toml": "a8d414973a3edc61",
-    "agent-refactor.toml": "1771d9939398b766",
-    "agent-updater.toml": "c05a1bf13dc66f08",
-    "ch1-essentials-expert.toml": "c0de160b8ac2b608",
-    "ch2-lists-expert.toml": "bccae66f57f45571",
-    "ch3-numpy-pandas-expert.toml": "3ae7ccca80645bcd",
-    "ch4-functional-expert.toml": "474e7b8dbc74132e",
-    "ch5-probability-expert.toml": "8fa32d874016948d",
-    "ch6-hypothesis-expert.toml": "8d3e9902e247c945",
-    "ch7-ols-expert.toml": "928f60c537d20b3f",
-    "ch8-advanced-expert.toml": "ad526562930f84fb",
-    "ch9-abm-expert.toml": "4f89572e42891e0a",
-    "cleanup.toml": "0ddd643f87683b2c",
-    "code-hygiene.toml": "840fd270a89deef5",
-    "cohesion-repairer.toml": "2d9394faca6639ed",
-    "conflict-auditor.toml": "f6b88d891f1c164e",
-    "conflict-resolution.toml": "5b72ccf45406d8f7",
-    "content-enricher.toml": "f5b61021f05c3c9e",
-    "devops-bloat.toml": "9c2ee4ced0529415",
-    "git-operations.toml": "04163bc43fb87433",
-    "navigator.toml": "284c860f2c445fb2",
-    "orchestrator.toml": "3a42bc16f29fd1d7",
-    "output-compiler.toml": "4f521764f33176de",
-    "pr-manager.toml": "5540f1c8392acf00",
-    "pr-notifier.toml": "3c0c7793a792c91a",
-    "primary-producer.toml": "8497915c3d0b01bc",
-    "quality-auditor.toml": "acf6bb4374a34c13",
-    "repo-liaison.toml": "f868df3622a1613e",
-    "security.toml": "3767d9dc19096720",
-    "style-guardian.toml": "37584ef52fe137fa",
-    "team-builder.toml": "3e0dddd4bf258ec7",
-    "technical-validator.toml": "385d2670e0e66587",
-    "tool-doc-researcher.toml": "40523b19fa1d86af",
-    "visual-designer.toml": "eab7d9d2d509fbd1",
-    "work-summarizer.toml": "432d1a3de52ecee2"
+    "references/ref-jupyter-reference.md": "7fab21b30424739b",
+    "references/ref-numpy-reference.md": "daab373a9a35449d",
+    "references/ref-pandas-reference.md": "5ab936d86fa0bcc5",
+    "references/ref-matplotlib-reference.md": "cc3db5c214dde0a9",
+    "references/ref-scipy-reference.md": "03716690a7487b2e",
+    "references/ref-statsmodels-reference.md": "c705cce29e74b731",
+    "references/ref-geopandas-reference.md": "adad408cac2ad394",
+    "references/ref-ipywidgets-reference.md": "227a53594178f06b",
+    "references/ref-mpltoolkits-reference.md": "048fb21a66e854e7",
+    "references/ref-voila-reference.md": "dc5ceb1262513014",
+    "references/ref-pyarrow-reference.md": "caf4f4df39b23e3a",
+    "references/code-hygiene-rules.reference.md": "c1222d8365742d0c",
+    "references/unix-philosophy-mapping.reference.md": "238a41ae4154a8f6",
+    "references/security-vulnerability-watch.reference.md": "0952002cbda88d68",
+    "references/security-vulnerability-watch.json": "b90628255a1fc5eb",
+    "references/security-linux-hardening.reference.md": "99d8e62a86aeebe4",
+    "references/security-macos-hardening.reference.md": "12935d6143254f28",
+    "references/security-windows-hardening.reference.md": "41ad16099fc137dd",
+    "references/orchestrator-workflows.reference.md": "660de54361f5ff75",
+    "references/security-rules-detail.reference.md": "2f2842b3e66c5fc9",
+    "references/security-infrastructure-layers.reference.md": "4a34e5e1ade9e46f",
+    "references/ai-bad-habits-watch.reference.md": "b30da3d826e6c52c",
+    "references/framework-watch.reference.md": "0defc592473ea905",
+    "references/adjacent-repos.md": "2629a4c050da49e7",
+    "references/cross-agent-coordination.reference.md": "a0d87f3ec70b213a",
+    "references/handoff-request.template.md": "abb7061efa305640",
+    "references/github-workflows-merge.reference.md": "d4b978cbbc4d592f",
+    "references/branch-lifecycle.reference.md": "64760f502f80db5d",
+    "references/work-summary-spec.reference.md": "96232231a1f7c6be",
+    "references/work-summary-tooling.reference.md": "f3656972717153a9",
+    "references/work-summary-backfill.reference.md": "2306fa716dadf082",
+    "references/work-summary-trigger-catalog.reference.md": "aec161277f69935e",
+    "references/parallelization.reference.md": "64bb176fc4d2e99f",
+    "references/net-benefit-prioritization.reference.md": "d87d4b21a605f767",
+    "references/script-consolidation.reference.md": "0786110b43e27476",
+    "references/sandbox-handoff.reference.md": "4e487c424b8bb56d",
+    "references/api-impact.reference.md": "6e27f7ce5dccd7a2",
+    "references/operator-decision.reference.md": "12323a1e6727e9c9",
+    "references/instruction-authority.reference.md": "4be1203030c5f3a6",
+    "references/orchestrator-spawn-authority.reference.md": "5aa855b4ee60a366",
+    "references/redteam-methodology.reference.md": "9a5946225ec93635",
+    "references/retrospective-remediation.reference.md": "b2a0af6f66c38f6c",
+    "references/cli-tool-discovery.reference.md": "25542cccc7cb88eb",
+    "references/skill-generation.reference.md": "458357c15a77d703",
+    "references/external-retrieval-quality-gate.reference.md": "3c5d82da1bdb0fe3",
+    "references/devops-bloat.reference.md": "4218117e07ae6653",
+    "SETUP-REQUIRED.md": "ddf37a0040580169",
+    "references/knowledge-hooks/knowledge-refresh-session.py": "a777434c1d3b8bd5",
+    "references/knowledge-hooks/codex-hooks.example.json": "b9b7428429ff2bb9",
+    "references/coord-hooks/codex-hooks.example.json": "7b93fd8898d9a6f1",
+    "../confined-run.example.sh": "e50f2525948765c3",
+    "references/pipeline-graph.md": "01594a6584c41556",
+    "references/pipeline-graph.svg": "b6aa045340a3bce8",
+    "references/pipeline-handoffs.svg": "7b18459f4e0fae2f",
+    "orchestrator.toml": "0bac6760912b8b15",
+    "navigator.toml": "0bd2f8caeb48b79f",
+    "security.toml": "34c0d87051f93bea",
+    "code-hygiene.toml": "0a3f940286d28049",
+    "adversarial.toml": "689ba54d3e04a48c",
+    "conflict-auditor.toml": "9d7925db2c1a82bd",
+    "conflict-resolution.toml": "e28538a3873b2605",
+    "cleanup.toml": "14c5847c5df8ee2b",
+    "agent-updater.toml": "e0d84d57e4568be0",
+    "agent-refactor.toml": "bde687a4441e06bb",
+    "repo-liaison.toml": "5cbf5fca78cc7310",
+    "git-operations.toml": "ddcc1b6b2418a3a9",
+    "work-summarizer.toml": "030a3b9cd93486ed",
+    "primary-producer.toml": "b46928a81f404364",
+    "quality-auditor.toml": "633737b2fd967738",
+    "cohesion-repairer.toml": "8b498e4f417ebc14",
+    "style-guardian.toml": "0da42405d9270d1f",
+    "technical-validator.toml": "b1b8f4cb59d5eb22",
+    "output-compiler.toml": "42a4d2a8ccab0a41",
+    "visual-designer.toml": "10e15ba2ec59c4cf",
+    "pr-manager.toml": "c5c34845b539e797",
+    "pr-notifier.toml": "0ed408ac720144a9",
+    "devops-bloat.toml": "f89b9338b4d52767",
+    "tool-doc-researcher.toml": "23b8e7eb294a956b",
+    "ch1-essentials-expert.toml": "c13c33a08fba4af1",
+    "ch2-lists-expert.toml": "322b786b7e4c6e46",
+    "ch3-numpy-pandas-expert.toml": "735d0936c903cfc3",
+    "ch4-functional-expert.toml": "a82a0a7e8b2cddbc",
+    "ch5-probability-expert.toml": "119c0939c49841d9",
+    "ch6-hypothesis-expert.toml": "ec2ef1d7864ece0f",
+    "ch7-ols-expert.toml": "03bbd2d16a83d764",
+    "ch8-advanced-expert.toml": "0077110d43ce42ab",
+    "ch9-abm-expert.toml": "f88dedd0244324df",
+    "team-builder.toml": "e1479293589f95c3",
+    "content-enricher.toml": "f5e889587a98bc88"
   },
-  "template_hashes": {},
-  "origin": "interop",
-  "source_dir": ".agentteams/canonical",
-  "source_framework": "canonical",
-  "source_build_log_sha256": "d2d664f3878540d54ff56a05ebaec34a8c243e72f73519cf632b55885ae47839"
+  "front_matter_baseline": {
+    "references/handoff-request.template.md": {
+      "id": "YYYY-Www-<slug>",
+      "from": "<sender-team>",
+      "to": "<target-team>",
+      "date": "YYYY-MM-DD",
+      "target_branch": "<branch-or-worktree>",
+      "status": "open",
+      "updated_at": "YYYY-MM-DDTHH:MM:SSZ",
+      "events_file": "YYYY-Www-<slug>.events.jsonl"
+    }
+  },
+  "front_matter_baseline_version": 2,
+  "fence_baseline": {
+    "references/ref-jupyter-reference.md": {
+      "content": "7fab21b30424739b00edd1c58bc9edbe869a2886e26c5946cc8bffb027125e63"
+    },
+    "references/ref-numpy-reference.md": {
+      "content": "daab373a9a35449d81f71daa698ce37086b4936c8be8ec354b0cb031663414fb"
+    },
+    "references/ref-pandas-reference.md": {
+      "content": "5ab936d86fa0bcc5e059e8951a1787f6ae1c743728c68694f8bda7541d700780"
+    },
+    "references/ref-matplotlib-reference.md": {
+      "content": "cc3db5c214dde0a90d1eb5ff86a271a531d155bff748ce00b116961dbd214872"
+    },
+    "references/ref-scipy-reference.md": {
+      "content": "03716690a7487b2e2b368cbd4168240bd63192cfb02fa207feac0528df0ff4db"
+    },
+    "references/ref-statsmodels-reference.md": {
+      "content": "c705cce29e74b731ba50cb802e019249b425945753e655766d3d650283926ee1"
+    },
+    "references/ref-geopandas-reference.md": {
+      "content": "adad408cac2ad394fc134d935230f448d973e489753daa0f52e821f5eaf45bfc"
+    },
+    "references/ref-ipywidgets-reference.md": {
+      "content": "227a53594178f06b908a3da98eb833a0aacf8ca96246a7a4e20427a84d307380"
+    },
+    "references/ref-mpltoolkits-reference.md": {
+      "content": "048fb21a66e854e7c9df6991a81bd480a18c13efe44ade6e77abde9587f6fd00"
+    },
+    "references/ref-voila-reference.md": {
+      "content": "dc5ceb12625130140bffcee5e277fc7ade807cb997608833b9cbab56b5a4e9f6"
+    },
+    "references/ref-pyarrow-reference.md": {
+      "content": "caf4f4df39b23e3ad0393470b684c4ae83ca56204697e6865bfc7ab7d3e9d045"
+    },
+    "references/code-hygiene-rules.reference.md": {
+      "content": "3599ae18515ca8204f8dbe58db593d5320325d01edca9f7b51e9c52f029ab911"
+    },
+    "references/unix-philosophy-mapping.reference.md": {
+      "content": "44083f8fa318e6cdca3f6c41f75dd28df14655b40822a82dd8610b5182a7f687"
+    },
+    "references/security-vulnerability-watch.reference.md": {
+      "threat_data": "d236fd6982c61562fef83a83ec76fe65035a39ae2791e32b8f9f1dc131ed989e",
+      "operational_integration_process": "d0f4bee8580d904734bf5622085cd2e48005c302778e24410f92b310603e1f8a"
+    },
+    "references/security-linux-hardening.reference.md": {
+      "linux_hardening": "5e21d4dda682e52b04a021fad5e3f9a2ddb244aad10afa8e5dd7c87d900c79a5",
+      "operational_integration": "75dc3a601517f62f32dbe2e8522607fdd7338973847aebedd68c3bf8862cff8a"
+    },
+    "references/security-macos-hardening.reference.md": {
+      "macos_hardening": "d8450905ea9b0781ce6c5bc9562cce04fb5bbb6bcc2126aa8ffb0537c8609c01",
+      "operational_integration": "117c2522e724739b938f4a4dc0ddc7a52a24c7d1684fe3e74a9cfb0000174dcd"
+    },
+    "references/security-windows-hardening.reference.md": {
+      "windows_hardening": "cce35cbc130fe3e81f627147e682d05eebd5510b7ba43099ce5ac649032d7cb9",
+      "operational_integration": "d4eadf5c7db34aa596bd3efca7fee605b2874ea5c7b768d64282da66b1805573"
+    },
+    "references/orchestrator-workflows.reference.md": {
+      "workflow_procedures": "541336784d90b522a492e39c677ea0f93fa3fc4e7c484fd0f94ad711e8a85210"
+    },
+    "references/security-rules-detail.reference.md": {
+      "security_rules_detail": "cbde4d0cea731798f874845887e85ceeec56cb27ae574d0813fcae010ebcc12b"
+    },
+    "references/security-infrastructure-layers.reference.md": {
+      "infra_security_model": "c3658992dda874b7a6c1dfe9e0b45de7d0ad53015cc08b73620abe262532cb61",
+      "infra_security_layers": "4c248440b2927abd1c7b79026ad6940ff9ec22039e5a51206bf603e3262703fb",
+      "infra_security_tool_catalog": "1296e81c813b20ccba729d7b86c68117c80d652f2c485734df2e350b59e33a8e",
+      "operational_integration": "f16101912a7cd4297a878390b8560f77989b378061de3a092434d436865333b8"
+    },
+    "references/ai-bad-habits-watch.reference.md": {
+      "content": "7cd164a25e954e7aacb751e18fd43fc17a91ee94e99c6497e98a0bb3219083e1"
+    },
+    "references/framework-watch.reference.md": {
+      "framework_data": "68b507e2873dfde0580754690e9dd8874330b1fc20efc210cff6e2e5d2435f6e",
+      "operational_integration_process": "157d0f536d83f2a774e8b4520699ed625464572a33f1eb05f8e57498b91e1361",
+      "conformance_standard_check": "537d190f9ffb045d217e5a602dba6a0a5fafb21283aeaa0d28435edb5952c618"
+    },
+    "references/adjacent-repos.md": {
+      "registry_header": "9b8dca53cc284d95c54667ca9cec8ac8e09ca177102920c2a8ec8ee8b536ccb2",
+      "cross_orchestrator_coordination_log": "ef5dcca20d4a2a51a7724bbe176f9546c5b0281590a89f8a0312bf9155547ceb",
+      "retired_entries": "4ca30cab8d0e2bcc2b3d38a8775a062d2fbf3dac303dc8aac5c9ce0d4c4ea7ef"
+    },
+    "references/cross-agent-coordination.reference.md": {
+      "coordination_overview": "5d19025f2b482320dc619f69f1b0e4bc0d275c9c6e8dc9bc8bd1cbb3e4332af3",
+      "bilateral_handoff_protocol": "2b65adbf21a995e74c479f8f589b6d6422fcdc46f4d76a93f7930ddf4802ee81",
+      "bounded_listeners_security": "79d9397d2fe148f28e59d3e632a5a2f73c1a68dfca2755c5d566c2ee8f3163e3",
+      "project_coordination_notes": "05f58f334265e574a0c37483513ac0e9d8bd77caa7c55b3cf1e2a1e88c81c08a"
+    },
+    "references/handoff-request.template.md": {
+      "handoff_request_template": "f17a14cb335659005b92923ee9f7903bca77a75a917f2574d662ff7de10fae98"
+    },
+    "references/github-workflows-merge.reference.md": {
+      "content": "d4b978cbbc4d592fe318bee82d010dab784338fa40ee6a8bfb1d94dce498ca5e"
+    },
+    "references/branch-lifecycle.reference.md": {
+      "branch_lifecycle": "6044a23bc52f414eb56d7127f8e64644fe2608653c162fc12b956d778d574927"
+    },
+    "references/work-summary-spec.reference.md": {
+      "content": "96232231a1f7c6bedf5f88786a47ade3b083b9863a26df30049c8de946d6f1bc"
+    },
+    "references/work-summary-tooling.reference.md": {
+      "content": "f3656972717153a91dc1fb099d9af73f6d11aa9d616edc99a664c24b3f4d221d"
+    },
+    "references/work-summary-backfill.reference.md": {
+      "content": "2306fa716dadf0828dff788be935c30f6db1b378dccd369042f35d576e9ea79d"
+    },
+    "references/work-summary-trigger-catalog.reference.md": {
+      "trigger_catalog": "94c9df7d7ffe5fee473bff55dff5131b9c4334a968c32f41c47d26ccdc44ab71"
+    },
+    "references/parallelization.reference.md": {
+      "content": "64bb176fc4d2e99f88972a4951bd4742a2de5c0b658dc47ac648d1ad65139445"
+    },
+    "references/net-benefit-prioritization.reference.md": {
+      "net_benefit_rubric": "f3db949f4c97006afbcb36657d34305dfb60c724f4d0522649c8368d2f3cbeff"
+    },
+    "references/script-consolidation.reference.md": {
+      "script_consolidation": "f08b5cfe57677bec09bd4f4506ec7a80f3c815962187459497c7c2b5ff981cc1"
+    },
+    "references/sandbox-handoff.reference.md": {
+      "sandbox_handoff": "6b450df16781d205094051eef23590917be8ddfe05f4d59b56259acef76b6a40"
+    },
+    "references/api-impact.reference.md": {
+      "api_impact": "ef73dd3bf65ad04c7d88cbbe7f87a4b5755d48b3e0a8ba785c87f24b4dee0b1d"
+    },
+    "references/operator-decision.reference.md": {
+      "operator_decision": "cb1b993fb19402ae3f7b13d518565f1b4ec505be4e54b94f9d85faa7aaa3776f"
+    },
+    "references/instruction-authority.reference.md": {
+      "content": "4be1203030c5f3a6f0538340bb6ec141e3aad20fa67911293e07f27d771756d6"
+    },
+    "references/orchestrator-spawn-authority.reference.md": {
+      "spawn_authority_reference": "06061c4e43689e23faf0b83aaa1874c3ba6da82c30c05d531aa2d78ff53a9b29"
+    },
+    "references/redteam-methodology.reference.md": {
+      "redteam_cycle": "0bd4d12a180635613cb8dbb7b24a6507bf10926c8d29fc952353ffb4961889b7",
+      "redteam_failure_modes": "35f840118d699266e93ede23b9bb3de01b0041d8afed354baf7dcf6ebb92cb28",
+      "redteam_finding_triage": "559854e970c727c14c29810af00f2ec71235eb11f63e12dbdd04d05e269fc2c3",
+      "redteam_project_extension": "06d4d7c3d47931cf821b9dd268102574dac27b45c585eba9261b65821adcb530"
+    },
+    "references/retrospective-remediation.reference.md": {
+      "content": "b2a0af6f66c38f6c6902717cbc6f692337c0636e3e4064b3bb772b59f22eb665"
+    },
+    "references/cli-tool-discovery.reference.md": {
+      "content": "25542cccc7cb88eb6fa2fbc3e1c758f130d31062df5826a3d69eb3e811fa7ed3"
+    },
+    "references/skill-generation.reference.md": {
+      "content": "458357c15a77d7030a8635a94cd795f6e919aac5bb9d26c96f6446323640fa8a"
+    },
+    "references/external-retrieval-quality-gate.reference.md": {
+      "content": "3c5d82da1bdb0fe33543058a713fc54bc1ab3bd8e58716dc201fff6ae347e99f"
+    },
+    "references/devops-bloat.reference.md": {
+      "process_bloat_method": "55566605ae30dcc99062b1a88d28362bbcfd0a510f0e5aa9c052dfc89068ebb1"
+    },
+    "SETUP-REQUIRED.md": {
+      "content": "ddf37a00405801698616d46b5e84cd9d81436a640a67640af0046f420ca3873e"
+    },
+    "references/pipeline-graph.md": {
+      "content": "01594a6584c4155696c38b8cc308e8c7642c773536c118a777b117896f8f0e16"
+    },
+    "orchestrator.toml": {
+      "constitutional_core": "890cb796cf51428314facd54cde5c6cd4770cbfb49c88ee4afe26ab83b577870",
+      "authority_hierarchy": "dd314acaa39c8d88e164518ba21213070b2cb2dadb80f5383bb1cb07efa11fed",
+      "routing_table_rows": "1be0b8a5f04c9bd8854006d7b474da0b4a16c91db520234542d5f80ff55612e8",
+      "update_compatibility_source_pack": "f8b34a484a220043f1af9eb19850ad177fbeb588c5434cd3ccb921ca032cf94d",
+      "available_workflows": "0566264ca7a7370d742f4826a3cd2169a16d1de3c81e1aeb68baf725779b5ad5",
+      "codex_translation": "98f2dd03e27b6a0b28d5dfa28bf72effe1e78042fff2fcbc90ca255290d03fd8"
+    },
+    "navigator.toml": {
+      "workstream_source_map": "c8632c06b437127f1ed936aa446ae95d37ad3a7a3de9911eaced61c9faaeeba5",
+      "invariant_rules": "9f02cd5b924adde05a397c1b80f155200b00f523ebc2e4ddce10fc55dffb80bd",
+      "code_index_consultation": "146bd87f3f58669bdc6e9c9ec847eddd67362c13c4ca86d7acecd4bdf256a6bb",
+      "invariant_core": "96556b20d5effe829c508887904826ac7a57785f7f6ad6c47bfc061be9a5a2c5",
+      "codex_translation": "87184f11be4acc2105b5f53f79b205eb94cca63c64fc0483a813b5389afefefb"
+    },
+    "security.toml": {
+      "security_authority": "fd397e2cb2c58bdcea504a8da0bd264825b443d07772fcad55d6639e5ccae5ae",
+      "security_rules_invariant": "99bb10bfc888e57b5a108703a0db91d6159d3878bff7e7e0f98f0b38a7dfeec6",
+      "threat_intelligence": "0a58f01a2292a8be7d991f7f82a94c2e3e42f980831f036dcade7340a9d09d7d",
+      "security_verdict_contract": "b716341cc2321f62c266f85cae69c7b639cf678396cec2d7ce4b933ea9c0b029",
+      "invariant_core": "ff22ac3ecdf1e94935ebec4ef2960946be13a0362b416ada020c97065d6e8f87",
+      "codex_translation": "71f81bec4370a63364bbdc9469ec1eaf4432a30c9e3a2b4caaa88e97c362ba6f"
+    },
+    "code-hygiene.toml": {
+      "codex_translation": "46c49797f65f2df9df44b8182e33cf9a20d2c1ff978d0576c0bd69a394728049"
+    },
+    "adversarial.toml": {
+      "content": "ad0a7f6411fc6b850d133fbe997ce5a97e6b9f3e75b148267a99f021f744d8b2",
+      "codex_translation": "24d03e4718555aabe4332bad60f349e1775ce5c560e0dfda52e1e413ae39f06a"
+    },
+    "conflict-auditor.toml": {
+      "typed_handoff_audit": "0e97b3282dea91447c619717973a880e003b1b4c139c12a06509b5525200187b",
+      "behavioral_spec_cross_check": "d33518a32d59fa60e97f94e60df6934397e5e937e4716aea6a8e28f6fefbe597",
+      "memory_index_consultation": "e70c549b93edbeb0da5d518a4833aac8d524d8d1477b0fd5e40d7852c23f68ad",
+      "authority_sources_list": "cc41dc37ccfdc7d5028188354c7766e8313052d0b7fd927da648e5d1a7ef9ba8",
+      "rules": "ed329729e669d55a87dc7141d85fb4f7d60f1646efb28132b13a0e812b713080",
+      "handoff_payload_conflict_codes": "506c97de1dfef1269beed438b6055154cd3a439047084983f9ac0a80353b7b51",
+      "handoff_payload_codes": "38a1bcd36aa352b02b6d96b38af008454e46d34b558188c323241ef43c3f3e1a",
+      "invariant_core": "14ecf29d97471cb7af3cdc3591b5fc92a2b5b3bc2c917b17050cf08734d47f35",
+      "codex_translation": "1e15c1ecd8e9cde185a88a76920579f857b1532a8ebc6ee18deba19287409518"
+    },
+    "conflict-resolution.toml": {
+      "decision_rules": "6ed8b9795d731795eb1100a28907ccb908424ab676ca1f24906b9cd9316cdbde",
+      "memory_index_consultation": "a7a2865c4d9ffd5e2841602d8930890fdaef4f0f06ba2032628769e46090b39e",
+      "rules": "b360ff31afdffda8d0af1928b7b76b60a38a5835fa537f08768f44dce39b61a8",
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "codex_translation": "715d1c87888492026b356294e0c3230ad12bba5d6819cd2e3c3ef90617e4c4fa"
+    },
+    "cleanup.toml": {
+      "codex_translation": "41eda31006ed54b15ad67be9cc10619781a37fd1fc26b2fc8d90424fc127905c"
+    },
+    "agent-updater.toml": {
+      "codex_translation": "478775fd060d041c0aa69d057b7b41a2e7a036be54c439da42e5013a4e827747"
+    },
+    "agent-refactor.toml": {
+      "codex_translation": "5a28403ccb10f46b0ab853b4b38cd1c2f34487492f80d50ee1fa431418536ec5"
+    },
+    "repo-liaison.toml": {
+      "purpose": "54ca845c146a28f198d3bb35d04dbbf35bee904961806633defa6627aa30860d",
+      "output_format": "92a7ecbd969c55a1ba9b02c7d56b9e23c4a65d486eeb6a0ae775690d3fbd6a46",
+      "invariant_core": "f0f34edb6582586d864dbe885bec73bcae2a2775d9da4b16071db654a921014a",
+      "codex_translation": "9b8182ebe8eb22846db982de2b7a1a42549bb359e5856af3c61e5e6a6e2e251f"
+    },
+    "git-operations.toml": {
+      "content": "638f4271b1db977a3d6f2bc7b5634e10fb00680a6c023b16a3dcd37f85bd8be1",
+      "codex_translation": "204ce536d9b52f731be079e54b879d60aa12fb269d36db3f005866aeb5003ca5"
+    },
+    "work-summarizer.toml": {
+      "codex_translation": "43af58d81495e6ce1e2cf37a549ce37b03f5c649700332aa8a545c08993a82cb"
+    },
+    "primary-producer.toml": {
+      "content": "c006e8309902e4746d9e2578a2d88259b3af8644e3a0192b867e8cf7782ccd7c",
+      "codex_translation": "9f3125111f3ca41103e292bfd05ca41d3ff71d896b3094990ca55a30ef83d370"
+    },
+    "quality-auditor.toml": {
+      "defect_taxonomy": "e9468640170cbdc1e966b0c589f2d1e4926c1fde9ca792f49923fae80e903b79",
+      "memory_index_consultation": "a241caacd58e1962c23f54095c2e1b003b3beb3d601506ae5afef229c72eecd9",
+      "audit_protocol": "6f7dd04ad5bc4fdc90898a08269ca14eca4e0bd5826af0444d66debf313e1498",
+      "output_format": "4d2983fcb4a1bb09df289219928ea3844d56fed192f91098c702e458b5eb0e6e",
+      "boundary_rules": "91444ed2e3202780cdc752d5e4cefb5aea17e9d58c0d6dd6b009dcbf51e7f64c",
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "codex_translation": "4f31b7a861c851b40b9a49fc0876495398e9deda0ba6a695b88985059582fd24"
+    },
+    "cohesion-repairer.toml": {
+      "content": "356b26ce5b4ac696145953d4cf36b3a84aec7bcdb049a744f143200cc5121899",
+      "codex_translation": "cd42d83fb6da141c3a9277cc653a6f366b778f2495196c2b96e06e71b4d29aa4"
+    },
+    "style-guardian.toml": {
+      "content": "5a6e0db935e85c521742bfd87abffce6411b6883138acd7d31fdfdc54e4d8c38",
+      "codex_translation": "01b6044068deafa89e89c03d0e817f5fa0fd04862b13d2c6843bdd66d592188b"
+    },
+    "technical-validator.toml": {
+      "authority_sources_list": "cc41dc37ccfdc7d5028188354c7766e8313052d0b7fd927da648e5d1a7ef9ba8",
+      "accuracy_rules": "cf7b9555eed3b39638fa1c1016f84caa590691686fdf6b47aeabc8ea8b2b0417",
+      "memory_index_consultation": "848d090e0d52da196652ea08ae111bc2999801cf48caccf5f17e28ac03486610",
+      "output_format": "7bf8d1da76afa8db69ae4e2382d560767ef4c7a7831cc4d60f4917edc553272c",
+      "boundary_rules": "633e41e63ba35fde70c573320cc6ddbe6983a5b5644ad52a08dfd6a330768cda",
+      "invariant_core": "7adfc511ccfd9b2a91c93a9a441afdc6b9650de80c17bfa4751125e09075621f",
+      "codex_translation": "d559fc18f1f942fdce7230fcbd142f029794b9df5cfb4b73f444133ae4a927ef"
+    },
+    "output-compiler.toml": {
+      "content": "dbe1ace5e1a43d415f36b09f1d78c80e3e9faca83137f0c294dd75cc039e11aa",
+      "codex_translation": "d2dc7da057fc331c011b19c2ee6cef19861bad5c035fec0ba2816554acaf9a9c"
+    },
+    "visual-designer.toml": {
+      "content": "53110444fe6f82939de8433c072eacf2938e7d700f5a03b6b58f589cc02fcc70",
+      "codex_translation": "a6bbb975e85eb94af3a61f576887695be745f1146af438c21b689207a323c75d"
+    },
+    "pr-manager.toml": {
+      "github_access": "69c970dd6f2b98fffa0d5b7a37f071b3314ab0f5f291e9a8e45adef86113d640",
+      "disposition_prompt": "1da4609cc1eca1322dc504252cb76cc93103aaa85255e37e182c4633bdd97371",
+      "output_contract": "61ad7046bdd9cb48f21020b2e53bf53c6d64b7a51bba0104be507128c535ae80",
+      "invariant_core": "1e0e4ee8ccf278a7ba91f37c0f091175bbda8596df5f902b31b0c643433a53ea",
+      "codex_translation": "e9665d01f3d89d42f7172fdb1c4ab0863158bb885e1ef7e598df2d1efddac39f"
+    },
+    "pr-notifier.toml": {
+      "output_contract": "56ae90dbc7efb035efc0756bd1454575af9faafa5535906d6e8109aa9675823d",
+      "invariant_core": "31c6958b70e826006e2c9ad4a8b003ad27e03aa96ae69275d4c2c8fbf89dd33b",
+      "codex_translation": "6116d34ee323cd66fb578a084ad43d6385239cdec354c0b51bca93bb86f06a16"
+    },
+    "devops-bloat.toml": {
+      "procedure": "5c971334e5a220bd856a10b493482065912ce193d47c752d2d6f446c8aba42e4",
+      "output_contract": "5bf45d5956379e87f94311509e717d3575cfe09c8bf7ed66cd07378f0f8c488d",
+      "invariant_core": "7591fc3859361c883bd84a6f68778e48e41dc68df3febc1675340e740f27240b",
+      "codex_translation": "627d16124aa3e155973fc9b2fdfd293701fc307c43f8a26cfa3a71d74ead7f87"
+    },
+    "tool-doc-researcher.toml": {
+      "memory_index_consultation": "7f9fee8103aa68f97224e33a11270a190e0ccadda7a659af9da6faab41798732",
+      "documentation_discovery_strategies": "8b32d1ce144d6ebd8869b15a41b1770d9d8e3ebfb3a12907c81466b4b14aa437",
+      "what_to_research_per_tool": "6c351d3248608f20c458c4096ddbfa5d9aca71ae15d3c21d375fc544a29a7d70",
+      "quality_constraints": "b94beabd5a7042a0e928b19be4dce429d05922f04fbdce08000f0c29af9e3c14",
+      "output_format": "26feb1e9773fc461668c089a1538711f3be813573798cf809ac13b87eba9c204",
+      "external_retrieval_quality_gate": "86ea12930fbd72607c3f26ded370da4ff1ec1b164c379d948f7d64025adf6cdd",
+      "invariant_core": "57148e053e2c27129b9d1550b06c854d3aed1ba20bdef4ed5d4f88ec07df9e87",
+      "codex_translation": "4e0a25038fee5d1374024afce08df798af9f47df91fccf2e1ffecd87eae121c7"
+    },
+    "ch1-essentials-expert.toml": {
+      "component_spec": "e9c4c11b274ca41234bb1befb7453559010a651d9bad44946a141e7b38251a2d",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf",
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "codex_translation": "42cdfdf3eecee8825266db03c7ab15d5200dd53e8d3a1d3c015540e51a38597f"
+    },
+    "ch2-lists-expert.toml": {
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf",
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "codex_translation": "77f41ddc70a53239b615c6e6d56de3d19daf2a3a9e84e387cabdaec216af675c"
+    },
+    "ch3-numpy-pandas-expert.toml": {
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf",
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "codex_translation": "2db3aa853d39fdc09fbf1aa6126a95d9bdb4c27b9732a3e6229e03058ef03b92"
+    },
+    "ch4-functional-expert.toml": {
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf",
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "codex_translation": "aac4a3eb390773a8f07a494e722506e28720e5eec41f5e3b737e620446a0c250"
+    },
+    "ch5-probability-expert.toml": {
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf",
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "codex_translation": "22d6e9dd5b351949fc7fa7af9502a5c74be31853e60685dea2d0e3e76a711362"
+    },
+    "ch6-hypothesis-expert.toml": {
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf",
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "codex_translation": "eaba77d7ec4b5b2d9e0e3fc8040341f5f483de85a460413aa1ff6f0b6471f83a"
+    },
+    "ch7-ols-expert.toml": {
+      "component_spec": "ea81e5e2eeee40e78f5a174fcbea5c3c60fdf64095e04f1ef8fc3f78e02b0635",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf",
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "codex_translation": "3dcac811ec7eb038104fddd3dc30c3fec19cb4ada3d19e4e80782333ad1e3119"
+    },
+    "ch8-advanced-expert.toml": {
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf",
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "codex_translation": "c963dea776f4d0f91488adfa1a62145c0c0637129f2fd84fb9e445df0957d528"
+    },
+    "ch9-abm-expert.toml": {
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf",
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "codex_translation": "7db0c9917bd1f7096c910b52075ee4aba9b462d60bcf91f39ca338832a4ae2b6"
+    },
+    "team-builder.toml": {
+      "codex_translation": "0e6e0a489f78050e17dadbfaa9d2ba42683aabb798b3846abbb6fe458f9df929"
+    },
+    "content-enricher.toml": {
+      "codex_translation": "ad758592d8091e836ef1f16ae9bda97a2c5dcb0e8fcef5fa839c09ee5394275d"
+    }
+  },
+  "prompt_root_hashes": {
+    ".codex/agents/adversarial.toml": {
+      "content": "ad0a7f6411fc6b850d133fbe997ce5a97e6b9f3e75b148267a99f021f744d8b2",
+      "codex_translation": "24d03e4718555aabe4332bad60f349e1775ce5c560e0dfda52e1e413ae39f06a"
+    },
+    ".codex/agents/agent-refactor.toml": {
+      "content": "8be83514ffaca0ed3f8244a3d0c9eec8637946d03e77dcd4da2f809e3079bbd6",
+      "codex_translation": "5a28403ccb10f46b0ab853b4b38cd1c2f34487492f80d50ee1fa431418536ec5"
+    },
+    ".codex/agents/agent-updater.toml": {
+      "content": "16145147ef869052c4995bc3b9e3c050c0cda6f239e36acfb873d1cdb4921800",
+      "codex_translation": "478775fd060d041c0aa69d057b7b41a2e7a036be54c439da42e5013a4e827747"
+    },
+    ".codex/agents/ch1-essentials-expert.toml": {
+      "component_spec": "e9c4c11b274ca41234bb1befb7453559010a651d9bad44946a141e7b38251a2d",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf",
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "codex_translation": "42cdfdf3eecee8825266db03c7ab15d5200dd53e8d3a1d3c015540e51a38597f"
+    },
+    ".codex/agents/ch2-lists-expert.toml": {
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf",
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "codex_translation": "77f41ddc70a53239b615c6e6d56de3d19daf2a3a9e84e387cabdaec216af675c"
+    },
+    ".codex/agents/ch3-numpy-pandas-expert.toml": {
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf",
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "codex_translation": "2db3aa853d39fdc09fbf1aa6126a95d9bdb4c27b9732a3e6229e03058ef03b92"
+    },
+    ".codex/agents/ch4-functional-expert.toml": {
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf",
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "codex_translation": "aac4a3eb390773a8f07a494e722506e28720e5eec41f5e3b737e620446a0c250"
+    },
+    ".codex/agents/ch5-probability-expert.toml": {
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf",
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "codex_translation": "22d6e9dd5b351949fc7fa7af9502a5c74be31853e60685dea2d0e3e76a711362"
+    },
+    ".codex/agents/ch6-hypothesis-expert.toml": {
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf",
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "codex_translation": "eaba77d7ec4b5b2d9e0e3fc8040341f5f483de85a460413aa1ff6f0b6471f83a"
+    },
+    ".codex/agents/ch7-ols-expert.toml": {
+      "component_spec": "ea81e5e2eeee40e78f5a174fcbea5c3c60fdf64095e04f1ef8fc3f78e02b0635",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf",
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "codex_translation": "3dcac811ec7eb038104fddd3dc30c3fec19cb4ada3d19e4e80782333ad1e3119"
+    },
+    ".codex/agents/ch8-advanced-expert.toml": {
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf",
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "codex_translation": "c963dea776f4d0f91488adfa1a62145c0c0637129f2fd84fb9e445df0957d528"
+    },
+    ".codex/agents/ch9-abm-expert.toml": {
+      "component_spec": "afb2c665369612f83fe63a3a970a9aaeffef1768337d60c2b7132630a68d6430",
+      "review_protocol": "02cf50fba478fcc6202c2ffde432fbb02b7506c9784246ad66dbd71459959caf",
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "codex_translation": "7db0c9917bd1f7096c910b52075ee4aba9b462d60bcf91f39ca338832a4ae2b6"
+    },
+    ".codex/agents/cleanup.toml": {
+      "content": "257b11bfbbf0882b435c6843ee3be51d006c8b2857ed1ed5ea03af9961f05834",
+      "codex_translation": "41eda31006ed54b15ad67be9cc10619781a37fd1fc26b2fc8d90424fc127905c"
+    },
+    ".codex/agents/code-hygiene.toml": {
+      "content": "334adbef1f53ec0287f9c915b41e97bf3de4bad13010f5e7cb5b5c96c0a419f5",
+      "codex_translation": "46c49797f65f2df9df44b8182e33cf9a20d2c1ff978d0576c0bd69a394728049"
+    },
+    ".codex/agents/cohesion-repairer.toml": {
+      "content": "356b26ce5b4ac696145953d4cf36b3a84aec7bcdb049a744f143200cc5121899",
+      "codex_translation": "cd42d83fb6da141c3a9277cc653a6f366b778f2495196c2b96e06e71b4d29aa4"
+    },
+    ".codex/agents/conflict-auditor.toml": {
+      "typed_handoff_audit": "0e97b3282dea91447c619717973a880e003b1b4c139c12a06509b5525200187b",
+      "behavioral_spec_cross_check": "d33518a32d59fa60e97f94e60df6934397e5e937e4716aea6a8e28f6fefbe597",
+      "memory_index_consultation": "e70c549b93edbeb0da5d518a4833aac8d524d8d1477b0fd5e40d7852c23f68ad",
+      "conflict_log_format": "cb7140a562267497b211a5bc57bfa1f2d38af1290566779d5b80553478764256",
+      "authority_sources_list": "cc41dc37ccfdc7d5028188354c7766e8313052d0b7fd927da648e5d1a7ef9ba8",
+      "rules": "ed329729e669d55a87dc7141d85fb4f7d60f1646efb28132b13a0e812b713080",
+      "handoff_payload_conflict_codes": "506c97de1dfef1269beed438b6055154cd3a439047084983f9ac0a80353b7b51",
+      "handoff_payload_codes": "38a1bcd36aa352b02b6d96b38af008454e46d34b558188c323241ef43c3f3e1a",
+      "invariant_core": "14ecf29d97471cb7af3cdc3591b5fc92a2b5b3bc2c917b17050cf08734d47f35",
+      "codex_translation": "1e15c1ecd8e9cde185a88a76920579f857b1532a8ebc6ee18deba19287409518"
+    },
+    ".codex/agents/conflict-resolution.toml": {
+      "decision_rules": "6ed8b9795d731795eb1100a28907ccb908424ab676ca1f24906b9cd9316cdbde",
+      "memory_index_consultation": "a7a2865c4d9ffd5e2841602d8930890fdaef4f0f06ba2032628769e46090b39e",
+      "dispositions": "3fbddcdbbe2e4a8ff4a62045559bb823e3203805bbde65c45cf374f95a634c80",
+      "rules": "b360ff31afdffda8d0af1928b7b76b60a38a5835fa537f08768f44dce39b61a8",
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "codex_translation": "715d1c87888492026b356294e0c3230ad12bba5d6819cd2e3c3ef90617e4c4fa"
+    },
+    ".codex/agents/content-enricher.toml": {
+      "content": "0d4c21add5e32adca1d4b707036fc084164743e2557424020566cc8acd2f4e37",
+      "codex_translation": "ad758592d8091e836ef1f16ae9bda97a2c5dcb0e8fcef5fa839c09ee5394275d"
+    },
+    ".codex/agents/devops-bloat.toml": {
+      "procedure": "5c971334e5a220bd856a10b493482065912ce193d47c752d2d6f446c8aba42e4",
+      "output_contract": "5bf45d5956379e87f94311509e717d3575cfe09c8bf7ed66cd07378f0f8c488d",
+      "invariant_core": "7591fc3859361c883bd84a6f68778e48e41dc68df3febc1675340e740f27240b",
+      "codex_translation": "627d16124aa3e155973fc9b2fdfd293701fc307c43f8a26cfa3a71d74ead7f87"
+    },
+    ".codex/agents/git-operations.toml": {
+      "content": "638f4271b1db977a3d6f2bc7b5634e10fb00680a6c023b16a3dcd37f85bd8be1",
+      "codex_translation": "204ce536d9b52f731be079e54b879d60aa12fb269d36db3f005866aeb5003ca5"
+    },
+    ".codex/agents/navigator.toml": {
+      "workstream_source_map": "c8632c06b437127f1ed936aa446ae95d37ad3a7a3de9911eaced61c9faaeeba5",
+      "invariant_rules": "9f02cd5b924adde05a397c1b80f155200b00f523ebc2e4ddce10fc55dffb80bd",
+      "code_index_consultation": "146bd87f3f58669bdc6e9c9ec847eddd67362c13c4ca86d7acecd4bdf256a6bb",
+      "invariant_core": "96556b20d5effe829c508887904826ac7a57785f7f6ad6c47bfc061be9a5a2c5",
+      "codex_translation": "87184f11be4acc2105b5f53f79b205eb94cca63c64fc0483a813b5389afefefb"
+    },
+    ".codex/agents/orchestrator.toml": {
+      "constitutional_core": "890cb796cf51428314facd54cde5c6cd4770cbfb49c88ee4afe26ab83b577870",
+      "authority_hierarchy": "dd314acaa39c8d88e164518ba21213070b2cb2dadb80f5383bb1cb07efa11fed",
+      "routing_table_rows": "1be0b8a5f04c9bd8854006d7b474da0b4a16c91db520234542d5f80ff55612e8",
+      "update_compatibility_source_pack": "f8b34a484a220043f1af9eb19850ad177fbeb588c5434cd3ccb921ca032cf94d",
+      "available_workflows": "0566264ca7a7370d742f4826a3cd2169a16d1de3c81e1aeb68baf725779b5ad5",
+      "codex_translation": "98f2dd03e27b6a0b28d5dfa28bf72effe1e78042fff2fcbc90ca255290d03fd8"
+    },
+    ".codex/agents/output-compiler.toml": {
+      "content": "dbe1ace5e1a43d415f36b09f1d78c80e3e9faca83137f0c294dd75cc039e11aa",
+      "codex_translation": "d2dc7da057fc331c011b19c2ee6cef19861bad5c035fec0ba2816554acaf9a9c"
+    },
+    ".codex/agents/pr-manager.toml": {
+      "github_access": "69c970dd6f2b98fffa0d5b7a37f071b3314ab0f5f291e9a8e45adef86113d640",
+      "disposition_prompt": "1da4609cc1eca1322dc504252cb76cc93103aaa85255e37e182c4633bdd97371",
+      "output_contract": "61ad7046bdd9cb48f21020b2e53bf53c6d64b7a51bba0104be507128c535ae80",
+      "invariant_core": "1e0e4ee8ccf278a7ba91f37c0f091175bbda8596df5f902b31b0c643433a53ea",
+      "codex_translation": "e9665d01f3d89d42f7172fdb1c4ab0863158bb885e1ef7e598df2d1efddac39f"
+    },
+    ".codex/agents/pr-notifier.toml": {
+      "output_contract": "56ae90dbc7efb035efc0756bd1454575af9faafa5535906d6e8109aa9675823d",
+      "invariant_core": "31c6958b70e826006e2c9ad4a8b003ad27e03aa96ae69275d4c2c8fbf89dd33b",
+      "codex_translation": "6116d34ee323cd66fb578a084ad43d6385239cdec354c0b51bca93bb86f06a16"
+    },
+    ".codex/agents/primary-producer.toml": {
+      "content": "c006e8309902e4746d9e2578a2d88259b3af8644e3a0192b867e8cf7782ccd7c",
+      "codex_translation": "9f3125111f3ca41103e292bfd05ca41d3ff71d896b3094990ca55a30ef83d370"
+    },
+    ".codex/agents/quality-auditor.toml": {
+      "defect_taxonomy": "e9468640170cbdc1e966b0c589f2d1e4926c1fde9ca792f49923fae80e903b79",
+      "memory_index_consultation": "a241caacd58e1962c23f54095c2e1b003b3beb3d601506ae5afef229c72eecd9",
+      "audit_protocol": "6f7dd04ad5bc4fdc90898a08269ca14eca4e0bd5826af0444d66debf313e1498",
+      "output_format": "4d2983fcb4a1bb09df289219928ea3844d56fed192f91098c702e458b5eb0e6e",
+      "boundary_rules": "91444ed2e3202780cdc752d5e4cefb5aea17e9d58c0d6dd6b009dcbf51e7f64c",
+      "invariant_core": "22865343d5410a5b9f6bf746260ff712d050e3ef8c1427a60abd7f94bc5ec18e",
+      "codex_translation": "4f31b7a861c851b40b9a49fc0876495398e9deda0ba6a695b88985059582fd24"
+    },
+    ".codex/agents/repo-liaison.toml": {
+      "purpose": "54ca845c146a28f198d3bb35d04dbbf35bee904961806633defa6627aa30860d",
+      "protocols": "38a9e6e1354596ed08e8a19d926967818c3ab2729544a2301a654282d8c3af61",
+      "output_format": "92a7ecbd969c55a1ba9b02c7d56b9e23c4a65d486eeb6a0ae775690d3fbd6a46",
+      "invariant_core": "f0f34edb6582586d864dbe885bec73bcae2a2775d9da4b16071db654a921014a",
+      "codex_translation": "9b8182ebe8eb22846db982de2b7a1a42549bb359e5856af3c61e5e6a6e2e251f"
+    },
+    ".codex/agents/security.toml": {
+      "security_authority": "fd397e2cb2c58bdcea504a8da0bd264825b443d07772fcad55d6639e5ccae5ae",
+      "security_rules_invariant": "99bb10bfc888e57b5a108703a0db91d6159d3878bff7e7e0f98f0b38a7dfeec6",
+      "threat_intelligence": "0a58f01a2292a8be7d991f7f82a94c2e3e42f980831f036dcade7340a9d09d7d",
+      "security_verdict_contract": "b716341cc2321f62c266f85cae69c7b639cf678396cec2d7ce4b933ea9c0b029",
+      "invariant_core": "ff22ac3ecdf1e94935ebec4ef2960946be13a0362b416ada020c97065d6e8f87",
+      "codex_translation": "71f81bec4370a63364bbdc9469ec1eaf4432a30c9e3a2b4caaa88e97c362ba6f"
+    },
+    ".codex/agents/style-guardian.toml": {
+      "content": "5a6e0db935e85c521742bfd87abffce6411b6883138acd7d31fdfdc54e4d8c38",
+      "codex_translation": "01b6044068deafa89e89c03d0e817f5fa0fd04862b13d2c6843bdd66d592188b"
+    },
+    ".codex/agents/team-builder.toml": {
+      "content": "ac74ecc21bbf0eb747915169f9ca2202cd3a57c26ec40e9517e8feb8096cd63d",
+      "codex_translation": "0e6e0a489f78050e17dadbfaa9d2ba42683aabb798b3846abbb6fe458f9df929"
+    },
+    ".codex/agents/technical-validator.toml": {
+      "authority_sources_list": "cc41dc37ccfdc7d5028188354c7766e8313052d0b7fd927da648e5d1a7ef9ba8",
+      "accuracy_rules": "cf7b9555eed3b39638fa1c1016f84caa590691686fdf6b47aeabc8ea8b2b0417",
+      "memory_index_consultation": "848d090e0d52da196652ea08ae111bc2999801cf48caccf5f17e28ac03486610",
+      "cross_reference_rules": "a98aee0f1402dd069e280347dd6eb751d7de27c4f05884aa43aebb4b484cd92e",
+      "output_format": "7bf8d1da76afa8db69ae4e2382d560767ef4c7a7831cc4d60f4917edc553272c",
+      "boundary_rules": "633e41e63ba35fde70c573320cc6ddbe6983a5b5644ad52a08dfd6a330768cda",
+      "invariant_core": "7adfc511ccfd9b2a91c93a9a441afdc6b9650de80c17bfa4751125e09075621f",
+      "codex_translation": "d559fc18f1f942fdce7230fcbd142f029794b9df5cfb4b73f444133ae4a927ef"
+    },
+    ".codex/agents/tool-doc-researcher.toml": {
+      "memory_index_consultation": "7f9fee8103aa68f97224e33a11270a190e0ccadda7a659af9da6faab41798732",
+      "documentation_discovery_strategies": "8b32d1ce144d6ebd8869b15a41b1770d9d8e3ebfb3a12907c81466b4b14aa437",
+      "what_to_research_per_tool": "6c351d3248608f20c458c4096ddbfa5d9aca71ae15d3c21d375fc544a29a7d70",
+      "quality_constraints": "b94beabd5a7042a0e928b19be4dce429d05922f04fbdce08000f0c29af9e3c14",
+      "output_format": "26feb1e9773fc461668c089a1538711f3be813573798cf809ac13b87eba9c204",
+      "external_retrieval_quality_gate": "86ea12930fbd72607c3f26ded370da4ff1ec1b164c379d948f7d64025adf6cdd",
+      "invariant_core": "57148e053e2c27129b9d1550b06c854d3aed1ba20bdef4ed5d4f88ec07df9e87",
+      "codex_translation": "4e0a25038fee5d1374024afce08df798af9f47df91fccf2e1ffecd87eae121c7"
+    },
+    ".codex/agents/visual-designer.toml": {
+      "content": "53110444fe6f82939de8433c072eacf2938e7d700f5a03b6b58f589cc02fcc70",
+      "codex_translation": "a6bbb975e85eb94af3a61f576887695be745f1146af438c21b689207a323c75d"
+    },
+    ".codex/agents/work-summarizer.toml": {
+      "content": "8d3f24244ad16f1eb690badbd9954cc724c0565e5d1788688c3e105bc8b1c64e",
+      "codex_translation": "43af58d81495e6ce1e2cf37a549ce37b03f5c649700332aa8a545c08993a82cb"
+    }
+  }
 }

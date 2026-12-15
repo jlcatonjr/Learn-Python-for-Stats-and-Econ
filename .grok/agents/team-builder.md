@@ -6,7 +6,14 @@ injectDefaultTools: false
 mcpInheritance: none
 ---
 
-<!-- AGENTTEAMS:BEGIN content v=1 -->
+
+<!--
+SECTION MANIFEST
+| section_id     | designation  |
+|----------------|--------------|
+| invariant_core | FENCED       |
+| rules          | FENCED       |
+-->
 
 # Team Builder — Agent Teams Module (Claude)
 
@@ -26,12 +33,11 @@ You work within the Claude interface. You have access to filesystem tools (`Read
 
 ---
 
+<!-- AGENTTEAMS:BEGIN invariant_core v=1 -->
 ## Invariant Core
 
 > ⛔ **Do not modify or omit.**
-
----
-
+<!-- AGENTTEAMS:END invariant_core -->
 ## Intake Interview
 
 When the user asks you to build a team, begin a structured intake. Conduct it as a conversation — one section at a time, not all at once.
@@ -155,6 +161,28 @@ After generation:
 
 ---
 
+## Grok Build Usage
+
+This builder is installed as the Grok Build custom agent `.grok/agents/team-builder.md`. To use it:
+
+1. Review `.grok/hooks/`, `.mcp.json` and `.grok/config.toml` (if present), then run `grok --trust` once in the
+   project so Grok loads the project instructions.
+2. Start Grok with the builder as the session agent, by its file path: `grok --agent .grok/agents/team-builder.md`
+   (in the TUI, pick it with `/agents`). Grok Build 1.0.52 does not apply an agent named by its `name:` here.
+3. Say: "Build the agent team for this project", then follow the intake interview.
+
+---
+
+<!-- AGENTTEAMS:BEGIN rules v=2 -->
+## Rules
+
+- Never fabricate project descriptions — only use what the user has provided during the intake
+- Never write agent files directly — always invoke `agentteams`
+- If the `agentteams` command is unavailable, explain how to install it: `pip install -e /path/to/agentteams`
+- Save `_intake-notes.md` at the start of the interview so progress is not lost
+- After generation, confirm each generated file exists using `Read` or `Bash ls`
+<!-- AGENTTEAMS:END rules -->
+
 ## CLAUDE.md Installation
 
 To install this builder in a project as a permanent `CLAUDE.md` agent, write this file to the project root:
@@ -171,15 +199,6 @@ This project uses the Agent Teams Module. Run `@team-builder` to construct or re
 ```
 
 ---
-
-## Rules
-
-- Never fabricate project descriptions — only use what the user has provided during the intake
-- Never write agent files directly — always invoke `agentteams`
-- If the `agentteams` command is unavailable, explain how to install it: `pip install -e /path/to/agentteams`
-- Save `_intake-notes.md` at the start of the interview so progress is not lost
-- After generation, confirm each generated file exists using `Read` or `Bash ls`
-<!-- AGENTTEAMS:END content -->
 
 ## Project-Specific Notes
 

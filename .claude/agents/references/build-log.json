@@ -1,14 +1,14 @@
 {
   "schema_version": "1.5",
-  "agentteams_version": "1.4.1",
+  "agentteams_version": "1.5.6",
   "agentteams_source": {
-    "kind": "vcs-pin",
-    "commit": "5a4b9cd4ef1f21bb49d122fffaa11653983d4650",
+    "kind": "checkout",
+    "commit": "3347acb3a53390fbab3ca2ba603f9918cab93fda",
     "branch": null,
     "dirty": false,
-    "on_remote": null
+    "on_remote": true
   },
-  "generated_at": "2026-12-08T00:59:30.823032+00:00",
+  "generated_at": "2026-12-15T03:02:25.074916+00:00",
   "project_name": "LearnPythonStatsEcon",
   "framework": "claude",
   "project_type": "software",
@@ -77,7 +77,7 @@
     "universal/ai-bad-habits-watch.reference.template.md": "3265a4ef0b7e5f7a",
     "universal/framework-watch.reference.template.md": "ca23bcc73afc2e2a",
     "universal/adjacent-repos.reference.template.md": "3c6022a8f46f28c1",
-    "universal/cross-agent-coordination.reference.template.md": "3ef5e2c58a4541bd",
+    "universal/cross-agent-coordination.reference.template.md": "f054c50af5823ea3",
     "universal/handoff-request.template.md": "abb7061efa305640",
     "universal/github-workflows-merge.reference.template.md": "ae42a053c497c1c6",
     "universal/branch-lifecycle.reference.template.md": "49d996d0d76b3fe7",
@@ -681,11 +681,14 @@
     "repo-liaison",
     "git-operations"
   ],
-  "manifest_fingerprint": "87f26fd880f405e8",
-  "fingerprint_algo_version": 1,
+  "manifest_fingerprint": "cdfc8c1c119051e8",
+  "fingerprint_algo_version": 2,
   "file_hashes": {
-    "references/security-vulnerability-watch.json": "29489817f5876fc1",
-    "references/security-vulnerability-watch.reference.md": "1485468e6d3a1628",
+    "references/security-vulnerability-watch.reference.md": "2622093e946f44eb",
+    "references/security-vulnerability-watch.json": "f80764211abd02bb",
+    "references/framework-watch.reference.md": "0defc592473ea905",
+    "references/cross-agent-coordination.reference.md": "a0d87f3ec70b213a",
+    "../settings.coord-inbox.example.json": "84e16810381a8213",
     "references/runtime-handoffs.json": "f7b2b53ef3813eb4",
     "orchestrator.md": "18fe13bb35b1f2f9",
     "navigator.md": "1a62dc8a27116486",
@@ -973,8 +976,19 @@
   "front_matter_baseline_version": 2,
   "fence_baseline": {
     "references/security-vulnerability-watch.reference.md": {
-      "threat_data": "dedc40c47ded4431a2337e2d3240b54d0f3c000a3f86733f4e7b7ced99991d56",
+      "threat_data": "d236fd6982c61562fef83a83ec76fe65035a39ae2791e32b8f9f1dc131ed989e",
       "operational_integration_process": "d0f4bee8580d904734bf5622085cd2e48005c302778e24410f92b310603e1f8a"
+    },
+    "references/framework-watch.reference.md": {
+      "framework_data": "68b507e2873dfde0580754690e9dd8874330b1fc20efc210cff6e2e5d2435f6e",
+      "operational_integration_process": "157d0f536d83f2a774e8b4520699ed625464572a33f1eb05f8e57498b91e1361",
+      "conformance_standard_check": "537d190f9ffb045d217e5a602dba6a0a5fafb21283aeaa0d28435edb5952c618"
+    },
+    "references/cross-agent-coordination.reference.md": {
+      "coordination_overview": "5d19025f2b482320dc619f69f1b0e4bc0d275c9c6e8dc9bc8bd1cbb3e4332af3",
+      "bilateral_handoff_protocol": "2b65adbf21a995e74c479f8f589b6d6422fcdc46f4d76a93f7930ddf4802ee81",
+      "bounded_listeners_security": "79d9397d2fe148f28e59d3e632a5a2f73c1a68dfca2755c5d566c2ee8f3163e3",
+      "project_coordination_notes": "05f58f334265e574a0c37483513ac0e9d8bd77caa7c55b3cf1e2a1e88c81c08a"
     },
     "orchestrator.md": {
       "constitutional_core": "890cb796cf51428314facd54cde5c6cd4770cbfb49c88ee4afe26ab83b577870",

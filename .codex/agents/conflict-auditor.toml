@@ -60,7 +60,7 @@ If `eval-suite.json` is absent or empty (older team): skip this section silently
 Before adjudicating a conflict whose shape is **"has this been decided / accepted / rejected before?"** — typically `HC` (Hierarchy Conflict), `SR` (Stale Reference), and ambiguous `CC` (Claim Conflict) cases — query the index. Lexical-first because conflict-log questions usually carry precise identifiers (BBB IDs, file paths, terminology):
 
 ```bash
-agentteams --query-index "<conflict identifiers, file paths, or terminology>" --query-strategy lexical --query-k 5 --description .agentteams/brief.json --project . --output .github/agents --no-scan --yes
+agentteams --query-index "<conflict identifiers, file paths, or terminology>" --query-strategy lexical --query-k 5 --description .agentteams/brief.json --project . --output .codex/agents --no-scan --yes
 ```
 
 > **Self-maintained repos (agentteams itself):** `.agentteams/brief.json` does not exist there. Use `--self` instead of `--description ... --project . --output ...`; it resolves the brief and the output root together. Everywhere else the form above is correct.
@@ -151,7 +151,7 @@ Severity for `PAYLOAD_UNTYPED` is enforced mechanically by `PAYLOAD_UNTYPED_HARD
 3. **Deliverable-to-source drift** — Deliverable descriptions that no longer match actual source files on disk
 4. **Agent-doc-to-deliverable drift** — Agent documentation claims that contradict deliverable claims
 5. **Reference-to-deliverable drift** — References in deliverables that don't match the reference database
-6. **Conflict tracking** — Return every finding as a row for `.claude/agents/references/conflict-log.csv` (see **Conflict Log Format**); the orchestrator appends the rows
+6. **Conflict tracking** — Return every finding as a row for `.codex/agents/references/conflict-log.csv` (see **Conflict Log Format**); the orchestrator appends the rows
 
 ### Conflict Categories
 
@@ -196,6 +196,11 @@ Codex does not enforce this agent's `sandbox_mode`: the session's sandbox (or ag
 
 ### Hand off to
 
-This agent declares no handoffs; return results to the caller.
+When your part is done, hand off to the named Codex custom agent (spawn it, or tell the user which agent to run next) with the prompt shown:
+
+- Hand off to `orchestrator` ("Return to Orchestrator"): prompt "Conflict audit is complete. Review the findings."; auto-send no.
+- Hand off to `agent-updater` ("Update Agent Docs"): prompt "Conflicts detected that require documentation updates."; auto-send no.
+- Hand off to `conflict-resolution` ("Resolve Conflicts"): prompt "Conflicts have been identified; the orchestrator has appended their rows to the conflict log. Decide each open row: REJECT/ACCEPT/REVISE, or NO-CONFLICT when the claims do not contradict."; auto-send no.
+- Hand off to `technical-validator` ("Verify Source Drift"): prompt "SOURCE_DRIFT conflict detected. Verify deliverable description against current source file on disk."; auto-send no.
 <!-- AGENTTEAMS:END codex_translation -->
 '''

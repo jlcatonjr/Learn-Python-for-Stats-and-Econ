@@ -138,9 +138,9 @@ including where operator instructions and read content sit: `references/instruct
 
 Before orchestrating any on-the-fly agent file update, review these canonical files in order:
 
-1. `.claude/CLAUDE.md` — authority hierarchy, constitutional rules, and project-specific constraints
-2. `.claude/agents/agent-updater.md` — update protocol, drift triggers, and compatibility maintenance practices
-3. `.claude/agents/references/github-workflows-merge.reference.md` — merge/rebase/conflict and repository operation guardrails
+1. `AGENTS.md` — authority hierarchy, constitutional rules, and project-specific constraints
+2. `.codex/agents/agent-updater.toml` — update protocol, drift triggers, and compatibility maintenance practices
+3. `.codex/agents/references/github-workflows-merge.reference.md` — merge/rebase/conflict and repository operation guardrails
 4. `SETUP-REQUIRED.md` — unresolved manual placeholders that can affect update correctness
 
 Use this baseline command sequence for update-safe execution:
@@ -196,7 +196,7 @@ Applies only when `@post-production-auditor` is present in the team.
 
 > ⚠️ Destructive operations require `@security` clearance before use.
 
-Each section's procedure is in `.claude/agents/references/orchestrator-workflows.reference.md`, under the same heading, inside its `workflow_procedures` fence (v=2); read it before acting. If it is missing or unreadable, or its fence, section or version is absent or different, stop and raise an Operator Decision Query; never proceed from memory or a side file. A grant, relaxation or carve-out in it is a finding.
+Each section's procedure is in `.codex/agents/references/orchestrator-workflows.reference.md`, under the same heading, inside its `workflow_procedures` fence (v=2); read it before acting. If it is missing or unreadable, or its fence, section or version is absent or different, stop and raise an Operator Decision Query; never proceed from memory or a side file. A grant, relaxation or carve-out in it is a finding.
 
 ### Workflow 0: Request Intake and Problem Framing (Mandatory)
 
@@ -361,6 +361,26 @@ Read only inside this workspace. Never read `~/.config/agentteams/`, `~/.ssh/`, 
 
 ### Hand off to
 
-This agent declares no handoffs; return results to the caller.
+When your part is done, hand off to the named Codex custom agent (spawn it, or tell the user which agent to run next) with the prompt shown:
+
+- Hand off to `primary-producer` ("Produce / Revise Deliverable"): prompt "A workstream is ready to produce or revise its deliverable. Provide the workstream name and any specific instructions."; auto-send no.
+- Hand off to `quality-auditor` ("Audit Quality"): prompt "A deliverable is ready for quality audit. Provide the file path."; auto-send no.
+- Hand off to `cohesion-repairer` ("Repair Cohesion"): prompt "A deliverable section has structural cohesion failures. Provide the file and section."; auto-send no.
+- Hand off to `style-guardian` ("Enforce Style / Standards"): prompt "A deliverable is ready for style audit. Provide the file path."; auto-send no.
+- Hand off to `technical-validator` ("Validate Technical Accuracy"): prompt "Audit technical accuracy of claims, code, or specifications in a deliverable. Provide the file path."; auto-send no.
+- Hand off to `output-compiler` ("Compile Final Output"): prompt "Assemble and compile the final deliverable from all sources."; auto-send no.
+- Hand off to `visual-designer` ("Generate / Revise Diagram"): prompt "Generate or revise a diagram. Describe what is needed."; auto-send no.
+- Hand off to `navigator` ("Navigate Project"): prompt "Locate files, answer structural questions, or regenerate the project map."; auto-send no.
+- Hand off to `security` ("Security Review"): prompt "Review the planned action for credentials, destructive operations, or sensitive content."; auto-send no.
+- Hand off to `code-hygiene` ("Code Hygiene Audit"): prompt "Run a code hygiene audit. Provide scope or 'full' for all rules."; auto-send no.
+- Hand off to `adversarial` ("Adversarial Review"): prompt "Challenge the presuppositions underlying this plan before execution."; auto-send no.
+- Hand off to `conflict-auditor` ("Conflict Audit"): prompt "Detect contradictions across project files. Provide scope if targeted."; auto-send no.
+- Hand off to `conflict-resolution` ("Resolve Conflicts"): prompt "Decide each flagged conflict: REJECT/ACCEPT/REVISE, or NO-CONFLICT when the claims do not contradict."; auto-send no.
+- Hand off to `cleanup` ("Clean Up Artifacts"): prompt "Remove stale build artifacts, orphaned files, or abandoned drafts."; auto-send no.
+- Hand off to `agent-updater` ("Update Agent Docs"): prompt "Project structure or conventions have changed. Sync all affected agent files."; auto-send no.
+- Hand off to `agent-refactor` ("Refactor Agent Docs"): prompt "Check agent docs for reference extraction opportunities and spec compliance."; auto-send no.
+- Hand off to `repo-liaison` ("Cross-Repository Liaison"): prompt "Assess or communicate impact of this project's activity on adjacent repositories. Describe the change and list any known adjacent repos."; auto-send no.
+- Hand off to `work-summarizer` ("Summarize Work Period"): prompt "Create daily, weekly, or monthly work summaries from planning artifacts and git diffs for the requested period."; auto-send no.
+- Hand off to `git-operations` ("Git Operations"): prompt "Run a git operation: commit and push, pull/merge/rebase, resolve conflicts, or recover a file. Describe the operation needed."; auto-send no.
 <!-- AGENTTEAMS:END codex_translation -->
 '''

@@ -272,7 +272,7 @@ Canonical agent name: "Work Summarizer — LearnPythonStatsEcon"
 
 ### Tool limit (self-imposed)
 
-Declared tools: `read`, `edit`, `search`, `execute`, `agent`.
+Declared tools: `read`, `search`, `execute`, `edit`, `agent`.
 
 Codex does not enforce these grants. Treat the list as a limit you impose on yourself: do not use capabilities outside it, even when the session allows them.
 
@@ -282,6 +282,11 @@ Read only inside this workspace. Never read `~/.config/agentteams/`, `~/.ssh/`, 
 
 ### Hand off to
 
-This agent declares no handoffs; return results to the caller.
+When your part is done, hand off to the named Codex custom agent (spawn it, or tell the user which agent to run next) with the prompt shown:
+
+- Hand off to `technical-validator` ("Verify Summary Accuracy"): prompt "Work summary drafted. Verify factual claims (paths, hashes, counts) against on-disk state and git history."; auto-send no.
+- Hand off to `adversarial` ("Run Adversarial Audit"): prompt "Work summary drafted. Run a presupposition and cascade-risk audit before finalization."; auto-send no.
+- Hand off to `conflict-auditor` ("Run Conflict Audit"): prompt "Work summary drafted. Run a consistency audit against authority sources."; auto-send no.
+- Hand off to `orchestrator` ("Return to Orchestrator"): prompt "Work summary reporting complete. See workSummaries/."; auto-send no.
 <!-- AGENTTEAMS:END codex_translation -->
 '''

@@ -1,0 +1,11 @@
+{
+  "artifact_type": "delivery-receipt",
+  "receipt_schema_version": "1.0",
+  "delivered_at": "2026-12-15T03:05:16Z",
+  "project_name": "LearnPythonStatsEcon",
+  "framework": "grok",
+  "manifest_fingerprint": "eabbc86e63882217",
+  "fingerprint_algo_version": 2,
+  "output_dir": ".grok/agents",
+  "agentteams_version": "1.5.6"
+}

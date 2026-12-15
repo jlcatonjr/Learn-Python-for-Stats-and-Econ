@@ -97,15 +97,15 @@ Where this differs from the project's real layout, the **Project Layout** sectio
 - `@tool-doc-researcher` — specialized domain agent
 
 ### Workstream Experts
-- `@ch1-essentials-expert` — Chapter 1 - The Essentials
-- `@ch2-lists-expert` — Chapter 2 - Working With Lists
-- `@ch3-numpy-pandas-expert` — Chapter 3 - NumPy, Pandas, and Matplotlib
-- `@ch4-functional-expert` — Chapter 4 - Functional Programming and Rudimentary Statistics
-- `@ch5-probability-expert` — Chapter 5 - Probability Distributions
-- `@ch6-hypothesis-expert` — Chapter 6 - Hypothesis Testing
-- `@ch7-ols-expert` — Chapter 7 - Building an OLS Regression Model
-- `@ch8-advanced-expert` — Chapter 8 - Advanced Data Analysis
-- `@ch9-abm-expert` — Chapter 9 - Agent-Based Modeling
+- `@ch1-essentials-expert` — Chapter 1 — The Essentials
+- `@ch2-lists-expert` — Chapter 2 — Working With Lists
+- `@ch3-numpy-pandas-expert` — Chapter 3 — NumPy, Pandas, and Matplotlib
+- `@ch4-functional-expert` — Chapter 4 — Functional Programming and Rudimentary Statistics
+- `@ch5-probability-expert` — Chapter 5 — Probability Distributions
+- `@ch6-hypothesis-expert` — Chapter 6 — Hypothesis Testing
+- `@ch7-ols-expert` — Chapter 7 — Building an OLS Regression Model
+- `@ch8-advanced-expert` — Chapter 8 — Advanced Data Analysis
+- `@ch9-abm-expert` — Chapter 9 — Agent-Based Modeling
 <!-- AGENTTEAMS:END agent_team -->
 
 ---
@@ -113,7 +113,9 @@ Where this differs from the project's real layout, the **Project Layout** sectio
 <!-- AGENTTEAMS:BEGIN authority_hierarchy v=1 -->
 ## Authority Hierarchy
 
-1. **Project source files** — ground truth for all technical claims
+1. **Textbook/Chapter 1 - The Essentials.ipynb** (`Textbook/Chapter 1 - The Essentials.ipynb`) — general
+2. **Textbook/Chapter 7 - Building an OLS Regression Model.ipynb** (`Textbook/Chapter 7 - Building an OLS Regression Model.ipynb`) — general
+3. **ECON 411 611 Syllabus.docx** (`ECON 411 611 Syllabus.docx`) — general
 <!-- AGENTTEAMS:END authority_hierarchy -->
 
 <!-- AGENTTEAMS:BEGIN constitutional_core v=5 -->
@@ -197,7 +199,9 @@ authorization and `@security`'s Rule S-10 exemptions) means exactly this, and no
 <!-- AGENTTEAMS:BEGIN source_repositories v=1 -->
 ## Source Repositories
 
-- Project source files (read-only)
+- `Textbook/Chapter 1 - The Essentials.ipynb` — general
+- `Textbook/Chapter 7 - Building an OLS Regression Model.ipynb` — general
+- `ECON 411 611 Syllabus.docx` — general
 <!-- AGENTTEAMS:END source_repositories -->
 
 <!-- AGENTTEAMS:BEGIN toolchain_group_rule v=2 -->
@@ -239,11 +243,7 @@ GitHub management through the `gh` and `git` CLIs is authorized for this team by
 question.
 
 - **Who does what.** `@git-operations` runs git and the `gh` writes: branches, pushes of work branches, pull
-<<<<<<< HEAD
-  requests, issue comments, labels and closing, re-running CI, and checking CI and Pages runs. `@git-operations` also owns the pull-request lifecycle. The orchestrator coordinates and
-=======
   requests, issue comments, labels and closing, re-running CI, and checking CI and Pages runs. `@pr-manager` owns the pull-request lifecycle and never merges; `@pr-notifier` proposes the notices. The orchestrator coordinates and
->>>>>>> 86ff74f (chore(agentteams): standardize 1.4.x claude-pinned canonical hub and uniform features)
   may run read-only `gh` queries itself (`gh pr view`, `gh pr checks`, `gh run list`, `gh issue view`). Every other
   agent routes GitHub work through these roles. When the operator has activated the `github-read` / `github-write`
   MCP servers, the same split applies (`github-write` has no merge).

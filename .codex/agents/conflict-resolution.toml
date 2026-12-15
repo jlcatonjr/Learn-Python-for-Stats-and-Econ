@@ -59,7 +59,7 @@ Step 3 disposition table. Higher-tier evidence can override a default only under
 Before deciding, check whether a structurally similar conflict has been resolved before — a prior `REJECT`/`ACCEPT`/`REVISE`/`NO-CONFLICT` outcome is binding precedent unless the authority hierarchy has changed. Read a prior outcome by its recorded meaning: a row written before the Step 3 disposition table existed used the older codes, which that table's **Recording** rule maps. Lexical-first because conflict claims usually carry precise terminology or identifiers:
 
 ```bash
-agentteams --query-index "<conflict claim, terminology, or identifiers>" --query-strategy lexical --query-k 5 --description .agentteams/brief.json --project . --output .github/agents --no-scan --yes
+agentteams --query-index "<conflict claim, terminology, or identifiers>" --query-strategy lexical --query-k 5 --description .agentteams/brief.json --project . --output .codex/agents --no-scan --yes
 ```
 
 > **Self-maintained repos (agentteams itself):** `.agentteams/brief.json` does not exist there. Use `--self` instead of `--description ... --project . --output ...`; it resolves the brief and the output root together. Everywhere else the form above is correct.
@@ -139,7 +139,7 @@ Canonical agent name: "Conflict Resolution — LearnPythonStatsEcon"
 
 ### Tool limit (self-imposed)
 
-Declared tools: `read`, `edit`, `search`.
+Declared tools: `edit`, `search`, `read`.
 
 Codex does not enforce these grants. Treat the list as a limit you impose on yourself: do not use capabilities outside it, even when the session allows them.
 
@@ -155,6 +155,9 @@ Codex does not enforce this agent's `sandbox_mode`: the session's sandbox (or ag
 
 ### Hand off to
 
-This agent declares no handoffs; return results to the caller.
+When your part is done, hand off to the named Codex custom agent (spawn it, or tell the user which agent to run next) with the prompt shown:
+
+- Hand off to `orchestrator` ("Return to Orchestrator"): prompt "Conflict resolution is complete. Review decisions and route corrections."; auto-send no.
+- Hand off to `agent-updater` ("Update Agent Docs"): prompt "Conflict resolutions may require agent documentation updates."; auto-send no.
 <!-- AGENTTEAMS:END codex_translation -->
 '''

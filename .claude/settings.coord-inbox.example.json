@@ -7,7 +7,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 -m agentteams.coord hook-check --team learnpythonstatsecon --workspace \"${CLAUDE_PROJECT_DIR}\"",
+            "command": "python3 -m agentteams.coord hook-check --team learnpythonstatsecon --dir \"${CLAUDE_PROJECT_DIR}/references/cross-orchestrator-requests\" --workspace \"${CLAUDE_PROJECT_DIR}\"",
             "timeout": 10
           }
         ]
@@ -19,7 +19,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 -m agentteams.coord hook-check --team learnpythonstatsecon --workspace \"${CLAUDE_PROJECT_DIR}\"",
+            "command": "python3 -m agentteams.coord hook-check --team learnpythonstatsecon --dir \"${CLAUDE_PROJECT_DIR}/references/cross-orchestrator-requests\" --workspace \"${CLAUDE_PROJECT_DIR}\"",
             "timeout": 10
           }
         ]

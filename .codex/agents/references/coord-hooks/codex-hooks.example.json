@@ -1,0 +1,20 @@
+{
+  "_comment": [
+    "Inert coordination inbox Stop hook for Codex. NEVER merge into the project's .codex/hooks.json",
+    "(the role gate pins that file's hash). Enable in CODEX_HOME/hooks.json as an operator action.",
+    "Emits 0 bytes (0 tokens) when the inbox is empty; peer messages stay Tier-6 inert data."
+  ],
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -m agentteams.coord hook-check --team learnpythonstatsecon --dir references/cross-orchestrator-requests --workspace .",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

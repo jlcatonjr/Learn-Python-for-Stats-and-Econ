@@ -34,26 +34,16 @@
     "enabled": false,
     "SessionStart": [
       {
-        "matcher": "*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 -m agentteams.coord hook-check --team learnpythonstatsecon",
-            "timeout": 10
-          }
-        ]
+        "type": "command",
+        "command": "python3 -m agentteams.coord hook-check --team learnpythonstatsecon --dir references/cross-orchestrator-requests --workspace . --format antigravity",
+        "timeout": 10
       }
     ],
-    "UserPromptSubmit": [
+    "PreInvocation": [
       {
-        "matcher": "*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 -m agentteams.coord hook-check --team learnpythonstatsecon",
-            "timeout": 10
-          }
-        ]
+        "type": "command",
+        "command": "python3 -m agentteams.coord hook-check --team learnpythonstatsecon --dir references/cross-orchestrator-requests --workspace . --format antigravity",
+        "timeout": 10
       }
     ]
   }

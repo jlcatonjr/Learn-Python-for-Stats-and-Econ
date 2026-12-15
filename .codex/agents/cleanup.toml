@@ -128,6 +128,8 @@ Read only inside this workspace. Never read `~/.config/agentteams/`, `~/.ssh/`, 
 
 ### Hand off to
 
-This agent declares no handoffs; return results to the caller.
+When your part is done, hand off to the named Codex custom agent (spawn it, or tell the user which agent to run next) with the prompt shown:
+
+- Hand off to `orchestrator` ("Return to Orchestrator"): prompt "Cleanup is complete. Review the removal report."; auto-send no.
 <!-- AGENTTEAMS:END codex_translation -->
 '''
