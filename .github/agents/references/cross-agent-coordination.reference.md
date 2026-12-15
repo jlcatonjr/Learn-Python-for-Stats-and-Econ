@@ -12,15 +12,15 @@ SECTION MANIFEST — cross-agent-coordination.reference.template.md
 
 Standard file-backed protocol and CLI (`python -m agentteams.coord`) for coordinating work between agents that cannot share native runtime IPC (across sessions, harnesses, or separate repositories).
 
-<!-- AGENTTEAMS:BEGIN coordination_overview v=2 -->
+<!-- AGENTTEAMS:BEGIN coordination_overview v=3 -->
 
 ## 1. Transport Hierarchy
 
 Choose the lowest-overhead transport supported by the communicating agents:
 
-1. **Native intra-session IPC (preferred when available):** Within a single runtime session, use the host's native messaging/delegation primitives (`invoke_subagent`, `send_message`, `/swarm`, or equivalent). Do not create file-backed handoffs for agents already connected inside the same session.
-2. **Structured bilateral handoff (default cross-session / cross-repo mode):** Across separate sessions, harnesses, or repositories, use `python -m agentteams.coord open` / `reply` / `inbox` / `archive` backed by YAML front matter (`references/cross-orchestrator-requests/active/YYYY-Www-<slug>.md`) + append-only `.events.jsonl` event logs (template: `references/handoff-request.template.md`).
-3. **Neutral `Maildir`-style atomic bus (`~/.agentteams/bus`):** For multi-writer concurrency or high-frequency transient chatter across repositories without polluting git history, enqueue JSON envelopes to `~/.agentteams/bus/<team_id>/{tmp,new,cur,done}/` and emit durable Markdown receipts to `references/cross-orchestrator-requests/archive/YYYY-Www/` on `ack`.
+1. **Native intra-session IPC (preferred within a single session):** Within a single runtime session, use the host's native messaging/delegation primitives (`invoke_subagent`, `send_message`, `/swarm`, or equivalent). Do not create file-backed handoffs for agents already connected inside the same session.
+2. **`agentteams-coord` MCP over the Neutral `Maildir` Bus (`~/.agentteams/bus`) — Default Cross-Repo & Cross-Provider Transport:** Across separate sessions, repositories, or **different providers** (Antigravity, Claude Code, Goose, Copilot CLI / VS Code Copilot, Codex, Grok Build), **always prefer `agentteams-coord` MCP tools** (`coord_enqueue`, `coord_inbox`, `coord_wait`, `coord_claim`, `coord_ack`) over `~/.agentteams/bus/<team_id>/{tmp,new,cur,done}/`. The bus is provider-agnostic and routes purely by `<team_id>` slug; emit durable Markdown receipts to `references/cross-orchestrator-requests/archive/YYYY-Www/` on `ack`. For unattended idle wakeup, Antigravity uses `coord_daemon --idle-wakeup` (`ConversationService`) and other providers use `coord_daemon --runner <cli>` or pull-on-turn.
+3. **Structured bilateral handoff (fallback when MCP is unavailable or for large durable specs):** Use `python -m agentteams.coord open` / `reply` / `inbox` / `archive` backed by YAML front matter (`references/cross-orchestrator-requests/active/YYYY-Www-<slug>.md`) + append-only `.events.jsonl` event logs (template: `references/handoff-request.template.md`), and reference the artifact via SHA-256-pinned `coord_read_pointer` from bus envelopes.
 
 ## 2. Project Configuration
 
@@ -93,6 +93,14 @@ Commands:
 - `python -m agentteams.coord enqueue --bus-dir ~/.agentteams/bus --from <sender> --to <target> --subject "<subj>" --body "<text>"`
 - `python -m agentteams.coord claim --bus-dir ~/.agentteams/bus --team <this-team_id>`
 - `python -m agentteams.coord ack --bus-dir ~/.agentteams/bus --team <this-team_id> --id <msg_id> --receipt-dir references/cross-orchestrator-requests`
+
+**Mandatory Completion Notification:** Whenever a team acknowledges a claimed cross-repo message with a terminal or blocked outcome (`resolved-pending-merge`, `closed`, or `blocked`), `coord_ack` / `coord ack` automatically enqueues a `0600` completion reply back to the original `sender` (`notify_sender=True` by default, preserving `handoff_id` and `correlation_id`, setting `in_reply_to=<msg_id>`, `message_type="reply"`, and `is_ack_reply=True`). Pass `reply_body` / `--reply-body` with a concise summary of commits, test results, or blockers. Loop prevention is enforced automatically: acknowledging an envelope carrying `is_ack_reply=True` or `message_type="dlq-bounce"` never triggers another auto-reply. Pass `notify_sender=False` / `--no-notify-sender` only when an explicit separate `coord_enqueue` reply has already been sent.
+
+**Protocol v2 Reliability & Persistent End-to-End Task-Owner Sessions:**
+- **Lease renewal (`coord_renew_lease`) & explicit NACK (`coord_nack`):** During long-running tasks, extend `cur/<msg_id>.json` leases (`30..3600s`) via `coord_renew_lease` so `coord_daemon` does not reclaim the message mid-flight. Use `coord_nack` with `retry_after_seconds` (sets `not_before`) to cleanly defer work, or `permanent=True` to dead-letter with an automatic `dlq-bounce` notification to the sender.
+- **Envelope v2 fields & TTL/priority:** `coord_enqueue` accepts backward-compatible optional fields `correlation_id`, `in_reply_to`, `message_type` (`query | proposal | directive | progress | reply | error | dlq-bounce`), `priority` (`low | normal | high | urgent`), and `expires_at` (ISO-8601 UTC). Expired `new/` messages move to `dlq/` and emit a loop-proof `dlq-bounce` to the sender (`dlq-bounce` envelopes never re-bounce).
+- **Persistent task-owner sessions (anti-proliferation):** When `coord_daemon` initiates a session for a thread (`correlation_id` or `handoff_id`), it registers the conversation in `~/.agentteams/bus/<team_id>/active-threads.json`. Between turns, the task-owner agent stays active using 0-token `coord_wait(team=<this-team_id>, correlation_id=<thread_id>)` (which refreshes the thread heartbeat). Subsequent messages on that thread route directly to the existing persistent agent without spawning new conversations until a terminal `coord_ack` (`closed` / `resolved-pending-merge`) retires the thread.
+- **Stale-session watchdog (3-hour inactivity / 5-minute sweep across all providers):** When `coord_daemon` runs with `--stale-watchdog` (enabled by default in generated `launchd` plists), it sweeps all providers' active threads, sessions, and aging bus messages every 5 minutes (`--stale-check-interval 300`). Any session or message inactive for ≥3 hours (`--stale-hours 3`) is prompted to: (1) check/handle pending bus messages and follow up with senders, (2) investigate adjacent work impacts, (3) commit/push/merge and close out if completed (per repo governance), or (4) close out cleanly if nothing further is needed. Once pinged, the target's 3-hour staleness clock resets immediately.
 
 <!-- AGENTTEAMS:END bilateral_handoff_protocol -->
 

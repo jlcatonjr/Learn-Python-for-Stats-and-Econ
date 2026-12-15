@@ -5,7 +5,7 @@ SECTION MANIFEST
 | sandbox_handoff | FENCED      |
 -->
 
-<!-- AGENTTEAMS:BEGIN sandbox_handoff v=4 -->
+<!-- AGENTTEAMS:BEGIN sandbox_handoff v=5 -->
 # Sandbox Operator Handoff Reference — LearnPythonStatsEcon
 
 How an agent running inside an OS sandbox finishes work the sandbox refuses: it writes a reviewable
@@ -111,6 +111,15 @@ operator reviewed it refuses to start. It works from any directory.
 **Batching.** Keep doing in-sandbox work until the first refusal that blocks progress, then collect every
 blocked operation that is ready into the fewest scripts — one per handoff point, not one per command.
 Steps that depend on an operator step's result wait for it; independent in-sandbox work continues.
+
+**Multi-repository / mass / wave update operator scripts.** When an operator script rolls out updates across
+multiple repositories (a fleet or wave run), default to a **single upfront operator confirmation** covering
+the full wave — render, commit, push, and PR creation on feature/update branches — rather than prompting per
+repository or per phase. Every existing guardrail stays intact: the script still refuses to run inside agent
+sessions and requires an interactive TTY, runs fail-closed input, SHA-256, and CLI version verification
+*before* that single confirmation prompt, holds any repository failing content-loss checks
+(`WARN`/`REVIEW`/`FAIL`) for review rather than committing it blindly, and **never** folds merges into
+`main` or `release/*` into the wave (each merge remains a separate live operator decision).
 
 ## 4. Writing the spec
 

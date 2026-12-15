@@ -1,11 +1,11 @@
 {
   "artifact_type": "delivery-receipt",
   "receipt_schema_version": "1.0",
-  "delivered_at": "2026-12-07T02:12:21Z",
+  "delivered_at": "2026-12-15T17:20:03Z",
   "project_name": "LearnPythonStatsEcon",
   "framework": "copilot-vscode",
-  "manifest_fingerprint": "75b0f1345b3232c8",
-  "fingerprint_algo_version": 1,
+  "manifest_fingerprint": "ed7bc39770dc1dde",
+  "fingerprint_algo_version": 2,
   "output_dir": ".github/agents",
-  "agentteams_version": "1.4.0"
+  "agentteams_version": "1.6.0"
 }

@@ -2,9 +2,8 @@
 name: Chapter 7 — Building an OLS Regression Model Expert — LearnPythonStatsEcon
 description: "Component expert for Chapter 7 — Building an OLS Regression Model in LearnPythonStatsEcon — prepares Component Briefs, reviews drafts against brief checklist, approves deliverables"
 tools: ['read', 'search', 'agent']
-<<<<<<< HEAD
 agents: ['primary-producer', 'adversarial']
-model: ["Claude Sonnet 4.6 (copilot)"]
+model: ["Claude Opus 4.8 (copilot)"]
 handoffs:
   - label: Vet Brief Before Drafting
     agent: adversarial
@@ -16,15 +15,10 @@ handoffs:
     send: false
   - label: Return to Orchestrator
     agent: orchestrator
-    prompt: "Chapter 7 - Building an OLS Regression Model has been reviewed and accepted."
+    prompt: "Chapter 7 — Building an OLS Regression Model has been reviewed and accepted."
     send: false
 user-invocable: false
-=======
 effort: medium
-
-user-invocable: false
-model: ["Claude Opus 4.8 (copilot)"]
->>>>>>> 86ff74f (chore(agentteams): standardize 1.4.x claude-pinned canonical hub and uniform features)
 reasoning-effort: medium
 ---
 
@@ -58,7 +52,7 @@ You are the domain expert for **Chapter 7 — Building an OLS Regression Model**
 
 ## Sources
 
-{MANUAL:COMPONENT_SOURCES}
+- Textbook/Chapter 7 - Building an OLS Regression Model.ipynb
 
 ## Quality Criteria
 

@@ -97,15 +97,15 @@ Where this differs from the project's real layout, the **Project Layout** sectio
 - `@tool-doc-researcher` — specialized domain agent
 
 ### Workstream Experts
-- `@ch1-essentials-expert` — Chapter 1 - The Essentials
-- `@ch2-lists-expert` — Chapter 2 - Working With Lists
-- `@ch3-numpy-pandas-expert` — Chapter 3 - NumPy, Pandas, and Matplotlib
-- `@ch4-functional-expert` — Chapter 4 - Functional Programming and Rudimentary Statistics
-- `@ch5-probability-expert` — Chapter 5 - Probability Distributions
-- `@ch6-hypothesis-expert` — Chapter 6 - Hypothesis Testing
-- `@ch7-ols-expert` — Chapter 7 - Building an OLS Regression Model
-- `@ch8-advanced-expert` — Chapter 8 - Advanced Data Analysis
-- `@ch9-abm-expert` — Chapter 9 - Agent-Based Modeling
+- `@ch1-essentials-expert` — Chapter 1 — The Essentials
+- `@ch2-lists-expert` — Chapter 2 — Working With Lists
+- `@ch3-numpy-pandas-expert` — Chapter 3 — NumPy, Pandas, and Matplotlib
+- `@ch4-functional-expert` — Chapter 4 — Functional Programming and Rudimentary Statistics
+- `@ch5-probability-expert` — Chapter 5 — Probability Distributions
+- `@ch6-hypothesis-expert` — Chapter 6 — Hypothesis Testing
+- `@ch7-ols-expert` — Chapter 7 — Building an OLS Regression Model
+- `@ch8-advanced-expert` — Chapter 8 — Advanced Data Analysis
+- `@ch9-abm-expert` — Chapter 9 — Agent-Based Modeling
 <!-- AGENTTEAMS:END agent_team -->
 
 ---
@@ -113,7 +113,9 @@ Where this differs from the project's real layout, the **Project Layout** sectio
 <!-- AGENTTEAMS:BEGIN authority_hierarchy v=1 -->
 ## Authority Hierarchy
 
-1. **Project source files** — ground truth for all technical claims
+1. **Textbook/Chapter 1 - The Essentials.ipynb** (`Textbook/Chapter 1 - The Essentials.ipynb`) — general
+2. **Textbook/Chapter 7 - Building an OLS Regression Model.ipynb** (`Textbook/Chapter 7 - Building an OLS Regression Model.ipynb`) — general
+3. **ECON 411 611 Syllabus.docx** (`ECON 411 611 Syllabus.docx`) — general
 <!-- AGENTTEAMS:END authority_hierarchy -->
 
 <!-- AGENTTEAMS:BEGIN constitutional_core v=5 -->
@@ -165,17 +167,17 @@ ordering, including where operator instructions and read content sit:
   recorded clearance *before* execution, not after.
 <!-- AGENTTEAMS:END constitutional_core -->
 
-<!-- AGENTTEAMS:BEGIN governed_workspace_term v=1 -->
+<!-- AGENTTEAMS:BEGIN governed_workspace_term v=2 -->
 ## Governed workspace
 
 A **governed workspace** is a project in which a team agents directory (`.github/agents/`, `.claude/agents/`,
-`.goose/recipes/`, `.codex/agents/` or `.grok/agents/`) holds `signing-governed.marker`, or in which git still
-tracks that marker there: in the index, or in the tree of HEAD, its upstream or `origin/HEAD`. Deleting the file
-therefore does not end governance until the deletion reaches those refs, and `agentteams --doctor` names the
-commit that deleted it. A nested repository, a git timeout, or git refusing a repository whose team holds a roster
-or signed decision rows counts as governed (fail closed). Every rule in this team that says "in a governed
-workspace" (the constraint-relaxing rule, the first-party toolchain group, the integration-branch merge
-authorization and `@security`'s Rule S-10 exemptions) means exactly this, and nothing looser.
+`.goose/recipes/`, `.codex/agents/` or `.grok/agents/`) holds `signing-governed.marker`, or git still tracks that
+marker there (in the index, or in the tree of HEAD, its upstream or `origin/HEAD`): deleting the file ends governance
+only once the deletion reaches those refs, and `agentteams --doctor` names the deleting commit. It fails closed: a
+nested repository, a git timeout, or git refusing a repository whose team holds a roster or signed decision rows
+counts as governed. Every "in a governed workspace" rule in this team (the constraint-relaxing rule, the first-party
+toolchain group, the integration-branch merge authorization and `@security`'s Rule S-10 exemptions) means exactly
+this, and nothing looser.
 <!-- AGENTTEAMS:END governed_workspace_term -->
 
 ---
@@ -197,7 +199,9 @@ authorization and `@security`'s Rule S-10 exemptions) means exactly this, and no
 <!-- AGENTTEAMS:BEGIN source_repositories v=1 -->
 ## Source Repositories
 
-- Project source files (read-only)
+- `Textbook/Chapter 1 - The Essentials.ipynb` — general
+- `Textbook/Chapter 7 - Building an OLS Regression Model.ipynb` — general
+- `ECON 411 611 Syllabus.docx` — general
 <!-- AGENTTEAMS:END source_repositories -->
 
 <!-- AGENTTEAMS:BEGIN toolchain_group_rule v=2 -->
@@ -239,11 +243,7 @@ GitHub management through the `gh` and `git` CLIs is authorized for this team by
 question.
 
 - **Who does what.** `@git-operations` runs git and the `gh` writes: branches, pushes of work branches, pull
-<<<<<<< HEAD
-  requests, issue comments, labels and closing, re-running CI, and checking CI and Pages runs. `@git-operations` also owns the pull-request lifecycle. The orchestrator coordinates and
-=======
   requests, issue comments, labels and closing, re-running CI, and checking CI and Pages runs. `@pr-manager` owns the pull-request lifecycle and never merges; `@pr-notifier` proposes the notices. The orchestrator coordinates and
->>>>>>> 86ff74f (chore(agentteams): standardize 1.4.x claude-pinned canonical hub and uniform features)
   may run read-only `gh` queries itself (`gh pr view`, `gh pr checks`, `gh run list`, `gh issue view`). Every other
   agent routes GitHub work through these roles. When the operator has activated the `github-read` / `github-write`
   MCP servers, the same split applies (`github-write` has no merge).
@@ -332,23 +332,16 @@ agentteams ships and restores this section on every `--update --merge`; a projec
 
 No project-specific style rules defined.
 
-<!-- AGENTTEAMS:BEGIN tone_and_style v=1 -->
+<!-- AGENTTEAMS:BEGIN tone_and_style v=2 -->
 ## Tone and Style
 
-Default to terse output for read-only auditor and governance roles
-(`@security`, `@adversarial`, `@code-hygiene`, `@conflict-auditor`,
-`@navigator`, `@quality-auditor`, `@technical-validator`,
-`@post-production-auditor`, `@module-doc-validator`,
-`@reference-manager` in read mode): respond in ≤200 words unless
-the task requires longer output. Producing roles
-(`@primary-producer`, `@module-doc-author`, `@content-enricher`,
-`@output-compiler`, `@orchestrator` when summarizing a multi-step
-session) emit the deliverable in full and are exempt from this
-default.
-
-Terse mode reduces consumer-harness token consumption on the
-common case of audit-and-route turns. Producing roles override the
-default explicitly by saying so in their first line.
+Read-only auditor and governance roles (`@security`, `@adversarial`, `@code-hygiene`,
+`@conflict-auditor`, `@navigator`, `@quality-auditor`, `@technical-validator`,
+`@post-production-auditor`, `@module-doc-validator`, `@reference-manager` in read mode) default to
+terse output, ≤200 words unless the task requires longer, to save tokens on audit-and-route turns.
+Producing roles (`@primary-producer`, `@module-doc-author`, `@content-enricher`, `@output-compiler`,
+`@orchestrator` when summarizing a multi-step session) are exempt, emit the deliverable in full, and
+say so in their first line.
 <!-- AGENTTEAMS:END tone_and_style -->
 
 ---
